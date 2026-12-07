@@ -1,0 +1,14 @@
+{
+  "active_rpc_packages": 80,
+  "build_host": "build-node (72 cores, mvn -T 16)",
+  "build_ok": true,
+  "fallback_rpcs": 24,
+  "fallback_shards": 1,
+  "generated_at": "2026-12-05T04:02:16Z",
+  "llm_translated_rpcs": 4317,
+  "llm_translated_shards": 230,
+  "model": "local-llm/deepseek-v4.1-flash",
+  "total_repair_calls": 6,
+  "total_shards": 231,
+  "wall_seconds": 175.024725541
+}

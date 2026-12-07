@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "flow": "GMRA Allergy Write (CEFAZOLIN)",
+      "global_ref": "^GMR(120.8,9701,0) -\u003e CEFAZOLIN|1|1",
+      "xref_check": "^GMR(120.8,\"B\",101,9701)=1 \u0026 ^GMR(120.8,\"C\",\"CEFAZOLIN\",9701)=1",
+      "akka_check": "HTTP 200 PatientChartEntity.AllergyRecorded persisted",
+      "matched": true
+    },
+    {
+      "flow": "GMRV Vital Write (TEMPERATURE 98.6 F)",
+      "global_ref": "^GMR(120.5,9702,0) -\u003e TEMPERATURE=98.6|1",
+      "xref_check": "^GMR(120.5,\"C\",101,9702)=1 \u0026 ^GMR(120.5,\"AA\",101,\"TEMPERATURE\",...)",
+      "akka_check": "HTTP 200 PatientChartEntity.VitalRecorded persisted",
+      "matched": true
+    },
+    {
+      "flow": "OR Order Write + Closed-Loop Safety Alert (AMOXICILLIN)",
+      "global_ref": "^OR(100,9703,.1,1,0) -\u003e AMOXICILLIN 500MG CAP|1",
+      "xref_check": "^OR(100,\"C\",\"101;DPT(\",9703)=1",
+      "akka_check": "HTTP 200 PatientChartEntity.OrderPlaced + SafetyAlertConsumer triggered",
+      "matched": true
+    }
+  ],
+  "clone_container": "va-east-btrfs-clone-98",
+  "clone_destroyed": true,
+  "passed": 3,
+  "storage_driver": "Podman rootless Btrfs CoW clone",
+  "timestamp": "2026-12-05T05:55:18Z",
+  "total": 3,
+  "wall_seconds": 20.004536541
+}

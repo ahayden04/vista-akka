@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XU — KERNEL — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="../index.html">Overview</a><a href="../pitch.html">Executive Brief</a><a href="../demo.html">Live Workbench</a><a href="../architecture.html">Architecture</a><a href="../oracle.html">VistA + RPMS Oracle</a><a class="active" href="../packages.html">Package Graph (469)</a><a href="../factory.html">Migration Factory</a><a href="../akka-specify.html">Akka Specify Report</a><a href="../rpms.html">IHS RPMS Federation</a><a href="../changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<p><a href="../packages.html">← Back to All 469 Packages</a></p>
+<h1><code>XU</code> — KERNEL</h1>
+<p class="subtitle">^DIC(9.4) IEN <code>163</code> · Wave <code>0</code> · <span class="badge b-retire">retire</span> · <span class="badge b-platform_replaced">platform_replaced</span></p>
+<div class="card">
+  <p><strong>Legacy Description:</strong> SIGN-ON, SECURITY, MENU DRIVER, DEVICES, TASKMAN</p>
+  <p><strong>Akka SDK 3.7.3 Modernization Spec:</strong> Akka Runtime IAM, JWT Auth &amp; Cluster Membership (replaces VistA Kernel)</p>
+  <p><strong>Akka Module:</strong> <code>akka.javasdk.runtime</code> · <strong>Components:</strong> <span class="meta">Akka Platform Runtime</span></p>
+  <p><strong>Phase 2 Semantic Parity:</strong> <code>49</code> ^DD files / <code>1041</code> typed fields · <code>44/44</code> RPCs translated &amp; compiled · <strong><code>1/1</code> (100.0%)</strong> live YottaDB differential SHADOW <code>0-diff</code> (42 write/kernel, 0 missing in VEHU)</p>
+  <p><strong>Oracle Parity Checks:</strong> <code>49/49</code> passed · <strong>Self-Repairs:</strong> <code>0</code> · <strong>Model:</strong> <code>architecture-map + live-oracle</code></p>
+  <p><strong>Depends On (28):</strong> <a href="z-12.html"><code>Z</code> (TEMPORARY)</a>, <a href="sd-16.html"><code>SD</code> (SCHEDULING)</a>, <a href="z-17.html"><code>%Z</code> (UTILITIES)</a>, <a href="ps-18.html"><code>PS</code> (PHARMACY)</a>, <a href="va-44.html"><code>VA</code> (VETERANS ADMINISTRATION)</a>, <a href="zt-50.html"><code>ZT</code> (TASK-MANAGER QUEUEING)</a>, <a href="xm-54.html"><code>XM</code> (MAILMAN)</a>, <a href="rt-72.html"><code>RT</code> (RECORD TRACKING)</a>, <a href="sow-73.html"><code>SOW</code> (SOCIAL WORK)</a>, <a href="xq-94.html"><code>XQ</code> (MENU DRIVER)</a>, <a href="dpt-105.html"><code>DPT</code> (PATIENT FILE)</a>, <a href="dg-114.html"><code>DG</code> (REGISTRATION)</a>, <a href="pso-141.html"><code>PSO</code> (OUTPATIENT PHARMACY)</a>, <a href="a4a7-159.html"><code>A4A7</code> (NEW PERSON)</a>, <a href="psod-188.html"><code>PSOD</code> (DUE ENHANCEMENT PATCH)</a>, <a href="ib-192.html"><code>IB</code> (INTEGRATED BILLING)</a>, <a href="prs-230.html"><code>PRS</code> (PAID)</a>, <a href="hl-304.html"><code>HL</code> (HEALTH LEVEL SEVEN)</a>, <a href="di-309.html"><code>DI</code> (VA FILEMAN)</a>, <a href="valm-313.html"><code>VALM</code> (LIST MANAGER)</a>, <a href="xt-349.html"><code>XT</code> (TOOLKIT)</a>, <a href="xqor-399.html"><code>XQOR</code> (UNWINDER)</a>, <a href="xwb-501.html"><code>XWB</code> (RPC BROKER)</a>, <a href="hdi-559.html"><code>HDI</code> (HEALTH DATA &amp; INFORMATICS)</a>, <a href="xobw-571.html"><code>XOBW</code> (WEB SERVICES CLIENT)</a>, <a href="kmpv-582.html"><code>KMPV</code> (VISTA SYSTEM MONITOR)</a>, <a href="kmp-584.html"><code>KMP</code> (CAPACITY MANAGEMENT)</a>, <a href="u-586.html"><code>%u</code> (MASH UTILITIES)</a></p>
+  <p><strong>Depended On By (210):</strong> <a href="yt-2.html"><code>YT</code> (PSYCHODIAGNOSTICS)</a>, <a href="z-12.html"><code>Z</code> (TEMPORARY)</a>, <a href="su-14.html"><code>SU</code> (SUPPLY)</a>, <a href="sd-16.html"><code>SD</code> (SCHEDULING)</a>, <a href="z-17.html"><code>%Z</code> (UTILITIES)</a>, <a href="ps-18.html"><code>PS</code> (PHARMACY)</a>, <a href="lr-26.html"><code>LR</code> (LAB SERVICE)</a>, <a href="nur-28.html"><code>NUR</code> (NURSING SERVICE)</a>, <a href="ra-31.html"><code>RA</code> (RADIOLOGY/NUCLEAR MEDICINE)</a>, <a href="en-33.html"><code>EN</code> (ENGINEERING)</a>, <a href="va-44.html"><code>VA</code> (VETERANS ADMINISTRATION)</a>, <a href="zt-50.html"><code>ZT</code> (TASK-MANAGER QUEUEING)</a>, <a href="la-53.html"><code>LA</code> (AUTOMATED LAB INSTRUMENTS)</a>, <a href="xm-54.html"><code>XM</code> (MAILMAN)</a>, <a href="dent-58.html"><code>DENT</code> (DENTAL)</a>, <a href="rt-72.html"><code>RT</code> (RECORD TRACKING)</a>, <a href="sow-73.html"><code>SOW</code> (SOCIAL WORK)</a>, <a href="xq-94.html"><code>XQ</code> (MENU DRIVER)</a>, <a href="pf-96.html"><code>PF</code> (PATIENT FUNDS ACCOUNTING)</a>, <a href="ut-98.html"><code>UT</code> (OKC SYSTEM MANAGMENT)</a>, <a href="dpt-105.html"><code>DPT</code> (PATIENT FILE)</a>, <a href="dg-114.html"><code>DG</code> (REGISTRATION)</a>, <a href="psiv-115.html"><code>PSIV</code> (IV MEDICATIONS)</a>, <a href="psoa-116.html"><code>PSOA</code> (OUTPATIENT PHARMACY ARCHIVING)</a>, <a href="psg-117.html"><code>PSG</code> (UNIT DOSE MEDICATIONS)</a>, <a href="fh-119.html"><code>FH</code> (DIETETICS)</a>, <a href="prc-121.html"><code>PRC</code> (IFCAP)</a>, <a href="lrls-129.html"><code>LRLS</code> (AMIS/CAP)</a>, <a href="dvb-135.html"><code>DVB</code> (HINQ)</a>, <a href="psn-136.html"><code>PSN</code> (NATIONAL DRUG FILE)</a>, <a href="a1ax-137.html"><code>A1AX</code> (EXT REV TRACK)</a>, <a href="mcar-139.html"><code>MCAR</code> (MEDICINE/CARDIOLOGY)</a>, <a href="pso-141.html"><code>PSO</code> (OUTPATIENT PHARMACY)</a>, <a href="nurx-146.html"><code>NURX</code> (NURSING FIXES)</a>, <a href="onc-150.html"><code>ONC</code> (ONCOLOGY)</a>, <a href="prpf-151.html"><code>PRPF</code> (INTEGRATED PATIENT FUNDS)</a>, <a href="icd-152.html"><code>ICD</code> (DRG GROUPER)</a>, <a href="gec-154.html"><code>GEC</code> (GENERIC CODE SHEET)</a>, <a href="psoc-157.html"><code>PSOC</code> (OP PHARMACY WITH VA CLASS)</a>, <a href="a4a7-159.html"><code>A4A7</code> (NEW PERSON)</a>, <a href="gmts-160.html"><code>GMTS</code> (HEALTH SUMMARY)</a>, <a href="dgcr-165.html"><code>DGCR</code> (UB-82 BILLING)</a>, <a href="ys-166.html"><code>YS</code> (MENTAL HEALTH)</a>, <a href="sr-167.html"><code>SR</code> (SURGERY)</a>, <a href="psol-168.html"><code>PSOL</code> (PSOL)</a>, <a href="or-170.html"><code>OR</code> (ORDER ENTRY/RESULTS REPORTING)</a>, <a href="mc-171.html"><code>MC</code> (MEDICINE)</a>, <a href="dvba-173.html"><code>DVBA</code> (AUTOMATED MED INFO EXCHANGE)</a>, <a href="prcz-174.html"><code>PRCZ</code> (IFCAP ACCOUNTS RECEIVABLE)</a>, <a href="xqaq-177.html"><code>XQAQ</code> (ZQUALITY ASSURANCE)</a>, <a href="absv-184.html"><code>ABSV</code> (VOLUNTARY TIMEKEEPING)</a>, <a href="dipk-185.html"><code>DIPK</code> (DIPK (PACKAGE FILE INIT))</a>, <a href="psod-188.html"><code>PSOD</code> (DUE ENHANCEMENT PATCH)</a>, <a href="ib-192.html"><code>IB</code> (INTEGRATED BILLING)</a>, <a href="dgyp-195.html"><code>DGYP</code> (MAS V5.0 PRE-PACKET)</a>, <a href="psj-197.html"><code>PSJ</code> (INPATIENT MEDICATIONS)</a>, <a href="vaq-201.html"><code>VAQ</code> (PATIENT DATA EXCHANGE)</a>, <a href="qaq-207.html"><code>QAQ</code> (QUALITY ASSURANCE INTEGRATION)</a>, <a href="prs-230.html"><code>PRS</code> (PAID)</a>, <a href="psj4-243.html"><code>PSJ4</code> (INPATIENT MEDS V4 PRE-RELEASE)</a>, <a href="gmra-247.html"><code>GMRA</code> (ADVERSE REACTION TRACKING)</a>, <a href="rmpf-248.html"><code>RMPF</code> (REMOTE ORDER/ENTRY SYSTEM)</a>, <a href="rmpr-249.html"><code>RMPR</code> (PROSTHETICS)</a>, <a href="enar-251.html"><code>ENAR</code> (ENGINEERING ARCHIVING)</a>, <a href="nurc-254.html"><code>NURC</code> (NURSING CLINICAL)</a>, <a href="nura-255.html"><code>NURA</code> (NURSING ADMINISTRATION)</a>, <a href="rmps-259.html"><code>RMPS</code> (RMPS)</a>, <a href="prca-261.html"><code>PRCA</code> (ACCOUNTS RECEIVABLE)</a>, <a href="qap-268.html"><code>QAP</code> (SURVEY GENERATOR)</a>, <a href="onc2-272.html"><code>ONC2</code> (ONC2)</a>, <a href="eeo-274.html"><code>EEO</code> (EEO COMPLAINT TRACKING)</a>, <a href="psd-276.html"><code>PSD</code> (CONTROLLED SUBSTANCES)</a>, <a href="iby2-278.html"><code>IBY2</code> (IB V1.5 PATCH 6)</a>, <a href="a1bf-281.html"><code>A1BF</code> (A1BF RESPONSE TIME)</a>, <a href="psa-287.html"><code>PSA</code> (DRUG ACCOUNTABILITY)</a>, <a href="raac-290.html"><code>RAAC</code> (RAAC)</a>, <a href="gmrc-294.html"><code>GMRC</code> (CONSULT/REQUEST TRACKING)</a>, <a href="lrx-295.html"><code>LRX</code> (LAB ORDER ENTRY)</a>, <a href="gmrp-296.html"><code>GMRP</code> (PROGRESS NOTES)</a>, <a href="mcb-299.html"><code>MCB</code> (MCBI)</a>, <a href="iby3-301.html"><code>IBY3</code> (INCOME EXEMPTION PATCH)</a>, <a href="hl-304.html"><code>HL</code> (HEALTH LEVEL SEVEN)</a>, <a href="di-309.html"><code>DI</code> (VA FILEMAN)</a>, <a href="ivm-312.html"><code>IVM</code> (INCOME VERIFICATION MATCH)</a>, <a href="valm-313.html"><code>VALM</code> (LIST MANAGER)</a>, <a href="mce-315.html"><code>MCE</code> (MCEI)</a>, <a href="a2ap-317.html"><code>A2AP</code> (ZPEH)</a>, <a href="qan2-318.html"><code>QAN2</code> (INCIDENT REPORTING PART TWO)</a>, <a href="prcp-326.html"><code>PRCP</code> (GENERIC INVENTORY PACKAGE)</a>, <a href="iby1-327.html"><code>IBY1</code> (INTEGRATED BILLING PATCH)</a>, <a href="hbh-328.html"><code>HBH</code> (HOSPITAL BASED HOME CARE)</a>, <a href="fb-344.html"><code>FB</code> (FEE BASIS)</a>, <a href="xt-349.html"><code>XT</code> (TOOLKIT)</a>, <a href="psoe-355.html"><code>PSOE</code> (PSOE (PSO*6*74))</a>, <a href="ibde-358.html"><code>IBDE</code> (IB ENCOUNTER FORM IMP/EXP)</a>, <a href="qac-359.html"><code>QAC</code> (PATIENT REPRESENTATIVE)</a>, <a href="rcnr-361.html"><code>RCNR</code> (AR NATIONAL DATABASE)</a>, <a href="iby4-364.html"><code>IBY4</code> (IBY4 RESET BILLABLE EVENTS)</a>, <a href="es-366.html"><code>ES</code> (POLICE &amp; SECURITY)</a>, <a href="psu-367.html"><code>PSU</code> (PHARMACY BENEFITS MANAGEMENT)</a>, <a href="iby5-373.html"><code>IBY5</code> (IBY5 IVM SUPPORT PATCH)</a>, <a href="iby6-385.html"><code>IBY6</code> (IB PATCH 18)</a>, <a href="enpl-387.html"><code>ENPL</code> (ENPL)</a>, <a href="xqor-399.html"><code>XQOR</code> (UNWINDER)</a>, <a href="gmpl-402.html"><code>GMPL</code> (PROBLEM LIST)</a>, <a href="iby8-405.html"><code>IBY8</code> (IB UNBILLED AMOUNTS PATCH)</a>, <a href="psob-418.html"><code>PSOB</code> (OUTPATIENT PATCH (PSO*6*136))</a>, <a href="sdyp-424.html"><code>SDYP</code> (SDYP PRIMARY CARE FIELDS)</a>, <a href="dgys-425.html"><code>DGYS</code> (DGYS - FOR PATCH DG*5.3*54)</a>, <a href="ppp-427.html"><code>PPP</code> (PHARMACY PRESCRIPTION PRACTICE)</a>, <a href="psoh-429.html"><code>PSOH</code> (PSOH)</a>, <a href="prsx-432.html"><code>PRSX</code> (PRSE FIXES)</a>, <a href="dgy1-449.html"><code>DGY1</code> (DGY1 DG*5.3*60)</a>, <a href="sroa-450.html"><code>SROA</code> (SURGERY PATCH SR*3*38)</a>, <a href="xpd-453.html"><code>XPD</code> (KIDS)</a>, <a href="afjx-454.html"><code>AFJX</code> (NETWORK HEALTH EXCHANGE)</a>, <a href="ibql-456.html"><code>IBQL</code> (UTILIZATION MGMT ROLLUP LOCAL)</a>, <a href="ibyd-460.html"><code>IBYD</code> (IBYD - PATCH IB*2*44)</a>, <a href="rtyd-468.html"><code>RTYD</code> (RT PATCH 23)</a>, <a href="xucs-477.html"><code>XUCS</code> (MSM CAPACITY MANAGEMENT)</a>, <a href="la7-480.html"><code>LA7</code> (LAB MESSAGING)</a>, <a href="ysa-481.html"><code>YSA</code> (YS*5.01*10 (MENTAL HEALTH))</a>, <a href="ibd-485.html"><code>IBD</code> (AUTOMATED INFO COLLECTION SYS)</a>, <a href="ibj-496.html"><code>IBJ</code> (IB JOINT INQUIRY)</a>, <a href="enxi-497.html"><code>ENXI</code> (ENXI)</a>, <a href="ec-499.html"><code>EC</code> (EVENT CAPTURE)</a>, <a href="xwb-501.html"><code>XWB</code> (RPC BROKER)</a>, <a href="gmry-502.html"><code>GMRY</code> (GEN. MED. REC. - I/O)</a>, <a href="gmrv-503.html"><code>GMRV</code> (GEN. MED. REC. - VITALS)</a>, <a href="gmrg-504.html"><code>GMRG</code> (GEN. MED. REC. - GENERATOR)</a>, <a href="nurq-505.html"><code>NURQ</code> (NURSING QA)</a>, <a href="vsit-506.html"><code>VSIT</code> (VISIT TRACKING)</a>, <a href="px-507.html"><code>PX</code> (PCE PATIENT CARE ENCOUNTER)</a>, <a href="prcn-508.html"><code>PRCN</code> (EQUIPMENT/TURN-IN REQUIEST)</a>, <a href="ackq-509.html"><code>ACKQ</code> (QUASAR)</a>, <a href="lrar-510.html"><code>LRAR</code> (LABORATORY ARCHIVING)</a>, <a href="lex-512.html"><code>LEX</code> (LEXICON UTILITY)</a>, <a href="ecx-513.html"><code>ECX</code> (DSS EXTRACTS)</a>, <a href="icpt-514.html"><code>ICPT</code> (CPT/HCPCS CODES)</a>, <a href="usr-515.html"><code>USR</code> (AUTHORIZATION/SUBSCRIPTION)</a>, <a href="tiu-516.html"><code>TIU</code> (TEXT INTEGRATION UTILITIES)</a>, <a href="pss-517.html"><code>PSS</code> (PHARMACY DATA MANAGEMENT)</a>, <a href="xvvm-518.html"><code>XVVM</code> (VPE SHELL)</a>, <a href="lbr-519.html"><code>LBR</code> (LIBRARY)</a>, <a href="a7r-520.html"><code>A7R</code> (NDBI)</a>, <a href="anrv-521.html"><code>ANRV</code> (VISUAL IMPAIRMENT SERVICE TEAM)</a>, <a href="wv-522.html"><code>WV</code> (WOMEN&#39;S HEALTH)</a>, <a href="oops-523.html"><code>OOPS</code> (ASISTS)</a>, <a href="fsc-524.html"><code>FSC</code> (NOIS)</a>, <a href="rg-525.html"><code>RG</code> (CLINICAL INFO RESOURCE NETWORK)</a>, <a href="kmpr-527.html"><code>KMPR</code> (CAPACITY MANAGEMENT - RUM)</a>, <a href="psx-528.html"><code>PSX</code> (CMOP)</a>, <a href="mag-530.html"><code>MAG</code> (IMAGING)</a>, <a href="kmps-531.html"><code>KMPS</code> (SAGG PROJECT)</a>, <a href="psb-533.html"><code>PSB</code> (BAR CODE MED ADMIN)</a>, <a href="pxrm-534.html"><code>PXRM</code> (CLINICAL REMINDERS)</a>, <a href="rgut-535.html"><code>RGUT</code> (RUN TIME LIBRARY)</a>, <a href="rged-536.html"><code>RGED</code> (EXTENSIBLE EDITOR)</a>, <a href="mpif-537.html"><code>MPIF</code> (MASTER PATIENT INDEX VISTA)</a>, <a href="eas-538.html"><code>EAS</code> (ENROLLMENT APPLICATION SYSTEM)</a>, <a href="ror-540.html"><code>ROR</code> (CLINICAL CASE REGISTRIES)</a>, <a href="xobu-541.html"><code>XOBU</code> (FOUNDATIONS)</a>, <a href="xobv-542.html"><code>XOBV</code> (VISTALINK)</a>, <a href="xobs-543.html"><code>XOBS</code> (VISTALINK SECURITY)</a>, <a href="xhd-544.html"><code>XHD</code> (HEALTHEVET DESKTOP)</a>, <a href="orrc-545.html"><code>ORRC</code> (CARE MANAGEMENT)</a>, <a href="dgbt-546.html"><code>DGBT</code> (BENEFICIARY TRAVEL)</a>, <a href="kmpd-547.html"><code>KMPD</code> (CAPACITY MANAGEMENT TOOLS)</a>, <a href="rmim-548.html"><code>RMIM</code> (FUNCTIONAL INDEPENDENCE)</a>, <a href="evet-551.html"><code>EVET</code> (HEALTH EVET)</a>, <a href="dsir-552.html"><code>DSIR</code> (RELEASE OF INFORMATION - DSSI)</a>, <a href="bps-553.html"><code>BPS</code> (E CLAIMS MGMT ENGINE)</a>, <a href="dgj-554.html"><code>DGJ</code> (INCOMPLETE RECORDS TRACKING)</a>, <a href="vejd-555.html"><code>VEJD</code> (VENDOR - DOCUMENT STORAGE SYS)</a>, <a href="dsic-556.html"><code>DSIC</code> (VA CERTIFIED COMPONENTS - DSSI)</a>, <a href="md-557.html"><code>MD</code> (CLINICAL PROCEDURES)</a>, <a href="mhv-558.html"><code>MHV</code> (My HealtheVet)</a>, <a href="hdi-559.html"><code>HDI</code> (HEALTH DATA &amp; INFORMATICS)</a>, <a href="vdef-560.html"><code>VDEF</code> (VDEF)</a>, <a href="xobe-561.html"><code>XOBE</code> (ELECTRONIC SIGNATURE)</a>, <a href="crhd-562.html"><code>CRHD</code> (SHIFT CHANGE HANDOFF TOOL)</a>, <a href="wii-564.html"><code>WII</code> (WOUNDED INJURED ILL WARRIORS)</a>, <a href="vbec-565.html"><code>VBEC</code> (VBECS)</a>, <a href="cwma-566.html"><code>CWMA</code> (CW GUIMail)</a>, <a href="dsiv-568.html"><code>DSIV</code> (INSURANCE CAPTURE BUFFER)</a>, <a href="mmrs-569.html"><code>MMRS</code> (MDRO INITIATIVE REPORTS)</a>, <a href="edp-570.html"><code>EDP</code> (EMERGENCY DEPARTMENT)</a>, <a href="xobw-571.html"><code>XOBW</code> (WEB SERVICES CLIENT)</a>, <a href="vpr-572.html"><code>VPR</code> (VIRTUAL PATIENT RECORD)</a>, <a href="nupa-573.html"><code>NUPA</code> (PATIENT ASSESSMENT DOCUM)</a>, <a href="vps-574.html"><code>VPS</code> (VPS KIOSK)</a>, <a href="zlv-575.html"><code>ZLV</code> (LONGVIEW)</a>, <a href="mbaa-576.html"><code>MBAA</code> (SCHEDULING CALENDAR VIEW)</a>, <a href="viab-577.html"><code>VIAB</code> (VISTA INTEGRATION ADAPTER)</a>, <a href="hmp-578.html"><code>HMP</code> (HEALTH MANAGEMENT PLATFORM)</a>, <a href="viaa-579.html"><code>VIAA</code> (REAL TIME LOCATION SYSTEM)</a>, <a href="xmdb-580.html"><code>XMDB</code> (MAILMAN DOMAIN UPDATES)</a>, <a href="nhin-581.html"><code>NHIN</code> (NATIONAL HEALTH INFO NETWORK)</a>, <a href="kmpv-582.html"><code>KMPV</code> (VISTA SYSTEM MONITOR)</a>, <a href="ets-583.html"><code>ETS</code> (ENTERPRISE TERMINOLOGY SERVICE)</a>, <a href="kmp-584.html"><code>KMP</code> (CAPACITY MANAGEMENT)</a>, <a href="xtml-585.html"><code>XTML</code> (Log4M)</a>, <a href="webg-587.html"><code>WEBG</code> (WEB VISTA REMOTE ACCESS MANAGEMENT)</a>, <a href="jlv-588.html"><code>JLV</code> (JOINT LEGACY VIEWER)</a>, <a href="prea-589.html"><code>PREA</code> (ADVANCED MEDICATION PLATFORM)</a>, <a href="mhe-591.html"><code>MHE</code> (MEDICAL HEALTH ESCREENING)</a>, <a href="vdi-592.html"><code>VDI</code> (VETERANS DATA INTEGRATION AND FEDERATION)</a>, <a href="isi-593.html"><code>ISI</code> (ISI IMAGING)</a>, <a href="ehm-594.html"><code>EHM</code> (ELECTRONIC HEALTH MODERNIZATION)</a>, <a href="rmpv-596.html"><code>RMPV</code> (RMPV)</a></p>
+  <p><strong>MUMPS Routines:</strong> 660</p>
+</div>
+<h2>Owned FileMan Files (49)</h2>
+<table><thead><tr><th>File #</th><th>Name</th><th>Global Root</th><th>Fields</th></tr></thead><tbody><tr><td><code>105</code></td><td>MICOM LOADER</td><td><code>^%ZIS(&#34;Z&#34;,105,</code></td><td>4</td></tr><tr><td><code>106</code></td><td>MICOM CONTENTION DEVICES</td><td><code>^%ZIS(&#34;Z&#34;,106,</code></td><td>4</td></tr><tr><td><code>107</code></td><td>MICOM STATISTICS</td><td><code>^%ZISL(107,</code></td><td>7</td></tr><tr><td><code>107.1</code></td><td>MICOM ACTION TYPES</td><td><code>^%ZISL(107.1,</code></td><td>2</td></tr><tr><td><code>107.2</code></td><td>MICOM LINE ASSIGNMENTS</td><td><code>^%ZISL(107.2,</code></td><td>3</td></tr><tr><td><code>107.3</code></td><td>MICOM PORT ASSIGNMENTS</td><td><code>^%ZISL(107.3,</code></td><td>4</td></tr><tr><td><code>108</code></td><td>MICOM SITE PARAMETERS</td><td><code>^%ZIS(&#34;Z&#34;,108,</code></td><td>10</td></tr><tr><td><code>14.5</code></td><td>VOLUME SET</td><td><code>^%ZIS(14.5,</code></td><td>12</td></tr><tr><td><code>14.6</code></td><td>UCI ASSOCIATION</td><td><code>^%ZIS(14.6,</code></td><td>7</td></tr><tr><td><code>14.7</code></td><td>TASKMAN SITE PARAMETERS</td><td><code>^%ZIS(14.7,</code></td><td>17</td></tr><tr><td><code>15</code></td><td>DUPLICATE RECORD</td><td><code>^VA(15,</code></td><td>33</td></tr><tr><td><code>15.1</code></td><td>DUPLICATE RESOLUTION</td><td><code>^VA(15.1,</code></td><td>34</td></tr><tr><td><code>19</code></td><td>OPTION</td><td><code>^DIC(19,</code></td><td>106</td></tr><tr><td><code>19.081</code></td><td>AUDIT LOG FOR OPTIONS</td><td><code>^XUSEC(19,</code></td><td>11</td></tr><tr><td><code>19.1</code></td><td>SECURITY KEY</td><td><code>^DIC(19.1,</code></td><td>9</td></tr><tr><td><code>200</code></td><td>NEW PERSON</td><td><code>^VA(200,</code></td><td>203</td></tr><tr><td><code>3.05</code></td><td>FAILED ACCESS ATTEMPTS LOG</td><td><code>^%ZUA(3.05,</code></td><td>10</td></tr><tr><td><code>3.07</code></td><td>PROGRAMMER MODE LOG</td><td><code>^%ZUA(3.07,</code></td><td>6</td></tr><tr><td><code>3.075</code></td><td>ERROR LOG</td><td><code>^%ZTER(1,</code></td><td>3</td></tr><tr><td><code>3.076</code></td><td>ERROR MESSAGES</td><td><code>^%ZTER(2,</code></td><td>8</td></tr><tr><td><code>3.081</code></td><td>SIGN-ON LOG</td><td><code>^XUSEC(0,</code></td><td>27</td></tr><tr><td><code>3.083</code></td><td>LOCKED IP or DEVICE</td><td><code>^XUSEC(3,</code></td><td>2</td></tr><tr><td><code>3.084</code></td><td>FAILED SIGNON ATTEMPTS</td><td><code>^XUSEC(4,</code></td><td>3</td></tr><tr><td><code>3.1</code></td><td>TITLE</td><td><code>^DIC(3.1,</code></td><td>1</td></tr><tr><td><code>3.2</code></td><td>TERMINAL TYPE</td><td><code>^%ZIS(2,</code></td><td>156</td></tr><tr><td><code>3.22</code></td><td>DA RETURN CODES</td><td><code>^%ZIS(3.22,</code></td><td>3</td></tr><tr><td><code>3.5</code></td><td>DEVICE</td><td><code>^%ZIS(1,</code></td><td>74</td></tr><tr><td><code>3.51</code></td><td>SPOOL DOCUMENT</td><td><code>^XMB(3.51,</code></td><td>13</td></tr><tr><td><code>3.519</code></td><td>SPOOL DATA</td><td><code>^XMBS(3.519,</code></td><td>2</td></tr><tr><td><code>3.54</code></td><td>RESOURCE</td><td><code>^%ZISL(3.54,</code></td><td>3</td></tr><tr><td><code>4</code></td><td>INSTITUTION</td><td><code>^DIC(4,</code></td><td>42</td></tr><tr><td><code>4.1</code></td><td>FACILITY TYPE</td><td><code>^DIC(4.1,</code></td><td>4</td></tr><tr><td><code>4.11</code></td><td>AGENCY</td><td><code>^DIC(4.11,</code></td><td>2</td></tr><tr><td><code>4.3</code></td><td>MAILMAN SITE PARAMETERS</td><td><code>^XMB(1,</code></td><td>68</td></tr><tr><td><code>40.5</code></td><td>HOLIDAY</td><td><code>^HOLIDAY(</code></td><td>2</td></tr><tr><td><code>6.666</code></td><td>KERNEL PKI LOGS</td><td><code>^XULOGS(6.666,</code></td><td>14</td></tr><tr><td><code>8932.1</code></td><td>PERSON CLASS</td><td><code>^USC(8932.1,</code></td><td>19</td></tr><tr><td><code>8932.2</code></td><td>PROGRAM OF STUDY</td><td><code>^USC(8932.2,</code></td><td>1</td></tr><tr><td><code>8980</code></td><td>KERMIT HOLDING</td><td><code>^DIZ(8980,</code></td><td>8</td></tr><tr><td><code>8980.2</code></td><td>PKI Digital Signatures</td><td><code>^XUSSPKI(8980.2,</code></td><td>6</td></tr><tr><td><code>8980.22</code></td><td>PKI CRL URLS</td><td><code>^XUSSPKI(8980.22,</code></td><td>3</td></tr><tr><td><code>8991</code></td><td>XTV ROUTINE CHANGES</td><td><code>^XTV(8991,</code></td><td>2</td></tr><tr><td><code>8991.19</code></td><td>XTV VERIFICATION PACKAGE</td><td><code>^XTV(8991.19,</code></td><td>3</td></tr><tr><td><code>8991.2</code></td><td>XTV GLOBAL CHANGES</td><td><code>^XTV(8991.2,</code></td><td>2</td></tr><tr><td><code>9.2</code></td><td>HELP FRAME</td><td><code>^DIC(9.2,</code></td><td>13</td></tr><tr><td><code>9.4</code></td><td>PACKAGE</td><td><code>^DIC(9.4,</code></td><td>31</td></tr><tr><td><code>9.8</code></td><td>ROUTINE</td><td><code>^DIC(9.8,</code></td><td>25</td></tr><tr><td><code>9.9</code></td><td>PATCH MONITOR</td><td><code>^XPD(9.9,</code></td><td>14</td></tr><tr><td><code>9.95</code></td><td>PATCH MONITOR PARAMETER</td><td><code>^XPD(9.95,</code></td><td>5</td></tr></tbody></table>
+<h2>Mapped RPC Broker Endpoints (44)</h2>
+<table><thead><tr><th>RPC Name</th><th>MUMPS Entry Point</th></tr></thead><tbody><tr><td><code>XUS SIGNON SETUP</code></td><td><code>SETUP^XUSRB</code></td></tr><tr><td><code>XUS SEND KEYS</code></td><td><code>SENDKEYS^XUSRB</code></td></tr><tr><td><code>XUS AV CODE</code></td><td><code>VALIDAV^XUSRB</code></td></tr><tr><td><code>XUS INTRO MSG</code></td><td><code>INTRO^XUSRB</code></td></tr><tr><td><code>XUS KEY CHECK</code></td><td><code>OWNSKEY^XUSRB</code></td></tr><tr><td><code>XUS CVC</code></td><td><code>CVC^XUSRB</code></td></tr><tr><td><code>XUS AV HELP</code></td><td><code>AVHELP^XUSRB</code></td></tr><tr><td><code>XUS DIVISION SET</code></td><td><code>DIVSET^XUSRB2</code></td></tr><tr><td><code>XUS GET USER INFO</code></td><td><code>USERINFO^XUSRB2</code></td></tr><tr><td><code>XUS DIVISION GET</code></td><td><code>DIVGET^XUSRB2</code></td></tr><tr><td><code>XUS KAAJEE GET USER VIA PROXY</code></td><td><code>USERINFO^XUSKAAJ1</code></td></tr><tr><td><code>XUS KAAJEE GET CCOW TOKEN</code></td><td><code>CCOWIP^XUSKAAJ1</code></td></tr><tr><td><code>XUS GET TOKEN</code></td><td><code>ASH^XUSRB4</code></td></tr><tr><td><code>XUS CCOW VAULT PARAM</code></td><td><code>CCOWPC^XUSRB4</code></td></tr><tr><td><code>XUS GET CCOW TOKEN</code></td><td><code>CCOW^XUSRB4</code></td></tr><tr><td><code>XUS ALLKEYS</code></td><td><code>ALLKEYS^XUSRB</code></td></tr><tr><td><code>XUPS PERSONQUERY</code></td><td><code>EN1^XUPSQRY</code></td></tr><tr><td><code>XUS SET VISITOR</code></td><td><code>SETVISIT^XUSBSE1</code></td></tr><tr><td><code>XUS GET VISITOR</code></td><td><code>GETVISIT^XUSBSE1</code></td></tr><tr><td><code>XUS KAAJEE GET USER INFO</code></td><td><code>USERINFO^XUSKAAJ</code></td></tr><tr><td><code>XUS KAAJEE LOGOUT</code></td><td><code>SIGNOFF^XUSKAAJ</code></td></tr><tr><td><code>XUS PKI GET UPN</code></td><td><code>GETUPN^XUSER2</code></td></tr><tr><td><code>XUS PKI SET UPN</code></td><td><code>SETUPN^XUSER2</code></td></tr><tr><td><code>XU EPCS EDIT</code></td><td><code>ENTRY^XUEPCSED</code></td></tr><tr><td><code>XUS IAM ADD USER</code></td><td><code>IAMAU^XUESSO3</code></td></tr><tr><td><code>XUS IAM EDIT USER</code></td><td><code>IAMEU^XUESSO3</code></td></tr><tr><td><code>XUS IAM FIND USER</code></td><td><code>IAMFU^XUESSO3</code></td></tr><tr><td><code>XUS IAM DISPLAY USER</code></td><td><code>IAMDU^XUESSO3</code></td></tr><tr><td><code>XUS ESSO VALIDATE</code></td><td><code>ESSO^XUESSO4</code></td></tr><tr><td><code>XUS IAM BIND USER</code></td><td><code>IAMBU^XUESSO4</code></td></tr><tr><td><code>XUS IAM TERMINATE USER</code></td><td><code>IAMTU^XUESSO3</code></td></tr><tr><td><code>XUS IAM REACTIVATE USER</code></td><td><code>IAMRU^XUESSO3</code></td></tr><tr><td><code>XUS BSE TOKEN</code></td><td><code>BSETOKEN^XUSBSE1</code></td></tr><tr><td><code>MPI VISTA HWS CONFIG</code></td><td><code>CHANGE^XUMVIWSC</code></td></tr><tr><td><code>XUS MVI NEW PERSON GET</code></td><td><code>GET^XUMVINPU</code></td></tr><tr><td><code>XUS MVI NEW PERSON UPDATE</code></td><td><code>UPDATE^XUMVINPU</code></td></tr><tr><td><code>XUS MVI NEW PERSON DATA</code></td><td><code>EP^XUMVIDTA</code></td></tr><tr><td><code>XUS MVI ENRICH NEW PERSON</code></td><td><code>UPDATE^XUMVIENU</code></td></tr><tr><td><code>XUS MVI NEW PERSON BULK GET</code></td><td><code>BULKGET^XUMVINPB</code></td></tr><tr><td><code>XULM GET LOCK TABLE</code></td><td><code>LOCKS^XULMRPC</code></td></tr><tr><td><code>XULM KILL PROCESS</code></td><td><code>KILLPROC^XULMRPC</code></td></tr><tr><td><code>XUS IS USER ACTIVE</code></td><td><code>ACTIVE^XUESSO4</code></td></tr><tr><td><code>XU START TLS</code></td><td><code>INITRPC^XUTLS</code></td></tr><tr><td><code>XUS MVI NEW PERSON FLD MNTR</code></td><td><code>EN^XUIAMRPC</code></td></tr></tbody></table>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="../changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

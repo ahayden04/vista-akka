@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TIU — TEXT INTEGRATION UTILITIES — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="../index.html">Overview</a><a href="../pitch.html">Executive Brief</a><a href="../demo.html">Live Workbench</a><a href="../architecture.html">Architecture</a><a href="../oracle.html">VistA + RPMS Oracle</a><a class="active" href="../packages.html">Package Graph (469)</a><a href="../factory.html">Migration Factory</a><a href="../akka-specify.html">Akka Specify Report</a><a href="../rpms.html">IHS RPMS Federation</a><a href="../changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<p><a href="../packages.html">← Back to All 469 Packages</a></p>
+<h1><code>TIU</code> — TEXT INTEGRATION UTILITIES</h1>
+<p class="subtitle">^DIC(9.4) IEN <code>516</code> · Wave <code>2</code> · <span class="badge b-tier1_clinical_spine">tier1_clinical_spine</span> · <span class="badge b-verified">verified</span></p>
+<div class="card">
+  <p><strong>Legacy Description:</strong> Text Integration Utilities </p>
+  <p><strong>Akka SDK 3.7.3 Modernization Spec:</strong> Gold-Standard Clinical Spine module implemented in Akka SDK 3.7.3 (PatientChartEntity, PatientIndexView, MpiReconciliationWorkflow, SafetyAlertConsumer, ClinicalSafetyAgent, MCP) with 100% 0-diff SHADOW parity across va-east, va-west, and va-south.</p>
+  <p><strong>Akka Module:</strong> <code>io.vistaakka.clinical.tiu</code> · <strong>Components:</strong> <span class="meta">Akka Platform Runtime</span></p>
+  <p><strong>Phase 2 Semantic Parity:</strong> <code>34</code> ^DD files / <code>433</code> typed fields · <code>129/129</code> RPCs translated &amp; compiled · <strong><code>42/75</code> (56.0%)</strong> live YottaDB differential SHADOW <code>0-diff</code> (27 write/kernel, 0 missing in VEHU)</p>
+  <p><strong>Oracle Parity Checks:</strong> <code>54/54</code> passed · <strong>Self-Repairs:</strong> <code>0</code> · <strong>Model:</strong> <code>gemini-4-neon + akka-specify</code></p>
+  <p><strong>Depends On (48):</strong> <a href="su-14.html"><code>SU</code> (SUPPLY)</a>, <a href="sd-16.html"><code>SD</code> (SCHEDULING)</a>, <a href="z-17.html"><code>%Z</code> (UTILITIES)</a>, <a href="ps-18.html"><code>PS</code> (PHARMACY)</a>, <a href="lr-26.html"><code>LR</code> (LAB SERVICE)</a>, <a href="va-44.html"><code>VA</code> (VETERANS ADMINISTRATION)</a>, <a href="xm-54.html"><code>XM</code> (MAILMAN)</a>, <a href="sow-73.html"><code>SOW</code> (SOCIAL WORK)</a>, <a href="xq-94.html"><code>XQ</code> (MENU DRIVER)</a>, <a href="dpt-105.html"><code>DPT</code> (PATIENT FILE)</a>, <a href="ic-107.html"><code>IC</code> (PTF/DRG)</a>, <a href="dg-114.html"><code>DG</code> (REGISTRATION)</a>, <a href="pso-141.html"><code>PSO</code> (OUTPATIENT PHARMACY)</a>, <a href="icd-152.html"><code>ICD</code> (DRG GROUPER)</a>, <a href="gmts-160.html"><code>GMTS</code> (HEALTH SUMMARY)</a>, <a href="xu-163.html"><code>XU</code> (KERNEL)</a>, <a href="sr-167.html"><code>SR</code> (SURGERY)</a>, <a href="or-170.html"><code>OR</code> (ORDER ENTRY/RESULTS REPORTING)</a>, <a href="ect-189.html"><code>ECT</code> (INTERIM MANAGEMENT SUPPORT)</a>, <a href="gmra-247.html"><code>GMRA</code> (ADVERSE REACTION TRACKING)</a>, <a href="gmrc-294.html"><code>GMRC</code> (CONSULT/REQUEST TRACKING)</a>, <a href="gmrp-296.html"><code>GMRP</code> (PROGRESS NOTES)</a>, <a href="hl-304.html"><code>HL</code> (HEALTH LEVEL SEVEN)</a>, <a href="di-309.html"><code>DI</code> (VA FILEMAN)</a>, <a href="valm-313.html"><code>VALM</code> (LIST MANAGER)</a>, <a href="gmrd-342.html"><code>GMRD</code> (DISCHARGE SUMMARY)</a>, <a href="xt-349.html"><code>XT</code> (TOOLKIT)</a>, <a href="psoe-355.html"><code>PSOE</code> (PSOE (PSO*6*74))</a>, <a href="xqor-399.html"><code>XQOR</code> (UNWINDER)</a>, <a href="gmpt-400.html"><code>GMPT</code> (CLINICAL LEXICON UTILITY)</a>, <a href="gmpl-402.html"><code>GMPL</code> (PROBLEM LIST)</a>, <a href="psoh-429.html"><code>PSOH</code> (PSOH)</a>, <a href="ibd-485.html"><code>IBD</code> (AUTOMATED INFO COLLECTION SYS)</a>, <a href="xwb-501.html"><code>XWB</code> (RPC BROKER)</a>, <a href="gmrv-503.html"><code>GMRV</code> (GEN. MED. REC. - VITALS)</a>, <a href="px-507.html"><code>PX</code> (PCE PATIENT CARE ENCOUNTER)</a>, <a href="lex-512.html"><code>LEX</code> (LEXICON UTILITY)</a>, <a href="icpt-514.html"><code>ICPT</code> (CPT/HCPCS CODES)</a>, <a href="usr-515.html"><code>USR</code> (AUTHORIZATION/SUBSCRIPTION)</a>, <a href="pss-517.html"><code>PSS</code> (PHARMACY DATA MANAGEMENT)</a>, <a href="wv-522.html"><code>WV</code> (WOMEN&#39;S HEALTH)</a>, <a href="mag-530.html"><code>MAG</code> (IMAGING)</a>, <a href="pxrm-534.html"><code>PXRM</code> (CLINICAL REMINDERS)</a>, <a href="mpif-537.html"><code>MPIF</code> (MASTER PATIENT INDEX VISTA)</a>, <a href="dgj-554.html"><code>DGJ</code> (INCOMPLETE RECORDS TRACKING)</a>, <a href="md-557.html"><code>MD</code> (CLINICAL PROCEDURES)</a>, <a href="hdi-559.html"><code>HDI</code> (HEALTH DATA &amp; INFORMATICS)</a>, <a href="xobw-571.html"><code>XOBW</code> (WEB SERVICES CLIENT)</a></p>
+  <p><strong>Depended On By (41):</strong> <a href="yt-2.html"><code>YT</code> (PSYCHODIAGNOSTICS)</a>, <a href="z-12.html"><code>Z</code> (TEMPORARY)</a>, <a href="su-14.html"><code>SU</code> (SUPPLY)</a>, <a href="sd-16.html"><code>SD</code> (SCHEDULING)</a>, <a href="ps-18.html"><code>PS</code> (PHARMACY)</a>, <a href="lr-26.html"><code>LR</code> (LAB SERVICE)</a>, <a href="dg-114.html"><code>DG</code> (REGISTRATION)</a>, <a href="psg-117.html"><code>PSG</code> (UNIT DOSE MEDICATIONS)</a>, <a href="fh-119.html"><code>FH</code> (DIETETICS)</a>, <a href="dvb-135.html"><code>DVB</code> (HINQ)</a>, <a href="pso-141.html"><code>PSO</code> (OUTPATIENT PHARMACY)</a>, <a href="gmts-160.html"><code>GMTS</code> (HEALTH SUMMARY)</a>, <a href="ys-166.html"><code>YS</code> (MENTAL HEALTH)</a>, <a href="sr-167.html"><code>SR</code> (SURGERY)</a>, <a href="or-170.html"><code>OR</code> (ORDER ENTRY/RESULTS REPORTING)</a>, <a href="dvba-173.html"><code>DVBA</code> (AUTOMATED MED INFO EXCHANGE)</a>, <a href="psj-197.html"><code>PSJ</code> (INPATIENT MEDICATIONS)</a>, <a href="gmra-247.html"><code>GMRA</code> (ADVERSE REACTION TRACKING)</a>, <a href="gmrc-294.html"><code>GMRC</code> (CONSULT/REQUEST TRACKING)</a>, <a href="gmrp-296.html"><code>GMRP</code> (PROGRESS NOTES)</a>, <a href="psoe-355.html"><code>PSOE</code> (PSOE (PSO*6*74))</a>, <a href="sroa-450.html"><code>SROA</code> (SURGERY PATCH SR*3*38)</a>, <a href="ysa-481.html"><code>YSA</code> (YS*5.01*10 (MENTAL HEALTH))</a>, <a href="usr-515.html"><code>USR</code> (AUTHORIZATION/SUBSCRIPTION)</a>, <a href="wv-522.html"><code>WV</code> (WOMEN&#39;S HEALTH)</a>, <a href="mag-530.html"><code>MAG</code> (IMAGING)</a>, <a href="pxrm-534.html"><code>PXRM</code> (CLINICAL REMINDERS)</a>, <a href="xhd-544.html"><code>XHD</code> (HEALTHEVET DESKTOP)</a>, <a href="rmim-548.html"><code>RMIM</code> (FUNCTIONAL INDEPENDENCE)</a>, <a href="evet-551.html"><code>EVET</code> (HEALTH EVET)</a>, <a href="vejd-555.html"><code>VEJD</code> (VENDOR - DOCUMENT STORAGE SYS)</a>, <a href="dsic-556.html"><code>DSIC</code> (VA CERTIFIED COMPONENTS - DSSI)</a>, <a href="md-557.html"><code>MD</code> (CLINICAL PROCEDURES)</a>, <a href="edp-570.html"><code>EDP</code> (EMERGENCY DEPARTMENT)</a>, <a href="vpr-572.html"><code>VPR</code> (VIRTUAL PATIENT RECORD)</a>, <a href="nupa-573.html"><code>NUPA</code> (PATIENT ASSESSMENT DOCUM)</a>, <a href="vps-574.html"><code>VPS</code> (VPS KIOSK)</a>, <a href="viab-577.html"><code>VIAB</code> (VISTA INTEGRATION ADAPTER)</a>, <a href="hmp-578.html"><code>HMP</code> (HEALTH MANAGEMENT PLATFORM)</a>, <a href="nhin-581.html"><code>NHIN</code> (NATIONAL HEALTH INFO NETWORK)</a>, <a href="isi-593.html"><code>ISI</code> (ISI IMAGING)</a></p>
+  <p><strong>MUMPS Routines:</strong> 546</p>
+</div>
+<h2>Owned FileMan Files (34)</h2>
+<table><thead><tr><th>File #</th><th>Name</th><th>Global Root</th><th>Fields</th></tr></thead><tbody><tr><td><code>8925</code></td><td>TIU DOCUMENT</td><td><code>^TIU(8925,</code></td><td>75</td></tr><tr><td><code>8925.1</code></td><td>TIU DOCUMENT DEFINITION</td><td><code>^TIU(8925.1,</code></td><td>54</td></tr><tr><td><code>8925.2</code></td><td>TIU UPLOAD BUFFER</td><td><code>^TIU(8925.2,</code></td><td>6</td></tr><tr><td><code>8925.3</code></td><td>TIU UPLOAD ERROR DEFINITION</td><td><code>^TIU(8925.3,</code></td><td>4</td></tr><tr><td><code>8925.4</code></td><td>TIU UPLOAD LOG</td><td><code>^TIU(8925.4,</code></td><td>11</td></tr><tr><td><code>8925.5</code></td><td>TIU AUDIT TRAIL</td><td><code>^TIU(8925.5,</code></td><td>26</td></tr><tr><td><code>8925.6</code></td><td>TIU STATUS</td><td><code>^TIU(8925.6,</code></td><td>8</td></tr><tr><td><code>8925.7</code></td><td>TIU MULTIPLE SIGNATURE</td><td><code>^TIU(8925.7,</code></td><td>9</td></tr><tr><td><code>8925.71</code></td><td>TIU TEXT EVENTS</td><td><code>^TIU(8925.71,</code></td><td>11</td></tr><tr><td><code>8925.8</code></td><td>TIU SEARCH CATEGORIES</td><td><code>^TIU(8925.8,</code></td><td>7</td></tr><tr><td><code>8925.9</code></td><td>TIU PROBLEM LINK</td><td><code>^TIU(8925.9,</code></td><td>6</td></tr><tr><td><code>8925.91</code></td><td>TIU EXTERNAL DATA LINK</td><td><code>^TIU(8925.91,</code></td><td>3</td></tr><tr><td><code>8925.93</code></td><td>TIU PRINT PARAMETERS</td><td><code>^TIU(8925.93,</code></td><td>5</td></tr><tr><td><code>8925.94</code></td><td>TIU DIVISION PRINT PARAMETERS</td><td><code>^TIU(8925.94,</code></td><td>4</td></tr><tr><td><code>8925.95</code></td><td>TIU DOCUMENT PARAMETERS</td><td><code>^TIU(8925.95,</code></td><td>35</td></tr><tr><td><code>8925.97</code></td><td>TIU CONVERSIONS</td><td><code>^TIU(8925.97,</code></td><td>11</td></tr><tr><td><code>8925.98</code></td><td>TIU PERSONAL DOCUMENT TYPE LIST</td><td><code>^TIU(8925.98,</code></td><td>5</td></tr><tr><td><code>8925.99</code></td><td>TIU PARAMETERS</td><td><code>^TIU(8925.99,</code></td><td>31</td></tr><tr><td><code>8926</code></td><td>TIU PERSONAL PREFERENCES</td><td><code>^TIU(8926,</code></td><td>15</td></tr><tr><td><code>8926.1</code></td><td>TIU VHA ENTERPRISE STANDARD TITLE</td><td><code>^TIU(8926.1,</code></td><td>10</td></tr><tr><td><code>8926.2</code></td><td>TIU LOINC SUBJECT MATTER DOMAIN</td><td><code>^TIU(8926.2,</code></td><td>5</td></tr><tr><td><code>8926.3</code></td><td>TIU LOINC ROLE</td><td><code>^TIU(8926.3,</code></td><td>5</td></tr><tr><td><code>8926.4</code></td><td>TIU LOINC SETTING</td><td><code>^TIU(8926.4,</code></td><td>5</td></tr><tr><td><code>8926.5</code></td><td>TIU LOINC SERVICE</td><td><code>^TIU(8926.5,</code></td><td>5</td></tr><tr><td><code>8926.6</code></td><td>TIU LOINC DOCUMENT TYPE</td><td><code>^TIU(8926.6,</code></td><td>5</td></tr><tr><td><code>8926.72</code></td><td>TIU LOINC SMD SYNONYMS</td><td><code>^TIU(8926.72,</code></td><td>2</td></tr><tr><td><code>8926.73</code></td><td>TIU LOINC ROLE SYNONYMS</td><td><code>^TIU(8926.73,</code></td><td>2</td></tr><tr><td><code>8926.74</code></td><td>TIU LOINC SETTING SYNONYMS</td><td><code>^TIU(8926.74,</code></td><td>2</td></tr><tr><td><code>8926.75</code></td><td>TIU LOINC SERVICE SYNONYMS</td><td><code>^TIU(8926.75,</code></td><td>2</td></tr><tr><td><code>8926.76</code></td><td>TIU LOINC DOCUMENT TYPE SYNONYMS</td><td><code>^TIU(8926.76,</code></td><td>2</td></tr><tr><td><code>8927</code></td><td>TIU TEMPLATE</td><td><code>^TIU(8927,</code></td><td>23</td></tr><tr><td><code>8927.1</code></td><td>TIU TEMPLATE FIELD</td><td><code>^TIU(8927.1,</code></td><td>20</td></tr><tr><td><code>8927.9</code></td><td>TIU UNAUTHORIZED ABBREVIATION</td><td><code>^TIU(8927.9,</code></td><td>5</td></tr><tr><td><code>8928</code></td><td>PASTED TEXT TRACKING</td><td><code>^TIUP(8928,</code></td><td>14</td></tr></tbody></table>
+<h2>Mapped RPC Broker Endpoints (129)</h2>
+<table><thead><tr><th>RPC Name</th><th>MUMPS Entry Point</th></tr></thead><tbody><tr><td><code>TIU NOTES</code></td><td><code>NOTES^TIUSRVLO</code></td></tr><tr><td><code>TIU GET RECORD TEXT</code></td><td><code>TGET^TIUSRVR1</code></td></tr><tr><td><code>TIU SUMMARIES</code></td><td><code>SUMMARY^TIUSRVLO</code></td></tr><tr><td><code>TIU NOTES BY VISIT</code></td><td><code>NOTES^TIUSRVLV</code></td></tr><tr><td><code>TIU SUMMARIES BY VISIT</code></td><td><code>SUMMARY^TIUSRVLV</code></td></tr><tr><td><code>TIU GET PN TITLES</code></td><td><code>NOTES^TIUSRVD</code></td></tr><tr><td><code>TIU GET DS TITLES</code></td><td><code>SUMMARY^TIUSRVD</code></td></tr><tr><td><code>TIU LOAD BOILERPLATE TEXT</code></td><td><code>BLRSHELL^TIUSRVD</code></td></tr><tr><td><code>TIU SIGN RECORD</code></td><td><code>SIGN^TIUSRVP</code></td></tr><tr><td><code>TIU GET PERSONAL PREFERENCES</code></td><td><code>GETPREF^TIUSRVR</code></td></tr><tr><td><code>TIU UPDATE RECORD</code></td><td><code>UPDATE^TIUSRVP</code></td></tr><tr><td><code>TIU REQUIRES COSIGNATURE</code></td><td><code>REQCOS^TIUSRVA</code></td></tr><tr><td><code>TIU LOAD RECORD FOR EDIT</code></td><td><code>GET4EDIT^TIUSRVR</code></td></tr><tr><td><code>TIU DETAILED DISPLAY</code></td><td><code>RPC^TIUSRV</code></td></tr><tr><td><code>TIU CREATE ADDENDUM RECORD</code></td><td><code>MAKEADD^TIUSRVP</code></td></tr><tr><td><code>TIU CREATE RECORD</code></td><td><code>MAKE^TIUSRVP</code></td></tr><tr><td><code>TIU DELETE RECORD</code></td><td><code>DELETE^TIUSRVP</code></td></tr><tr><td><code>TIU PRINT RECORD</code></td><td><code>RPC^TIUPD</code></td></tr><tr><td><code>TIU GET DOCUMENT PARAMETERS</code></td><td><code>DOCPARM^TIUSRVP1</code></td></tr><tr><td><code>TIU GET DS URGENCIES</code></td><td><code>URGENCY^TIUSRVA</code></td></tr><tr><td><code>TIU AUTHORIZATION</code></td><td><code>CANDO^TIUSRVA</code></td></tr><tr><td><code>TIU DOCUMENTS BY CONTEXT</code></td><td><code>CONTEXT^TIUSRVLO</code></td></tr><tr><td><code>TIU NOTES 16 BIT</code></td><td><code>NOTES^TIUSRVLC</code></td></tr><tr><td><code>TIU WHICH SIGNATURE ACTION</code></td><td><code>WHATACT^TIUSRVA</code></td></tr><tr><td><code>TIU IS THIS A CONSULT?</code></td><td><code>ISCNSLT^TIUCNSLT</code></td></tr><tr><td><code>TIU LONG LIST OF TITLES</code></td><td><code>LONGLIST^TIUSRVD</code></td></tr><tr><td><code>TIU PERSONAL TITLE LIST</code></td><td><code>PERSLIST^TIUSRVD</code></td></tr><tr><td><code>TIU LONG LIST CONSULT TITLES</code></td><td><code>LNGCNSLT^TIUSRVD</code></td></tr><tr><td><code>TIU IDENTIFY CONSULTS CLASS</code></td><td><code>CNSLCLAS^TIUSRVD</code></td></tr><tr><td><code>ORWORB GET TIU ALERT INFO</code></td><td><code>GETALRT^TIUSRVR</code></td></tr><tr><td><code>TIU GET ADDITIONAL SIGNERS</code></td><td><code>GETSIGNR^TIULX</code></td></tr><tr><td><code>TIU UPDATE ADDITIONAL SIGNERS</code></td><td><code>IDSIGNRS^TIULX</code></td></tr><tr><td><code>TIU LOCK RECORD</code></td><td><code>LOCK^TIUSRVP</code></td></tr><tr><td><code>TIU UNLOCK RECORD</code></td><td><code>UNLOCK^TIUSRVP</code></td></tr><tr><td><code>TIU CAN CHANGE COSIGNER?</code></td><td><code>CANCHCOS^TIUSRVA</code></td></tr><tr><td><code>TIU JUSTIFY DELETE?</code></td><td><code>NEEDJUST^TIUSRVA</code></td></tr><tr><td><code>TIU GET ALERT INFO</code></td><td><code>GETALRT^TIUSRVR</code></td></tr><tr><td><code>TIU GET DOC COUNT BY VISIT</code></td><td><code>DOCCNT^TIUSRVLV</code></td></tr><tr><td><code>TIU TEMPLATE GETROOTS</code></td><td><code>GETROOTS^TIUSRVT</code></td></tr><tr><td><code>TIU TEMPLATE GETITEMS</code></td><td><code>GETITEMS^TIUSRVT</code></td></tr><tr><td><code>TIU TEMPLATE GETBOIL</code></td><td><code>GETBOIL^TIUSRVT</code></td></tr><tr><td><code>TIU TEMPLATE GETTEXT</code></td><td><code>GETTEXT^TIUSRVT</code></td></tr><tr><td><code>TIU TEMPLATE ISEDITOR</code></td><td><code>ISEDITOR^TIUSRVT</code></td></tr><tr><td><code>TIU TEMPLATE GETPROOT</code></td><td><code>GETPROOT^TIUSRVT</code></td></tr><tr><td><code>TIU TEMPLATE LISTOWNR</code></td><td><code>LISTOWNR^TIUSRVT</code></td></tr><tr><td><code>TIU TEMPLATE CREATE/MODIFY</code></td><td><code>SETTMPLT^TIUSRVT</code></td></tr><tr><td><code>TIU TEMPLATE SET ITEMS</code></td><td><code>SETITEMS^TIUSRVT</code></td></tr><tr><td><code>TIU GET LIST OF OBJECTS</code></td><td><code>OBJLST^TIUSRVT</code></td></tr><tr><td><code>TIU TEMPLATE DELETE</code></td><td><code>DELETE^TIUSRVT</code></td></tr><tr><td><code>TIU TEMPLATE CHECK BOILERPLATE</code></td><td><code>BPCHECK^TIUSRVT</code></td></tr><tr><td><code>TIU LINK DOCUMENT TO IMAGE</code></td><td><code>PUTIMAGE^TIUSRVPL</code></td></tr><tr><td><code>TIU REMOVE LINK TO IMAGE</code></td><td><code>DELIMAGE^TIUSRVPL</code></td></tr><tr><td><code>TIU GET ASSOCIATED IMAGES</code></td><td><code>GETILST^TIUSRVPL</code></td></tr><tr><td><code>TIU GET DOCUMENTS FOR IMAGE</code></td><td><code>GETDLST^TIUSRVPL</code></td></tr><tr><td><code>TIU TEMPLATE ACCESS LEVEL</code></td><td><code>TACCESS^TIUSRVT2</code></td></tr><tr><td><code>TIU GET DOCUMENT TITLE</code></td><td><code>GETTITLE^TIUSRVA</code></td></tr><tr><td><code>TIU GET REQUEST</code></td><td><code>GET1405^TIUSRVR</code></td></tr><tr><td><code>TIU GET DEFAULT PROVIDER</code></td><td><code>DEFDOC^TIUSRVP1</code></td></tr><tr><td><code>TIU GET SITE PARAMETERS</code></td><td><code>SITEPARM^TIUSRVP1</code></td></tr><tr><td><code>TIU IS USER A PROVIDER?</code></td><td><code>ISAPROV^TIUSRVP1</code></td></tr><tr><td><code>TIU GET PRINT NAME</code></td><td><code>GETPNAME^TIUSRVP1</code></td></tr><tr><td><code>TIU WAS THIS SAVED?</code></td><td><code>SAVED^TIUSRVP1</code></td></tr><tr><td><code>TIU LONG LIST BOILERPLATED</code></td><td><code>LONGLIST^TIUSRVT1</code></td></tr><tr><td><code>TIU GET BOILERPLATE</code></td><td><code>TITLEBP^TIUSRVT1</code></td></tr><tr><td><code>TIU TEMPLATE GET DEFAULTS</code></td><td><code>GETDFLT^TIUSRVT2</code></td></tr><tr><td><code>TIU TEMPLATE SET DEFAULTS</code></td><td><code>SETDFLT^TIUSRVT2</code></td></tr><tr><td><code>TIU TEMPLATE GET DESCRIPTION</code></td><td><code>GETDESC^TIUSRVT1</code></td></tr><tr><td><code>TIU FIELD LOAD</code></td><td><code>LOAD^TIUSRVF</code></td></tr><tr><td><code>TIU FIELD LIST</code></td><td><code>LIST^TIUSRVF1</code></td></tr><tr><td><code>TIU FIELD CAN EDIT</code></td><td><code>CANEDIT^TIUSRVF1</code></td></tr><tr><td><code>TIU FIELD LOCK</code></td><td><code>LOCK^TIUSRVF1</code></td></tr><tr><td><code>TIU FIELD UNLOCK</code></td><td><code>UNLOCK^TIUSRVF1</code></td></tr><tr><td><code>TIU FIELD SAVE</code></td><td><code>SAVE^TIUSRVF</code></td></tr><tr><td><code>TIU FIELD IMPORT</code></td><td><code>IMPORT^TIUSRVF</code></td></tr><tr><td><code>TIU FIELD EXPORT</code></td><td><code>EXPORT^TIUSRVF</code></td></tr><tr><td><code>TIU FIELD LOAD BY IEN</code></td><td><code>LOADIEN^TIUSRVF</code></td></tr><tr><td><code>TIU FIELD NAME IS UNIQUE</code></td><td><code>ISUNIQUE^TIUSRVF1</code></td></tr><tr><td><code>TIU FIELD DELETE</code></td><td><code>DELETE^TIUSRVF1</code></td></tr><tr><td><code>TIU REMINDER DIALOGS</code></td><td><code>REMDLGS^TIUSRVT2</code></td></tr><tr><td><code>TIU REM DLG OK AS TEMPLATE</code></td><td><code>REMDLGOK^TIUSRVT2</code></td></tr><tr><td><code>TIU FIELD DOLMTEXT</code></td><td><code>DOLMTEXT^TIUSRVF1</code></td></tr><tr><td><code>TIU TEMPLATE PERSONAL OBJECTS</code></td><td><code>PERSOBJS^TIUSRVT2</code></td></tr><tr><td><code>TIU ID CAN ATTACH</code></td><td><code>CANATTCH^TIUSRVA</code></td></tr><tr><td><code>TIU ID CAN RECEIVE</code></td><td><code>CANRCV^TIUSRVA</code></td></tr><tr><td><code>TIU ID ATTACH ENTRY</code></td><td><code>IDATTCH^TIUSRVP1</code></td></tr><tr><td><code>TIU ID DETACH ENTRY</code></td><td><code>IDDTCH^TIUSRVP1</code></td></tr><tr><td><code>TIU TEMPLATE LOCK</code></td><td><code>LOCK^TIUSRVT2</code></td></tr><tr><td><code>TIU TEMPLATE UNLOCK</code></td><td><code>UNLOCK^TIUSRVT2</code></td></tr><tr><td><code>TIU USER CLASS LONG LIST</code></td><td><code>CLSLIST^TIUSRVT1</code></td></tr><tr><td><code>TIU DIV AND CLASS INFO</code></td><td><code>USERINFO^TIUSRVT1</code></td></tr><tr><td><code>TIU TEMPLATE GETLINK</code></td><td><code>GETLINK^TIUSRVT1</code></td></tr><tr><td><code>TIU TEMPLATE ALL TITLES</code></td><td><code>TITLELST^TIUSRVT1</code></td></tr><tr><td><code>TIU FIELD CHECK</code></td><td><code>CHKFLD^TIUSRVF1</code></td></tr><tr><td><code>TIU FIELD LIST ADD</code></td><td><code>XFLDLD^TIUSRVF1</code></td></tr><tr><td><code>TIU FIELD LIST IMPORT</code></td><td><code>LIMPORT^TIUSRVF1</code></td></tr><tr><td><code>TIU SET DOCUMENT TEXT</code></td><td><code>SETTEXT^TIUSRVPT</code></td></tr><tr><td><code>TIU SET ADMINISTRATIVE CLOSURE</code></td><td><code>ADMNCLOS^TIUSRVPT</code></td></tr><tr><td><code>TIU IS THIS A CLINPROC?</code></td><td><code>ISCP^TIUCP</code></td></tr><tr><td><code>TIU IDENTIFY CLINPROC CLASS</code></td><td><code>CPCLASS^TIUCP</code></td></tr><tr><td><code>TIU LONG LIST CLINPROC TITLES</code></td><td><code>LNGCP^TIUCP</code></td></tr><tr><td><code>TIU USER INACTIVE?</code></td><td><code>USRINACT^TIUSRVA</code></td></tr><tr><td><code>TIU ONE VISIT NOTE?</code></td><td><code>TIUVISIT^TIUSRVA</code></td></tr><tr><td><code>TIU HAS AUTHOR SIGNED?</code></td><td><code>AUTHSIGN^TIUSRVA</code></td></tr><tr><td><code>TIU GET DOCUMENTS FOR REQUEST</code></td><td><code>GETDOCS^TIUSRVLR</code></td></tr><tr><td><code>TIU IS THIS A SURGERY?</code></td><td><code>ISSURG^TIUSROI</code></td></tr><tr><td><code>TIU IDENTIFY SURGERY CLASS</code></td><td><code>SURGCLAS^TIUSRVD</code></td></tr><tr><td><code>TIU LONG LIST SURGERY TITLES</code></td><td><code>LNGSURG^TIUSRVD</code></td></tr><tr><td><code>TIU ISPRF</code></td><td><code>ISPRFTTL^TIUPRF2</code></td></tr><tr><td><code>TIU GET PRF ACTIONS</code></td><td><code>GETACTS^TIUPRF2</code></td></tr><tr><td><code>TIU LINK TO FLAG</code></td><td><code>LINK^TIUPRF2</code></td></tr><tr><td><code>TIU GET DOCUMENT STATUS</code></td><td><code>GETSTAT^TIUPRF2</code></td></tr><tr><td><code>TIU GET LINKED PRF NOTES</code></td><td><code>GETNOTES^TIUPRF2</code></td></tr><tr><td><code>TIU GET PRF TITLE</code></td><td><code>GETTITLE^TIUPRF2</code></td></tr><tr><td><code>TIU IS USER A USR PROVIDER</code></td><td><code>USRPROV^TIUSRVP1</code></td></tr><tr><td><code>TIU MED GET PATIENT DATA</code></td><td><code>GETPATDT^TIUMED1</code></td></tr><tr><td><code>TIU MED GET HEALTH SUMMARY</code></td><td><code>GETHS^TIUMED1</code></td></tr><tr><td><code>TIU MED LAST5</code></td><td><code>LAST5^TIUMED1</code></td></tr><tr><td><code>TIU MED LIST ALL</code></td><td><code>LISTALL^TIUMED1</code></td></tr><tr><td><code>TIU MED PATIENT MANAGEMENT</code></td><td><code>PATMAN^TIUMED1</code></td></tr><tr><td><code>TIU MED GET PATIENT LISTS</code></td><td><code>PLISTS^TIUMED1</code></td></tr><tr><td><code>TIU MED GET LIST DATA</code></td><td><code>PLISTMEM^TIUMED1</code></td></tr><tr><td><code>TIU MED GET OBJECT</code></td><td><code>GETOBJ^TIUMED1</code></td></tr><tr><td><code>TIU TEMPLATE GET TEMPLATE</code></td><td><code>GETTMPLT^TIUSRVT2</code></td></tr><tr><td><code>TIU CAN PRINT WORK/CHART COPY</code></td><td><code>WORKCHRT^TIUSRVA</code></td></tr><tr><td><code>TIU MED GET VERSION</code></td><td><code>GUIVER^TIUMED1</code></td></tr><tr><td><code>TIU LOAD RECORD TEXT</code></td><td><code>CPGT4EDT^TIUSRVR</code></td></tr><tr><td><code>TIU ANCILLARY PACKAGE MESSAGE</code></td><td><code>ANPKGMSG^TIUSRVP</code></td></tr><tr><td><code>TIU LINK SECONDARY VISIT</code></td><td><code>LNKSVST^TIUPXAP3</code></td></tr><tr><td><code>TIU NEED TO SIGN?</code></td><td><code>NDTOSIGN^TIUSRVA</code></td></tr></tbody></table>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="../changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

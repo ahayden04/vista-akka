@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YT — PSYCHODIAGNOSTICS — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="../index.html">Overview</a><a href="../pitch.html">Executive Brief</a><a href="../demo.html">Live Workbench</a><a href="../architecture.html">Architecture</a><a href="../oracle.html">VistA + RPMS Oracle</a><a class="active" href="../packages.html">Package Graph (469)</a><a href="../factory.html">Migration Factory</a><a href="../akka-specify.html">Akka Specify Report</a><a href="../rpms.html">IHS RPMS Federation</a><a href="../changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<p><a href="../packages.html">← Back to All 469 Packages</a></p>
+<h1><code>YT</code> — PSYCHODIAGNOSTICS</h1>
+<p class="subtitle">^DIC(9.4) IEN <code>2</code> · Wave <code>2</code> · <span class="badge b-factory_wave">factory_wave</span> · <span class="badge b-verified">verified</span></p>
+<div class="card">
+  <p><strong>Legacy Description:</strong> PSYCHODIAGNOSTIC PROGRAMS</p>
+  <p><strong>Akka SDK 3.7.3 Modernization Spec:</strong> Model MH test/survey definitions (files 601.71-601.76) as an event-sourced InstrumentEntity and patient administrations/scoring (601.6, 601.77) as an AssessmentEntity, exposing LISTALL/LISTONE/SCOREIT/SAVEIT/SHOWIT RPC semantics via a typed HTTP endpoint and a patient-keyed read model.</p>
+  <p><strong>Akka Module:</strong> <code>YT-PSYCHODIAGNOSTICS</code> · <strong>Components:</strong> <code>EventSourcedEntity:InstrumentEntity</code> · <code>EventSourcedEntity:AssessmentEntity</code> · <code>View:AssessmentByPatientView</code> · <code>HttpEndpoint:PsychodiagnosticsEndpoint</code></p>
+  <p><strong>Phase 2 Semantic Parity:</strong> <code>30</code> ^DD files / <code>216</code> typed fields · <code>98/98</code> RPCs translated &amp; compiled · <strong><code>34/44</code> (77.3%)</strong> live YottaDB differential SHADOW <code>0-diff</code> (33 write/kernel, 0 missing in VEHU)</p>
+  <p><strong>Oracle Parity Checks:</strong> <code>45/45</code> passed · <strong>Self-Repairs:</strong> <code>0</code> · <strong>Model:</strong> <code>local-llm/deepseek-v4.1-flash</code></p>
+  <p><strong>Depends On (25):</strong> <a href="su-14.html"><code>SU</code> (SUPPLY)</a>, <a href="sd-16.html"><code>SD</code> (SCHEDULING)</a>, <a href="z-17.html"><code>%Z</code> (UTILITIES)</a>, <a href="ps-18.html"><code>PS</code> (PHARMACY)</a>, <a href="va-44.html"><code>VA</code> (VETERANS ADMINISTRATION)</a>, <a href="xm-54.html"><code>XM</code> (MAILMAN)</a>, <a href="sow-73.html"><code>SOW</code> (SOCIAL WORK)</a>, <a href="xq-94.html"><code>XQ</code> (MENU DRIVER)</a>, <a href="dpt-105.html"><code>DPT</code> (PATIENT FILE)</a>, <a href="dg-114.html"><code>DG</code> (REGISTRATION)</a>, <a href="xu-163.html"><code>XU</code> (KERNEL)</a>, <a href="ys-166.html"><code>YS</code> (MENTAL HEALTH)</a>, <a href="or-170.html"><code>OR</code> (ORDER ENTRY/RESULTS REPORTING)</a>, <a href="hl-304.html"><code>HL</code> (HEALTH LEVEL SEVEN)</a>, <a href="di-309.html"><code>DI</code> (VA FILEMAN)</a>, <a href="valm-313.html"><code>VALM</code> (LIST MANAGER)</a>, <a href="xt-349.html"><code>XT</code> (TOOLKIT)</a>, <a href="xqor-399.html"><code>XQOR</code> (UNWINDER)</a>, <a href="ysa-481.html"><code>YSA</code> (YS*5.01*10 (MENTAL HEALTH))</a>, <a href="xwb-501.html"><code>XWB</code> (RPC BROKER)</a>, <a href="px-507.html"><code>PX</code> (PCE PATIENT CARE ENCOUNTER)</a>, <a href="tiu-516.html"><code>TIU</code> (TEXT INTEGRATION UTILITIES)</a>, <a href="pxrm-534.html"><code>PXRM</code> (CLINICAL REMINDERS)</a>, <a href="mpif-537.html"><code>MPIF</code> (MASTER PATIENT INDEX VISTA)</a>, <a href="vpr-572.html"><code>VPR</code> (VIRTUAL PATIENT RECORD)</a></p>
+  <p><strong>Depended On By (6):</strong> <a href="gmts-160.html"><code>GMTS</code> (HEALTH SUMMARY)</a>, <a href="ys-166.html"><code>YS</code> (MENTAL HEALTH)</a>, <a href="or-170.html"><code>OR</code> (ORDER ENTRY/RESULTS REPORTING)</a>, <a href="px-507.html"><code>PX</code> (PCE PATIENT CARE ENCOUNTER)</a>, <a href="pxrm-534.html"><code>PXRM</code> (CLINICAL REMINDERS)</a>, <a href="hmp-578.html"><code>HMP</code> (HEALTH MANAGEMENT PLATFORM)</a></p>
+  <p><strong>MUMPS Routines:</strong> 355</p>
+</div>
+<h2>Owned FileMan Files (30)</h2>
+<table><thead><tr><th>File #</th><th>Name</th><th>Global Root</th><th>Fields</th></tr></thead><tbody><tr><td><code>601.6</code></td><td>MH MULTIPLE SCORING</td><td><code>^YTT(601.6,</code></td><td>7</td></tr><tr><td><code>601.71</code></td><td>MH TESTS AND SURVEYS</td><td><code>^YTT(601.71,</code></td><td>43</td></tr><tr><td><code>601.712</code></td><td>MH TEST/SURVEY SPEC</td><td><code>^YTT(601.712,</code></td><td>4</td></tr><tr><td><code>601.72</code></td><td>MH QUESTIONS</td><td><code>^YTT(601.72,</code></td><td>9</td></tr><tr><td><code>601.73</code></td><td>MH INTRODUCTIONS</td><td><code>^YTT(601.73,</code></td><td>2</td></tr><tr><td><code>601.74</code></td><td>MH RESPONSE TYPES</td><td><code>^YTT(601.74,</code></td><td>2</td></tr><tr><td><code>601.75</code></td><td>MH CHOICES</td><td><code>^YTT(601.75,</code></td><td>3</td></tr><tr><td><code>601.751</code></td><td>MH CHOICETYPES</td><td><code>^YTT(601.751,</code></td><td>4</td></tr><tr><td><code>601.76</code></td><td>MH INSTRUMENT CONTENT</td><td><code>^YTT(601.76,</code></td><td>10</td></tr><tr><td><code>601.77</code></td><td>MH BATTERIES</td><td><code>^YTT(601.77,</code></td><td>2</td></tr><tr><td><code>601.78</code></td><td>MH BATTERY CONTENTS</td><td><code>^YTT(601.78,</code></td><td>4</td></tr><tr><td><code>601.781</code></td><td>MH BATTERY USERS</td><td><code>^YTT(601.781,</code></td><td>3</td></tr><tr><td><code>601.79</code></td><td>MH SKIPPED QUESTIONS</td><td><code>^YTT(601.79,</code></td><td>4</td></tr><tr><td><code>601.81</code></td><td>MH SECTIONS</td><td><code>^YTT(601.81,</code></td><td>6</td></tr><tr><td><code>601.82</code></td><td>MH RULES</td><td><code>^YTT(601.82,</code></td><td>12</td></tr><tr><td><code>601.83</code></td><td>MH INSTRUMENTRULES</td><td><code>^YTT(601.83,</code></td><td>4</td></tr><tr><td><code>601.84</code></td><td>MH ADMINISTRATIONS</td><td><code>^YTT(601.84,</code></td><td>21</td></tr><tr><td><code>601.844</code></td><td>MH ADMINISTRATION SOURCE</td><td><code>^YTT(601.844,</code></td><td>1</td></tr><tr><td><code>601.85</code></td><td>MH ANSWERS</td><td><code>^YTT(601.85,</code></td><td>5</td></tr><tr><td><code>601.86</code></td><td>MH SCALEGROUPS</td><td><code>^YTT(601.86,</code></td><td>11</td></tr><tr><td><code>601.87</code></td><td>MH SCALES</td><td><code>^YTT(601.87,</code></td><td>5</td></tr><tr><td><code>601.88</code></td><td>MH DISPLAY</td><td><code>^YTT(601.88,</code></td><td>12</td></tr><tr><td><code>601.89</code></td><td>MH CHOICEIDENTIFIERS</td><td><code>^YTT(601.89,</code></td><td>2</td></tr><tr><td><code>601.91</code></td><td>MH SCORING KEYS</td><td><code>^YTT(601.91,</code></td><td>5</td></tr><tr><td><code>601.92</code></td><td>MH RESULTS</td><td><code>^YTT(601.92,</code></td><td>9</td></tr><tr><td><code>601.93</code></td><td>MH REPORT</td><td><code>^YTT(601.93,</code></td><td>3</td></tr><tr><td><code>601.94</code></td><td>MH CR SCRATCH</td><td><code>^YTT(601.94,</code></td><td>11</td></tr><tr><td><code>601.95</code></td><td>MH INSTRUMENT EXCHANGE</td><td><code>^YTT(601.95,</code></td><td>7</td></tr><tr><td><code>601.96</code></td><td>MH STAGED DOCUMENTS</td><td><code>^YTT(601.96,</code></td><td>4</td></tr><tr><td><code>601.97</code></td><td>MH INSTRUMENT CATEGORY</td><td><code>^YTT(601.97,</code></td><td>1</td></tr></tbody></table>
+<h2>Mapped RPC Broker Endpoints (98)</h2>
+<table><thead><tr><th>RPC Name</th><th>MUMPS Entry Point</th></tr></thead><tbody><tr><td><code>YTAPI LISTALL</code></td><td><code>LISTALL^YTAPI</code></td></tr><tr><td><code>YTAPI LISTONE</code></td><td><code>LISTONE^YTAPI</code></td></tr><tr><td><code>YTAPI SCOREIT</code></td><td><code>SCOREIT^YTAPI2</code></td></tr><tr><td><code>YTAPI SAVEIT</code></td><td><code>SAVEIT^YTAPI1</code></td></tr><tr><td><code>YTAPI SHOWIT</code></td><td><code>SHOWIT^YTAPI3</code></td></tr><tr><td><code>YTAPI SHOWALL</code></td><td><code>SHOWALL^YTAPI3</code></td></tr><tr><td><code>YTAPI PREVIEW</code></td><td><code>PREVIEW^YTAPI4</code></td></tr><tr><td><code>YTAPI OUTNOTE</code></td><td><code>OUTNOTE^YTAPI5</code></td></tr><tr><td><code>YTAPI NEW ASI</code></td><td><code>ADDER^YTAPI8</code></td></tr><tr><td><code>YTRP INSTRUMENT REPORT</code></td><td><code>INTRMNT^YTRPWRP</code></td></tr><tr><td><code>YTAPI QUEST</code></td><td><code>QUEST^YTAPI6</code></td></tr><tr><td><code>YTAPI PRIVLEGE</code></td><td><code>PRIVL^YTAPI5</code></td></tr><tr><td><code>YTAPI SAVE INCOMPLETES</code></td><td><code>SAVEINC^YTAPI7</code></td></tr><tr><td><code>YTAPI GET INCOMPLETE</code></td><td><code>GETINC^YTAPI7</code></td></tr><tr><td><code>YTAPI LIST INCOMPLETES</code></td><td><code>LISTINC^YTAPI7</code></td></tr><tr><td><code>YTAPI ASI LISTER</code></td><td><code>LISTASI^YTAPI8</code></td></tr><tr><td><code>YTAPI GET ASI RESPONSES</code></td><td><code>GETASI^YTAPI8</code></td></tr><tr><td><code>YTAPI ASI SIGNER</code></td><td><code>SIGN^YTAPI8</code></td></tr><tr><td><code>YTAPI TEST BULLETIN</code></td><td><code>SNDBUL^YTAPI9</code></td></tr><tr><td><code>YTAPI CLERK RESPONSES</code></td><td><code>CLERK^YTAPI9</code></td></tr><tr><td><code>YTAPI ASI SAVE DATA</code></td><td><code>SAVASI^YTAPI9</code></td></tr><tr><td><code>YTAPI ASI PNOTE</code></td><td><code>ASIPN^YTAPI9</code></td></tr><tr><td><code>YTAPI TEST BATTERY</code></td><td><code>BATT^YTAPI9</code></td></tr><tr><td><code>YTAPI SAVE TEST COMMENT</code></td><td><code>ADDCOMM^YTRPEXT</code></td></tr><tr><td><code>YTQ TSLIST</code></td><td><code>TSLIST^YTQAPI</code></td></tr><tr><td><code>YTQ TSLIST1</code></td><td><code>TSLIST1^YTQAPI</code></td></tr><tr><td><code>YTQ QUESTALL</code></td><td><code>QUESTALL^YTQAPI3</code></td></tr><tr><td><code>YTQ CHOICES</code></td><td><code>CHOICES^YTQAPI</code></td></tr><tr><td><code>YTQ BATTC</code></td><td><code>BATTC^YTQAPI3</code></td></tr><tr><td><code>YTQ SKIP</code></td><td><code>SKIPPED^YTQAPI</code></td></tr><tr><td><code>YTQ SECTION</code></td><td><code>SECTION^YTQAPI</code></td></tr><tr><td><code>YTQ SAVE</code></td><td><code>EDAD^YTQAPI1</code></td></tr><tr><td><code>YTQ RULES</code></td><td><code>RULES^YTQAPI1</code></td></tr><tr><td><code>YTQ GETANS</code></td><td><code>GETANS^YTQAPI1</code></td></tr><tr><td><code>YTQ CAPIE</code></td><td><code>CAPIE^YTQAPI1</code></td></tr><tr><td><code>YTQ WP FILER</code></td><td><code>WPED^YTQAPI1</code></td></tr><tr><td><code>YTQ GENERIC LISTER</code></td><td><code>LISTER^YTQAPI2</code></td></tr><tr><td><code>YTQ ALL ANSWERS</code></td><td><code>ALLANS^YTQAPI2</code></td></tr><tr><td><code>YTQ SET ANSWER</code></td><td><code>SETANS^YTQAPI2</code></td></tr><tr><td><code>YTQ GET ADMINISTRATIONS</code></td><td><code>ADMINS^YTQAPI2</code></td></tr><tr><td><code>YTQ ALL CHOICES</code></td><td><code>CCALL^YTQAPI2</code></td></tr><tr><td><code>YTQ GET SCALES</code></td><td><code>SCALEG^YTQAPI3</code></td></tr><tr><td><code>YTQ FIRST WP</code></td><td><code>FIRSTWP^YTQAPI3</code></td></tr><tr><td><code>YTQ PURGE</code></td><td><code>PURGE^YTQAPI3</code></td></tr><tr><td><code>YTQ CHOICE ADD</code></td><td><code>ADDCH^YTQAPI4</code></td></tr><tr><td><code>YTQ CHOICETYPE ADD</code></td><td><code>CTADD^YTQAPI4</code></td></tr><tr><td><code>YTQ CHOICETYPE DELETE</code></td><td><code>CTDEL^YTQAPI4</code></td></tr><tr><td><code>YTQ CHOICETYPE DESCRIBE</code></td><td><code>CTDESC^YTQAPI4</code></td></tr><tr><td><code>YTQ CHOICETYPE ORPHAN DELETE</code></td><td><code>ORPHCT^YTQAPI4</code></td></tr><tr><td><code>YTQ CHOICE ORPHAN DELETE</code></td><td><code>ORPHCH^YTQAPI4</code></td></tr><tr><td><code>YTQ DISPLAY</code></td><td><code>DISPLAY^YTQAPI5</code></td></tr><tr><td><code>YTQ GAF HX</code></td><td><code>GAFRET^YTQAPI6</code></td></tr><tr><td><code>YTQ ADMINS BOTH</code></td><td><code>ADMINS^YTQAPI5</code></td></tr><tr><td><code>YTQ TEST ADD</code></td><td><code>TESTADD^YTQAPI4</code></td></tr><tr><td><code>YTQ CHOICEIDENT</code></td><td><code>IDENTAE^YTQAPI4</code></td></tr><tr><td><code>YTQ SCALEGROUP</code></td><td><code>SCALEGRP^YTQAPI8</code></td></tr><tr><td><code>YTQ SCORE ADMIN</code></td><td><code>GETSCORE^YTQAPI8</code></td></tr><tr><td><code>YTQ LEGACY REPORT</code></td><td><code>LEGACY^YTQAPI8</code></td></tr><tr><td><code>YTQ DELETE SCALES AND GROUP</code></td><td><code>DELSG^YTQAPI8</code></td></tr><tr><td><code>YTQ KEYS</code></td><td><code>KEY^YTQAPI7</code></td></tr><tr><td><code>YTQ VERSRV</code></td><td><code>VERSRV^YTQAPI7</code></td></tr><tr><td><code>YTQ RULEDEL</code></td><td><code>RULEDEL^YTQAPI7</code></td></tr><tr><td><code>YTQ TEST ORDER</code></td><td><code>SNDBUL^YTQAPI7</code></td></tr><tr><td><code>YTQ BATTDEL</code></td><td><code>BATDEL^YTQAPI7</code></td></tr><tr><td><code>YTQ PATIENT INFO</code></td><td><code>PATSEL^YTQAPI9</code></td></tr><tr><td><code>YTQ USERQ</code></td><td><code>USERQ^YTQAPI9</code></td></tr><tr><td><code>YTQ SET NATIONAL</code></td><td><code>NATSET^YTQAPI9</code></td></tr><tr><td><code>YTQ WP ALL</code></td><td><code>FULLWP^YTQAPI11</code></td></tr><tr><td><code>YTQ DELETE TEST</code></td><td><code>DELETEME^YTQAPI6</code></td></tr><tr><td><code>YTQ COPY TEST</code></td><td><code>COPY^YTQAPI10</code></td></tr><tr><td><code>YTQ SCORE SAVE</code></td><td><code>SCORSAVE^YTQAPI11</code></td></tr><tr><td><code>YTQ EXPORT</code></td><td><code>EXPORT^YTQAPI13</code></td></tr><tr><td><code>YTQ IMPORT</code></td><td><code>IMPORT^YTQAPI12</code></td></tr><tr><td><code>YTQ EXPORTED MAIL</code></td><td><code>MLIST^YTQAPI12</code></td></tr><tr><td><code>YTQ PATIENT LOOKUP</code></td><td><code>FINDP^YTQAPI11</code></td></tr><tr><td><code>YTQ ASI LISTER</code></td><td><code>LISTASI^YTQAPI12</code></td></tr><tr><td><code>YTQ PN CREATE</code></td><td><code>PCREATE^YTQTIU</code></td></tr><tr><td><code>YTQ GET REPORT</code></td><td><code>MHREPORT^YTQAPI9</code></td></tr><tr><td><code>YTQ ASI SIGNOK</code></td><td><code>SIGNOK^YTQAPI14</code></td></tr><tr><td><code>YTQ HL7</code></td><td><code>HL7^YTQHL7</code></td></tr><tr><td><code>YTQ LEGCR</code></td><td><code>LEGCR^YTQAPI9</code></td></tr><tr><td><code>YTQ ALLKEYS</code></td><td><code>ALLKEYS^YTQPXRM5</code></td></tr><tr><td><code>YTQ SET SCRATCH</code></td><td><code>SETSCR^YTQPXRM8</code></td></tr><tr><td><code>YTQ GET SCRATCH</code></td><td><code>GETSCR^YTQPXRM8</code></td></tr><tr><td><code>YTQ KILL SCRATCH</code></td><td><code>KILLSCR^YTQPXRM8</code></td></tr><tr><td><code>YTQ ADMIN DELETE</code></td><td><code>DELADMIN^YTQAPI5</code></td></tr><tr><td><code>YTQ SET ANSWER ALL</code></td><td><code>SAVEALL^YTQAPI17</code></td></tr><tr><td><code>YTQ CONSULT CREATE</code></td><td><code>CCREATE^YTQCONS</code></td></tr><tr><td><code>YTQ DELETE ENTRY</code></td><td><code>DELENTRY^YTQAPI6</code></td></tr><tr><td><code>YTQ GET RESULTS</code></td><td><code>LDSCORES^YTSCORE</code></td></tr><tr><td><code>YTQ GET SCRATCH SCORES</code></td><td><code>GETTSC^YTQPXRM8</code></td></tr><tr><td><code>YTQREST QENTRY</code></td><td><code>QENTRY^YTQREST0</code></td></tr><tr><td><code>YTQRRPC SELECT</code></td><td><code>SELECT^YTQRRPC</code></td></tr><tr><td><code>YTQREST QSTAFF</code></td><td><code>QSTAFF^YTQREST0</code></td></tr><tr><td><code>YTQ SAVE ADMIN</code></td><td><code>SAVEADM^YTQAPI5A</code></td></tr><tr><td><code>YTQ ADMIN SAVE</code></td><td><code>ADMSAVE^YTQAPI1</code></td></tr><tr><td><code>YTQREST QADMIN</code></td><td><code>QADMIN^YTQREST</code></td></tr><tr><td><code>YTQRCRD DLL</code></td><td><code>DLL^YTQRCRD</code></td></tr></tbody></table>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="../changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

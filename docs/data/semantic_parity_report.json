@@ -1,0 +1,2542 @@
+{
+  "generated_at": "2026-12-05T06:43:21Z",
+  "packages_with_dd_schemas": 303,
+  "unique_dd_files": 2858,
+  "unique_dd_fields": 45741,
+  "rpc_bearing_packages": 85,
+  "active_rpc_packages": 80,
+  "rpcs_total": 4510,
+  "rpcs_with_source": 4341,
+  "rpcs_translated_compiled": 4341,
+  "rpcs_live_callable": 2470,
+  "rpcs_live_0diff_round0": 888,
+  "rpcs_live_0diff_final": 1664,
+  "rpcs_live_remaining_diff": 806,
+  "top15_live_callable": 1986,
+  "top15_live_0diff": 1334,
+  "diff_repair_rounds": 1,
+  "diff_repaired_shards": 48,
+  "wall_seconds": 981.652165667,
+  "packages": [
+    {
+      "pkg_ien": 170,
+      "prefix": "OR",
+      "name": "ORDER ENTRY/RESULTS REPORTING",
+      "tier": "tier1_clinical_spine",
+      "wave": 2,
+      "dd_files_typed": 76,
+      "dd_fields_typed": 1028,
+      "rpcs_total": 1135,
+      "rpcs_with_source": 1125,
+      "rpcs_translated": 1125,
+      "rpcs_live_callable": 791,
+      "rpcs_live_0diff": 509,
+      "rpcs_live_diff": 282,
+      "rpcs_write_or_kernel": 73,
+      "rpcs_missing_in_vehu": 10,
+      "live_parity_pct": 64.34892541087231
+    },
+    {
+      "pkg_ien": 16,
+      "prefix": "SD",
+      "name": "SCHEDULING",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 100,
+      "dd_fields_typed": 998,
+      "rpcs_total": 680,
+      "rpcs_with_source": 680,
+      "rpcs_translated": 680,
+      "rpcs_live_callable": 399,
+      "rpcs_live_0diff": 269,
+      "rpcs_live_diff": 130,
+      "rpcs_write_or_kernel": 143,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 67.41854636591479
+    },
+    {
+      "pkg_ien": 530,
+      "prefix": "MAG",
+      "name": "IMAGING",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 165,
+      "dd_fields_typed": 1786,
+      "rpcs_total": 538,
+      "rpcs_with_source": 536,
+      "rpcs_translated": 536,
+      "rpcs_live_callable": 283,
+      "rpcs_live_0diff": 199,
+      "rpcs_live_diff": 84,
+      "rpcs_write_or_kernel": 126,
+      "rpcs_missing_in_vehu": 2,
+      "live_parity_pct": 70.31802120141343
+    },
+    {
+      "pkg_ien": 173,
+      "prefix": "DVBA",
+      "name": "AUTOMATED MED INFO EXCHANGE",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 11,
+      "dd_fields_typed": 229,
+      "rpcs_total": 195,
+      "rpcs_with_source": 195,
+      "rpcs_translated": 195,
+      "rpcs_live_callable": 106,
+      "rpcs_live_0diff": 64,
+      "rpcs_live_diff": 42,
+      "rpcs_write_or_kernel": 41,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 60.37735849056604
+    },
+    {
+      "pkg_ien": 555,
+      "prefix": "VEJD",
+      "name": "VENDOR - DOCUMENT STORAGE SYS",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 7,
+      "dd_fields_typed": 57,
+      "rpcs_total": 147,
+      "rpcs_with_source": 146,
+      "rpcs_translated": 146,
+      "rpcs_live_callable": 84,
+      "rpcs_live_0diff": 57,
+      "rpcs_live_diff": 27,
+      "rpcs_write_or_kernel": 32,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 67.85714285714286
+    },
+    {
+      "pkg_ien": 552,
+      "prefix": "DSIR",
+      "name": "RELEASE OF INFORMATION - DSSI",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 28,
+      "dd_fields_typed": 682,
+      "rpcs_total": 134,
+      "rpcs_with_source": 116,
+      "rpcs_translated": 116,
+      "rpcs_live_callable": 4,
+      "rpcs_live_0diff": 4,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 33,
+      "rpcs_missing_in_vehu": 18,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 516,
+      "prefix": "TIU",
+      "name": "TEXT INTEGRATION UTILITIES",
+      "tier": "tier1_clinical_spine",
+      "wave": 2,
+      "dd_files_typed": 34,
+      "dd_fields_typed": 433,
+      "rpcs_total": 129,
+      "rpcs_with_source": 129,
+      "rpcs_translated": 129,
+      "rpcs_live_callable": 75,
+      "rpcs_live_0diff": 42,
+      "rpcs_live_diff": 33,
+      "rpcs_write_or_kernel": 27,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 56
+    },
+    {
+      "pkg_ien": 567,
+      "prefix": "DSIF",
+      "name": "FEE BASIS CLAIMS SYSTEM",
+      "tier": "factory_wave",
+      "wave": 1,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 109,
+      "rpcs_with_source": 0,
+      "rpcs_translated": 0,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 109,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 2,
+      "prefix": "YT",
+      "name": "PSYCHODIAGNOSTICS",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 30,
+      "dd_fields_typed": 216,
+      "rpcs_total": 98,
+      "rpcs_with_source": 98,
+      "rpcs_translated": 98,
+      "rpcs_live_callable": 44,
+      "rpcs_live_0diff": 34,
+      "rpcs_live_diff": 10,
+      "rpcs_write_or_kernel": 33,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 77.27272727272727
+    },
+    {
+      "pkg_ien": 556,
+      "prefix": "DSIC",
+      "name": "VA CERTIFIED COMPONENTS - DSSI",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 90,
+      "rpcs_with_source": 90,
+      "rpcs_translated": 90,
+      "rpcs_live_callable": 48,
+      "rpcs_live_0diff": 37,
+      "rpcs_live_diff": 11,
+      "rpcs_write_or_kernel": 27,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 77.08333333333333
+    },
+    {
+      "pkg_ien": 58,
+      "prefix": "DENT",
+      "name": "DENTAL",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 26,
+      "dd_fields_typed": 431,
+      "rpcs_total": 81,
+      "rpcs_with_source": 80,
+      "rpcs_translated": 80,
+      "rpcs_live_callable": 36,
+      "rpcs_live_0diff": 31,
+      "rpcs_live_diff": 5,
+      "rpcs_write_or_kernel": 23,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 86.11111111111111
+    },
+    {
+      "pkg_ien": 568,
+      "prefix": "DSIV",
+      "name": "INSURANCE CAPTURE BUFFER",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 75,
+      "rpcs_with_source": 74,
+      "rpcs_translated": 74,
+      "rpcs_live_callable": 38,
+      "rpcs_live_0diff": 30,
+      "rpcs_live_diff": 8,
+      "rpcs_write_or_kernel": 28,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 78.94736842105263
+    },
+    {
+      "pkg_ien": 523,
+      "prefix": "OOPS",
+      "name": "ASISTS",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 32,
+      "dd_fields_typed": 471,
+      "rpcs_total": 65,
+      "rpcs_with_source": 64,
+      "rpcs_translated": 64,
+      "rpcs_live_callable": 23,
+      "rpcs_live_0diff": 15,
+      "rpcs_live_diff": 8,
+      "rpcs_write_or_kernel": 22,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 65.21739130434783
+    },
+    {
+      "pkg_ien": 562,
+      "prefix": "CRHD",
+      "name": "SHIFT CHANGE HANDOFF TOOL",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 4,
+      "dd_fields_typed": 11,
+      "rpcs_total": 58,
+      "rpcs_with_source": 58,
+      "rpcs_translated": 58,
+      "rpcs_live_callable": 30,
+      "rpcs_live_0diff": 23,
+      "rpcs_live_diff": 7,
+      "rpcs_write_or_kernel": 14,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 76.66666666666667
+    },
+    {
+      "pkg_ien": 249,
+      "prefix": "RMPR",
+      "name": "PROSTHETICS",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 37,
+      "dd_fields_typed": 632,
+      "rpcs_total": 58,
+      "rpcs_with_source": 52,
+      "rpcs_translated": 52,
+      "rpcs_live_callable": 25,
+      "rpcs_live_0diff": 20,
+      "rpcs_live_diff": 5,
+      "rpcs_write_or_kernel": 12,
+      "rpcs_missing_in_vehu": 6,
+      "live_parity_pct": 80
+    },
+    {
+      "pkg_ien": 540,
+      "prefix": "ROR",
+      "name": "CLINICAL CASE REGISTRIES",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 20,
+      "dd_fields_typed": 273,
+      "rpcs_total": 58,
+      "rpcs_with_source": 57,
+      "rpcs_translated": 57,
+      "rpcs_live_callable": 38,
+      "rpcs_live_0diff": 21,
+      "rpcs_live_diff": 17,
+      "rpcs_write_or_kernel": 11,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 55.26315789473684
+    },
+    {
+      "pkg_ien": 577,
+      "prefix": "VIAB",
+      "name": "VISTA INTEGRATION ADAPTER",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 47,
+      "rpcs_with_source": 45,
+      "rpcs_translated": 45,
+      "rpcs_live_callable": 36,
+      "rpcs_live_0diff": 16,
+      "rpcs_live_diff": 20,
+      "rpcs_write_or_kernel": 3,
+      "rpcs_missing_in_vehu": 2,
+      "live_parity_pct": 44.44444444444444
+    },
+    {
+      "pkg_ien": 499,
+      "prefix": "EC",
+      "name": "EVENT CAPTURE",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 9,
+      "dd_fields_typed": 89,
+      "rpcs_total": 46,
+      "rpcs_with_source": 46,
+      "rpcs_translated": 46,
+      "rpcs_live_callable": 33,
+      "rpcs_live_0diff": 27,
+      "rpcs_live_diff": 6,
+      "rpcs_write_or_kernel": 2,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 81.81818181818181
+    },
+    {
+      "pkg_ien": 533,
+      "prefix": "PSB",
+      "name": "BAR CODE MED ADMIN",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 6,
+      "dd_fields_typed": 133,
+      "rpcs_total": 44,
+      "rpcs_with_source": 44,
+      "rpcs_translated": 44,
+      "rpcs_live_callable": 21,
+      "rpcs_live_0diff": 8,
+      "rpcs_live_diff": 13,
+      "rpcs_write_or_kernel": 7,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 38.095238095238095
+    },
+    {
+      "pkg_ien": 163,
+      "prefix": "XU",
+      "name": "KERNEL",
+      "tier": "retire",
+      "wave": 0,
+      "dd_files_typed": 49,
+      "dd_fields_typed": 1041,
+      "rpcs_total": 44,
+      "rpcs_with_source": 44,
+      "rpcs_translated": 44,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 42,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 578,
+      "prefix": "HMP",
+      "name": "HEALTH MANAGEMENT PLATFORM",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 10,
+      "dd_fields_typed": 60,
+      "rpcs_total": 43,
+      "rpcs_with_source": 42,
+      "rpcs_translated": 42,
+      "rpcs_live_callable": 22,
+      "rpcs_live_0diff": 20,
+      "rpcs_live_diff": 2,
+      "rpcs_write_or_kernel": 11,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 90.9090909090909
+    },
+    {
+      "pkg_ien": 573,
+      "prefix": "NUPA",
+      "name": "PATIENT ASSESSMENT DOCUM",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 14,
+      "dd_fields_typed": 382,
+      "rpcs_total": 36,
+      "rpcs_with_source": 35,
+      "rpcs_translated": 35,
+      "rpcs_live_callable": 21,
+      "rpcs_live_0diff": 16,
+      "rpcs_live_diff": 5,
+      "rpcs_write_or_kernel": 6,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 76.19047619047619
+    },
+    {
+      "pkg_ien": 501,
+      "prefix": "XWB",
+      "name": "RPC BROKER",
+      "tier": "retire",
+      "wave": 0,
+      "dd_files_typed": 3,
+      "dd_fields_typed": 22,
+      "rpcs_total": 33,
+      "rpcs_with_source": 33,
+      "rpcs_translated": 33,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 33,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 574,
+      "prefix": "VPS",
+      "name": "VPS KIOSK",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 9,
+      "dd_fields_typed": 29,
+      "rpcs_total": 29,
+      "rpcs_with_source": 29,
+      "rpcs_translated": 29,
+      "rpcs_live_callable": 12,
+      "rpcs_live_0diff": 10,
+      "rpcs_live_diff": 2,
+      "rpcs_write_or_kernel": 7,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 83.33333333333333
+    },
+    {
+      "pkg_ien": 547,
+      "prefix": "KMPD",
+      "name": "CAPACITY MANAGEMENT TOOLS",
+      "tier": "retire",
+      "wave": 0,
+      "dd_files_typed": 6,
+      "dd_fields_typed": 487,
+      "rpcs_total": 28,
+      "rpcs_with_source": 28,
+      "rpcs_translated": 28,
+      "rpcs_live_callable": 14,
+      "rpcs_live_0diff": 10,
+      "rpcs_live_diff": 4,
+      "rpcs_write_or_kernel": 5,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 71.42857142857143
+    },
+    {
+      "pkg_ien": 192,
+      "prefix": "IB",
+      "name": "INTEGRATED BILLING",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 252,
+      "dd_fields_typed": 4028,
+      "rpcs_total": 26,
+      "rpcs_with_source": 26,
+      "rpcs_translated": 26,
+      "rpcs_live_callable": 15,
+      "rpcs_live_0diff": 15,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 2,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 534,
+      "prefix": "PXRM",
+      "name": "CLINICAL REMINDERS",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 29,
+      "dd_fields_typed": 301,
+      "rpcs_total": 26,
+      "rpcs_with_source": 24,
+      "rpcs_translated": 24,
+      "rpcs_live_callable": 19,
+      "rpcs_live_0diff": 11,
+      "rpcs_live_diff": 8,
+      "rpcs_write_or_kernel": 2,
+      "rpcs_missing_in_vehu": 2,
+      "live_parity_pct": 57.89473684210526
+    },
+    {
+      "pkg_ien": 355,
+      "prefix": "PSOE",
+      "name": "PSOE (PSO*6*74)",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 3,
+      "dd_fields_typed": 310,
+      "rpcs_total": 25,
+      "rpcs_with_source": 25,
+      "rpcs_translated": 25,
+      "rpcs_live_callable": 12,
+      "rpcs_live_0diff": 12,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 7,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 114,
+      "prefix": "DG",
+      "name": "REGISTRATION",
+      "tier": "tier1_clinical_spine",
+      "wave": 2,
+      "dd_files_typed": 158,
+      "dd_fields_typed": 1819,
+      "rpcs_total": 24,
+      "rpcs_with_source": 24,
+      "rpcs_translated": 24,
+      "rpcs_live_callable": 15,
+      "rpcs_live_0diff": 13,
+      "rpcs_live_diff": 2,
+      "rpcs_write_or_kernel": 6,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 86.66666666666667
+    },
+    {
+      "pkg_ien": 593,
+      "prefix": "ISI",
+      "name": "ISI IMAGING",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 4,
+      "dd_fields_typed": 25,
+      "rpcs_total": 24,
+      "rpcs_with_source": 24,
+      "rpcs_translated": 24,
+      "rpcs_live_callable": 21,
+      "rpcs_live_0diff": 18,
+      "rpcs_live_diff": 3,
+      "rpcs_write_or_kernel": 2,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 85.71428571428571
+    },
+    {
+      "pkg_ien": 557,
+      "prefix": "MD",
+      "name": "CLINICAL PROCEDURES",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 43,
+      "dd_fields_typed": 392,
+      "rpcs_total": 24,
+      "rpcs_with_source": 23,
+      "rpcs_translated": 23,
+      "rpcs_live_callable": 4,
+      "rpcs_live_0diff": 4,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 3,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 507,
+      "prefix": "PX",
+      "name": "PCE PATIENT CARE ENCOUNTER",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 23,
+      "dd_fields_typed": 252,
+      "rpcs_total": 23,
+      "rpcs_with_source": 23,
+      "rpcs_translated": 23,
+      "rpcs_live_callable": 19,
+      "rpcs_live_0diff": 9,
+      "rpcs_live_diff": 10,
+      "rpcs_write_or_kernel": 2,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 47.36842105263158
+    },
+    {
+      "pkg_ien": 349,
+      "prefix": "XT",
+      "name": "TOOLKIT",
+      "tier": "retire",
+      "wave": 0,
+      "dd_files_typed": 32,
+      "dd_fields_typed": 346,
+      "rpcs_total": 22,
+      "rpcs_with_source": 22,
+      "rpcs_translated": 22,
+      "rpcs_live_callable": 4,
+      "rpcs_live_0diff": 3,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 13,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 75
+    },
+    {
+      "pkg_ien": 576,
+      "prefix": "MBAA",
+      "name": "SCHEDULING CALENDAR VIEW",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 20,
+      "rpcs_with_source": 20,
+      "rpcs_translated": 20,
+      "rpcs_live_callable": 11,
+      "rpcs_live_0diff": 7,
+      "rpcs_live_diff": 4,
+      "rpcs_write_or_kernel": 4,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 63.63636363636363
+    },
+    {
+      "pkg_ien": 537,
+      "prefix": "MPIF",
+      "name": "MASTER PATIENT INDEX VISTA",
+      "tier": "tier1_clinical_spine",
+      "wave": 2,
+      "dd_files_typed": 4,
+      "dd_fields_typed": 47,
+      "rpcs_total": 20,
+      "rpcs_with_source": 18,
+      "rpcs_translated": 18,
+      "rpcs_live_callable": 13,
+      "rpcs_live_0diff": 9,
+      "rpcs_live_diff": 4,
+      "rpcs_write_or_kernel": 3,
+      "rpcs_missing_in_vehu": 2,
+      "live_parity_pct": 69.23076923076923
+    },
+    {
+      "pkg_ien": 548,
+      "prefix": "RMIM",
+      "name": "FUNCTIONAL INDEPENDENCE",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 2,
+      "dd_fields_typed": 150,
+      "rpcs_total": 19,
+      "rpcs_with_source": 19,
+      "rpcs_translated": 19,
+      "rpcs_live_callable": 11,
+      "rpcs_live_0diff": 10,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 3,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 90.9090909090909
+    },
+    {
+      "pkg_ien": 12,
+      "prefix": "Z",
+      "name": "TEMPORARY",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 19,
+      "rpcs_with_source": 18,
+      "rpcs_translated": 18,
+      "rpcs_live_callable": 9,
+      "rpcs_live_0diff": 4,
+      "rpcs_live_diff": 5,
+      "rpcs_write_or_kernel": 7,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 44.44444444444444
+    },
+    {
+      "pkg_ien": 521,
+      "prefix": "ANRV",
+      "name": "VISUAL IMPAIRMENT SERVICE TEAM",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 12,
+      "dd_fields_typed": 94,
+      "rpcs_total": 17,
+      "rpcs_with_source": 17,
+      "rpcs_translated": 17,
+      "rpcs_live_callable": 5,
+      "rpcs_live_0diff": 3,
+      "rpcs_live_diff": 2,
+      "rpcs_write_or_kernel": 3,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 60
+    },
+    {
+      "pkg_ien": 485,
+      "prefix": "IBD",
+      "name": "AUTOMATED INFO COLLECTION SYS",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 43,
+      "dd_fields_typed": 724,
+      "rpcs_total": 16,
+      "rpcs_with_source": 16,
+      "rpcs_translated": 16,
+      "rpcs_live_callable": 7,
+      "rpcs_live_0diff": 6,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 2,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 85.71428571428571
+    },
+    {
+      "pkg_ien": 544,
+      "prefix": "XHD",
+      "name": "HEALTHEVET DESKTOP",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 1,
+      "dd_fields_typed": 9,
+      "rpcs_total": 16,
+      "rpcs_with_source": 16,
+      "rpcs_translated": 16,
+      "rpcs_live_callable": 13,
+      "rpcs_live_0diff": 6,
+      "rpcs_live_diff": 7,
+      "rpcs_write_or_kernel": 3,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 46.15384615384615
+    },
+    {
+      "pkg_ien": 141,
+      "prefix": "PSO",
+      "name": "OUTPATIENT PHARMACY",
+      "tier": "tier1_clinical_spine",
+      "wave": 2,
+      "dd_files_typed": 34,
+      "dd_fields_typed": 1029,
+      "rpcs_total": 15,
+      "rpcs_with_source": 15,
+      "rpcs_translated": 15,
+      "rpcs_live_callable": 11,
+      "rpcs_live_0diff": 2,
+      "rpcs_live_diff": 9,
+      "rpcs_write_or_kernel": 2,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 18.181818181818183
+    },
+    {
+      "pkg_ien": 565,
+      "prefix": "VBEC",
+      "name": "VBECS",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 9,
+      "dd_fields_typed": 72,
+      "rpcs_total": 14,
+      "rpcs_with_source": 14,
+      "rpcs_translated": 14,
+      "rpcs_live_callable": 13,
+      "rpcs_live_0diff": 8,
+      "rpcs_live_diff": 5,
+      "rpcs_write_or_kernel": 1,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 61.53846153846154
+    },
+    {
+      "pkg_ien": 542,
+      "prefix": "XOBV",
+      "name": "VISTALINK",
+      "tier": "retire",
+      "wave": 0,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 14,
+      "rpcs_with_source": 14,
+      "rpcs_translated": 14,
+      "rpcs_live_callable": 11,
+      "rpcs_live_0diff": 10,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 1,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 90.9090909090909
+    },
+    {
+      "pkg_ien": 44,
+      "prefix": "VA",
+      "name": "VETERANS ADMINISTRATION",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 7,
+      "dd_fields_typed": 53,
+      "rpcs_total": 13,
+      "rpcs_with_source": 13,
+      "rpcs_translated": 13,
+      "rpcs_live_callable": 9,
+      "rpcs_live_0diff": 8,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 4,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 88.88888888888889
+    },
+    {
+      "pkg_ien": 579,
+      "prefix": "VIAA",
+      "name": "REAL TIME LOCATION SYSTEM",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 1,
+      "dd_fields_typed": 4,
+      "rpcs_total": 13,
+      "rpcs_with_source": 13,
+      "rpcs_translated": 13,
+      "rpcs_live_callable": 3,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 2,
+      "rpcs_write_or_kernel": 4,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 33.333333333333336
+    },
+    {
+      "pkg_ien": 309,
+      "prefix": "DI",
+      "name": "VA FILEMAN",
+      "tier": "retire",
+      "wave": 0,
+      "dd_files_typed": 69,
+      "dd_fields_typed": 639,
+      "rpcs_total": 10,
+      "rpcs_with_source": 10,
+      "rpcs_translated": 10,
+      "rpcs_live_callable": 3,
+      "rpcs_live_0diff": 3,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 4,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 558,
+      "prefix": "MHV",
+      "name": "My HealtheVet",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 2,
+      "dd_fields_typed": 12,
+      "rpcs_total": 8,
+      "rpcs_with_source": 8,
+      "rpcs_translated": 8,
+      "rpcs_live_callable": 6,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 5,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 16.666666666666668
+    },
+    {
+      "pkg_ien": 522,
+      "prefix": "WV",
+      "name": "WOMEN'S HEALTH",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 25,
+      "dd_fields_typed": 330,
+      "rpcs_total": 8,
+      "rpcs_with_source": 8,
+      "rpcs_translated": 8,
+      "rpcs_live_callable": 6,
+      "rpcs_live_0diff": 4,
+      "rpcs_live_diff": 2,
+      "rpcs_write_or_kernel": 2,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 66.66666666666667
+    },
+    {
+      "pkg_ien": 31,
+      "prefix": "RA",
+      "name": "RADIOLOGY/NUCLEAR MEDICINE",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 40,
+      "dd_fields_typed": 488,
+      "rpcs_total": 7,
+      "rpcs_with_source": 7,
+      "rpcs_translated": 7,
+      "rpcs_live_callable": 5,
+      "rpcs_live_0diff": 5,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 2,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 105,
+      "prefix": "DPT",
+      "name": "PATIENT FILE",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 5,
+      "dd_fields_typed": 687,
+      "rpcs_total": 6,
+      "rpcs_with_source": 6,
+      "rpcs_translated": 6,
+      "rpcs_live_callable": 6,
+      "rpcs_live_0diff": 5,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 83.33333333333333
+    },
+    {
+      "pkg_ien": 587,
+      "prefix": "WEBG",
+      "name": "WEB VISTA REMOTE ACCESS MANAGEMENT",
+      "tier": "factory_wave",
+      "wave": 1,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 6,
+      "rpcs_with_source": 6,
+      "rpcs_translated": 6,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 5,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 509,
+      "prefix": "ACKQ",
+      "name": "QUASAR",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 5,
+      "rpcs_with_source": 5,
+      "rpcs_translated": 5,
+      "rpcs_live_callable": 2,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 2,
+      "rpcs_write_or_kernel": 3,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 525,
+      "prefix": "RG",
+      "name": "CLINICAL INFO RESOURCE NETWORK",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 7,
+      "dd_fields_typed": 98,
+      "rpcs_total": 5,
+      "rpcs_with_source": 3,
+      "rpcs_translated": 3,
+      "rpcs_live_callable": 2,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 2,
+      "live_parity_pct": 50
+    },
+    {
+      "pkg_ien": 561,
+      "prefix": "XOBE",
+      "name": "ELECTRONIC SIGNATURE",
+      "tier": "factory_wave",
+      "wave": 1,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 5,
+      "rpcs_with_source": 5,
+      "rpcs_translated": 5,
+      "rpcs_live_callable": 2,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 2,
+      "rpcs_write_or_kernel": 3,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 553,
+      "prefix": "BPS",
+      "name": "E CLAIMS MGMT ENGINE",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 44,
+      "dd_fields_typed": 787,
+      "rpcs_total": 4,
+      "rpcs_with_source": 4,
+      "rpcs_translated": 4,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 2,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 545,
+      "prefix": "ORRC",
+      "name": "CARE MANAGEMENT",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 4,
+      "rpcs_with_source": 3,
+      "rpcs_translated": 3,
+      "rpcs_live_callable": 3,
+      "rpcs_live_0diff": 2,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 66.66666666666667
+    },
+    {
+      "pkg_ien": 572,
+      "prefix": "VPR",
+      "name": "VIRTUAL PATIENT RECORD",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 2,
+      "dd_fields_typed": 11,
+      "rpcs_total": 4,
+      "rpcs_with_source": 4,
+      "rpcs_translated": 4,
+      "rpcs_live_callable": 2,
+      "rpcs_live_0diff": 2,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 575,
+      "prefix": "ZLV",
+      "name": "LONGVIEW",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 4,
+      "rpcs_with_source": 4,
+      "rpcs_translated": 4,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 3,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 586,
+      "prefix": "%u",
+      "name": "MASH UTILITIES",
+      "tier": "factory_wave",
+      "wave": 1,
+      "dd_files_typed": 1,
+      "dd_fields_typed": 3,
+      "rpcs_total": 3,
+      "rpcs_with_source": 0,
+      "rpcs_translated": 0,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 3,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 570,
+      "prefix": "EDP",
+      "name": "EMERGENCY DEPARTMENT",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 20,
+      "dd_fields_typed": 206,
+      "rpcs_total": 3,
+      "rpcs_with_source": 3,
+      "rpcs_translated": 3,
+      "rpcs_live_callable": 2,
+      "rpcs_live_0diff": 2,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 294,
+      "prefix": "GMRC",
+      "name": "CONSULT/REQUEST TRACKING",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 3,
+      "dd_fields_typed": 104,
+      "rpcs_total": 3,
+      "rpcs_with_source": 3,
+      "rpcs_translated": 3,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 121,
+      "prefix": "PRC",
+      "name": "IFCAP",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 121,
+      "dd_fields_typed": 1999,
+      "rpcs_total": 3,
+      "rpcs_with_source": 3,
+      "rpcs_translated": 3,
+      "rpcs_live_callable": 2,
+      "rpcs_live_0diff": 2,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 517,
+      "prefix": "PSS",
+      "name": "PHARMACY DATA MANAGEMENT",
+      "tier": "tier1_clinical_spine",
+      "wave": 2,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 3,
+      "rpcs_with_source": 3,
+      "rpcs_translated": 3,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 481,
+      "prefix": "YSA",
+      "name": "YS*5.01*10 (MENTAL HEALTH)",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 2,
+      "dd_fields_typed": 40,
+      "rpcs_total": 3,
+      "rpcs_with_source": 3,
+      "rpcs_translated": 3,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 402,
+      "prefix": "GMPL",
+      "name": "PROBLEM LIST",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 9,
+      "dd_fields_typed": 298,
+      "rpcs_total": 2,
+      "rpcs_with_source": 2,
+      "rpcs_translated": 2,
+      "rpcs_live_callable": 2,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 50
+    },
+    {
+      "pkg_ien": 151,
+      "prefix": "PRPF",
+      "name": "INTEGRATED PATIENT FUNDS",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 8,
+      "dd_fields_typed": 127,
+      "rpcs_total": 2,
+      "rpcs_with_source": 2,
+      "rpcs_translated": 2,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 230,
+      "prefix": "PRS",
+      "name": "PAID",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 42,
+      "dd_fields_typed": 1474,
+      "rpcs_total": 2,
+      "rpcs_with_source": 2,
+      "rpcs_translated": 2,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 94,
+      "prefix": "XQ",
+      "name": "MENU DRIVER",
+      "tier": "retire",
+      "wave": 0,
+      "dd_files_typed": 2,
+      "dd_fields_typed": 115,
+      "rpcs_total": 2,
+      "rpcs_with_source": 2,
+      "rpcs_translated": 2,
+      "rpcs_live_callable": 2,
+      "rpcs_live_0diff": 2,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 166,
+      "prefix": "YS",
+      "name": "MENTAL HEALTH",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 43,
+      "dd_fields_typed": 632,
+      "rpcs_total": 2,
+      "rpcs_with_source": 2,
+      "rpcs_translated": 2,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 1,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 566,
+      "prefix": "CWMA",
+      "name": "CW GUIMail",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 546,
+      "prefix": "DGBT",
+      "name": "BENEFICIARY TRAVEL",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 16,
+      "dd_fields_typed": 357,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 135,
+      "prefix": "DVB",
+      "name": "HINQ",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 23,
+      "dd_fields_typed": 185,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 538,
+      "prefix": "EAS",
+      "name": "ENROLLMENT APPLICATION SYSTEM",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 10,
+      "dd_fields_typed": 115,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 594,
+      "prefix": "EHM",
+      "name": "ELECTRONIC HEALTH MODERNIZATION",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 2,
+      "dd_fields_typed": 12,
+      "rpcs_total": 1,
+      "rpcs_with_source": 0,
+      "rpcs_translated": 0,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 95,
+      "prefix": "FI",
+      "name": "FUND CONTROL POINT",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 1,
+      "rpcs_with_source": 0,
+      "rpcs_translated": 0,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 524,
+      "prefix": "FSC",
+      "name": "NOIS",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 590,
+      "prefix": "LHS",
+      "name": "LIGHTHOUSE",
+      "tier": "factory_wave",
+      "wave": 1,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 581,
+      "prefix": "NHIN",
+      "name": "NATIONAL HEALTH INFO NETWORK",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 0,
+      "dd_fields_typed": 0,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 150,
+      "prefix": "ONC",
+      "name": "ONCOLOGY",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 68,
+      "dd_fields_typed": 2482,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 261,
+      "prefix": "PRCA",
+      "name": "ACCOUNTS RECEIVABLE",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 61,
+      "dd_fields_typed": 1049,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 287,
+      "prefix": "PSA",
+      "name": "DRUG ACCOUNTABILITY",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 5,
+      "dd_fields_typed": 377,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 1,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 100
+    },
+    {
+      "pkg_ien": 136,
+      "prefix": "PSN",
+      "name": "NATIONAL DRUG FILE",
+      "tier": "factory_wave",
+      "wave": 2,
+      "dd_files_typed": 16,
+      "dd_fields_typed": 387,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 248,
+      "prefix": "RMPF",
+      "name": "REMOTE ORDER/ENTRY SYSTEM",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 14,
+      "dd_fields_typed": 159,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 77,
+      "prefix": "UP",
+      "name": "OKC PATIENT LOOKUP",
+      "tier": "factory_wave",
+      "wave": 1,
+      "dd_files_typed": 1,
+      "dd_fields_typed": 594,
+      "rpcs_total": 1,
+      "rpcs_with_source": 0,
+      "rpcs_translated": 0,
+      "rpcs_live_callable": 0,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 0,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 1,
+      "live_parity_pct": 0
+    },
+    {
+      "pkg_ien": 564,
+      "prefix": "WII",
+      "name": "WOUNDED INJURED ILL WARRIORS",
+      "tier": "factory_wave",
+      "wave": 3,
+      "dd_files_typed": 2,
+      "dd_fields_typed": 21,
+      "rpcs_total": 1,
+      "rpcs_with_source": 1,
+      "rpcs_translated": 1,
+      "rpcs_live_callable": 1,
+      "rpcs_live_0diff": 0,
+      "rpcs_live_diff": 1,
+      "rpcs_write_or_kernel": 0,
+      "rpcs_missing_in_vehu": 0,
+      "live_parity_pct": 0
+    }
+  ],
+  "sample_0diff_proofs": [
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "OR GET COMBAT VET",
+      "tag_routine": "CV^ORMARKER",
+      "args": [
+        "101"
+      ],
+      "vista_output": [
+        "NOTCV"
+      ],
+      "akka_output": [
+        "NOTCV"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "OR NO PATIENT CSLT LOOKUP",
+      "tag_routine": "CSLTNP^ORRPCLV",
+      "args": [
+        "3261204",
+        "3261204",
+        ""
+      ],
+      "vista_output": [
+        "0^Service not selected"
+      ],
+      "akka_output": [
+        "0^Service not selected"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORACCES2 LABSBYXREF",
+      "tag_routine": "LABSBYXREF^ORACCES2",
+      "args": [
+        ""
+      ],
+      "vista_output": [
+        "^"
+      ],
+      "akka_output": [
+        "^"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORACCESS EHRACTIVE",
+      "tag_routine": "EHRACTIVE^ORACCESS",
+      "args": null,
+      "vista_output": [
+        "0"
+      ],
+      "akka_output": [
+        "0"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORALEAPI REPORT",
+      "tag_routine": "REPORT^ORALEAPI",
+      "args": [
+        "3261204",
+        "3261204",
+        ""
+      ],
+      "vista_output": [
+        "ORY"
+      ],
+      "akka_output": [
+        "ORY"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM APPTMTCH",
+      "tag_routine": "APPTMTCH^ORAM",
+      "args": [
+        "101",
+        ""
+      ],
+      "vista_output": [
+        "3261205.025906"
+      ],
+      "akka_output": [
+        "3261205.064302"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM INR",
+      "tag_routine": "INR^ORAM",
+      "args": [
+        "101"
+      ],
+      "vista_output": [
+        ""
+      ],
+      "akka_output": [],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM ORDER",
+      "tag_routine": "ORDER^ORAM",
+      "args": [
+        "101",
+        "1",
+        ""
+      ],
+      "vista_output": [
+        "0^invalid Location id"
+      ],
+      "akka_output": [
+        "0^invalid Location id"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM PROVIDER",
+      "tag_routine": "PROVIDER^ORAM",
+      "args": null,
+      "vista_output": [
+        "1^PROGRAMMER,ONE^EC"
+      ],
+      "akka_output": [
+        "1^PROGRAMMER,ONE^EC"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM1 OUTINR",
+      "tag_routine": "OUTINR^ORAM1",
+      "args": [
+        ""
+      ],
+      "vista_output": [
+        "^^"
+      ],
+      "akka_output": [
+        "^^"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM1 PCGOAL",
+      "tag_routine": "PCGOAL^ORAM1",
+      "args": [
+        "101",
+        ""
+      ],
+      "vista_output": [
+        "^0"
+      ],
+      "akka_output": [
+        "^0"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM1 PTCHECK",
+      "tag_routine": "PTCHECK^ORAM1",
+      "args": [
+        "101"
+      ],
+      "vista_output": [
+        "1"
+      ],
+      "akka_output": [
+        "1"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM2 ALLGOAL",
+      "tag_routine": "ALLGOAL^ORAM2",
+      "args": [
+        "",
+        "1"
+      ],
+      "vista_output": [
+        ""
+      ],
+      "akka_output": [
+        ""
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM2 NOACT",
+      "tag_routine": "NOACT^ORAM2",
+      "args": [
+        ""
+      ],
+      "vista_output": [
+        "No patients lost to follow-up  days or longer."
+      ],
+      "akka_output": [
+        "No patients lost to follow-up  days or longer."
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM2 SHOWRATE",
+      "tag_routine": "SHOWRATE^ORAM2",
+      "args": [
+        "101"
+      ],
+      "vista_output": [
+        "^0"
+      ],
+      "akka_output": [
+        "^0"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM3 PTADR",
+      "tag_routine": "PTADR^ORAM3",
+      "args": [
+        "101"
+      ],
+      "vista_output": [
+        "100 VETERANS WAY^^^BOSTON^^78701^0^.11"
+      ],
+      "akka_output": [
+        "100 VETERANS WAY^^^BOSTON^^78701^0^.11"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM3 PTFONE",
+      "tag_routine": "PTFONE^ORAM3",
+      "args": [
+        "101"
+      ],
+      "vista_output": [
+        "^^^^^0"
+      ],
+      "akka_output": [
+        "^^^^^0"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAMX CONSULT",
+      "tag_routine": "CONSULT^ORAMX",
+      "args": [
+        "101",
+        ""
+      ],
+      "vista_output": [
+        "0"
+      ],
+      "akka_output": [
+        "0"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAMX PCESET",
+      "tag_routine": "PCESET^ORAMX",
+      "args": [
+        "101",
+        "",
+        "1"
+      ],
+      "vista_output": [
+        "99"
+      ],
+      "akka_output": [
+        "99"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORB RENEW ALERT",
+      "tag_routine": "RENEW^ORB31",
+      "args": [
+        "1"
+      ],
+      "vista_output": [
+        "1"
+      ],
+      "akka_output": [
+        "1"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORB3UTL GET DESCRIPTION",
+      "tag_routine": "GETDESC^ORB3UTL",
+      "args": [
+        ""
+      ],
+      "vista_output": [
+        "UNABLE TO DETERMINE ALERT"
+      ],
+      "akka_output": [
+        "UNABLE TO DETERMINE ALERT"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORB3UTL GET NOTIFICATION",
+      "tag_routine": "GETNOTIF^ORB3UTL",
+      "args": [
+        "1"
+      ],
+      "vista_output": [
+        "PROCESS AS SMART NOTIFICATION=0"
+      ],
+      "akka_output": [
+        "PROCESS AS SMART NOTIFICATION=0"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORBCMA1 FAILDEA",
+      "tag_routine": "FAILDEA^ORBCMA1",
+      "args": [
+        "",
+        "",
+        ""
+      ],
+      "vista_output": [
+        "0"
+      ],
+      "akka_output": [
+        "0"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORBCMA32 DRUGMSG",
+      "tag_routine": "DRUGMSG^ORBCMA32",
+      "args": [
+        ""
+      ],
+      "vista_output": [
+        "^"
+      ],
+      "akka_output": [
+        "^"
+      ],
+      "matched": true
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORBCMA32 ISSPLY",
+      "tag_routine": "ISSPLY^ORBCMA32",
+      "args": [
+        "1"
+      ],
+      "vista_output": [
+        "0"
+      ],
+      "akka_output": [
+        "0"
+      ],
+      "matched": true
+    }
+  ],
+  "sample_remaining_diffs": [
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORACCES2 DIETINFO",
+      "tag_routine": "DIETINFO^ORACCES2",
+      "args": null,
+      "vista_output": [
+        "DIETETICS",
+        "18^D^DO",
+        "19^T^TF",
+        "21^A^D AO",
+        "22^E^E/L T",
+        "47^P^PREC",
+        "49^M^MEAL"
+      ],
+      "akka_output": [
+        "DIETETICS"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORACCESS GETNOTES",
+      "tag_routine": "GETNOTES^ORACCESS",
+      "args": [
+        "1"
+      ],
+      "vista_output": [
+        "Write access allowed for the following tabs:",
+        "   Consults, template access allowed",
+        "   Discharge Summaries, template access allowed",
+        "   Meds",
+        "   Notes, template access allowed",
+        "   Orders, delayed orders allowed",
+        "   Problems",
+        "   Surgery, template access allowed",
+        "",
+        "Write access allowed for the following additional functionality:",
+        "   Allergies",
+        "   Cover Sheet Immunizations",
+        "   Cover Sheet Reminders List Editor",
+        "   Cover Sheet Vitals",
+        "   Cover Sheet Women's Health",
+        "   Encounters",
+        "",
+        "Ordering write access allowed for all display groups."
+      ],
+      "akka_output": [
+        "Write access allowed for the following tabs:",
+        "   Notes, template access allowed",
+        "   Consults, template access allowed",
+        "   Discharge Summaries, template access allowed",
+        "   Surgery, template access allowed",
+        "   Allergies",
+        "   Immunizations",
+        "   Encounters"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM HCT",
+      "tag_routine": "HCT^ORAM",
+      "args": [
+        "101"
+      ],
+      "vista_output": [
+        "^^HEMOGLOBIN A1C"
+      ],
+      "akka_output": [
+        "NONE"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAM PATIENT",
+      "tag_routine": "PATIENT^ORAM",
+      "args": [
+        "101"
+      ],
+      "vista_output": [
+        "101^VETERAN,ELENA M^F^^3261205.025906^666110101^12/05/26@02:59^23;SC(^300^3261205.025906"
+      ],
+      "akka_output": [
+        "101^VETERAN,ELENA M^F^^3261205.064302^666110101^12/05/26@06:43^^^3261205.064302"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAMSET GETCLINS",
+      "tag_routine": "GETCLINS^ORAMSET",
+      "args": null,
+      "vista_output": [
+        "1",
+        "GENERAL MEDICINE^23;SC("
+      ],
+      "akka_output": [
+        "0^0"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORAMSET INDICS",
+      "tag_routine": "INDICS^ORAMSET",
+      "args": [
+        "3261204"
+      ],
+      "vista_output": [
+        "A Fib^I48.91",
+        "A Flutter^I48.92",
+        "Act Prot C Res^D68.51",
+        "Acute MI (within 4 weeks)^I21.3",
+        "Antiphospholipid Synd^D68.61",
+        "CVA (unspecified sequela)^I69.30",
+        "Cerebrovascular Disease^I67.89",
+        "DVT Bilat LE Unspec Veins^I82.403",
+        "DVT LLE Unspecified Veins^I82.402",
+        "DVT RLE Unspecified Veins^I82.401",
+        "DVT Uspec veins, unspec LE^I82.409",
+        "DVT oth spec veins not in LE^I82.890",
+        "Enctr for Tx Drug Monitoring^Z51.81",
+        "Hypercoag State^D68.59",
+        "L/T (Current) Anticoag Tx^Z79.01",
+        "Lupus Anticoag Synd^D68.62",
+        "Old MI (\u003e 4 wks, no curr symp)^I25.2",
+        "Oth Prim Thrombophilia^D68.59",
+        "PE^I26.99",
+        "Prothrombin Gene Mut^D68.52",
+        "TIA^G45.9",
+        "Valve-Mech^Z95.2",
+        "Valve-Tissue^Z95.3"
+      ],
+      "akka_output": [
+        "0^23",
+        "1^A Fib^508208",
+        "2^A Flutter^508209",
+        "3^Act Prot C Res^502779",
+        "4^Acute MI (within 4 weeks)^508039",
+        "5^Antiphospholipid Synd^502782",
+        "6^CVA (unspecified sequela)^508495",
+        "7^Cerebrovascular Disease^508391",
+        "8^DVT Bilat LE Unspec Veins^508955",
+        "9^DVT LLE Unspecified Veins^508954",
+        "10^DVT RLE Unspecified Veins^508953",
+        "11^DVT Uspec veins, unspec LE^508956",
+        "12^DVT oth spec veins not in LE^509045",
+        "13^Enctr for Tx Drug Monitoring^569128",
+        "14^Hypercoag State^502781",
+        "15^L/T (Current) Anticoag Tx^569395",
+        "16^Lupus Anticoag Synd^502783",
+        "17^Old MI (\u003e 4 wks, no curr symp)^508064",
+        "18^Oth Prim Thrombophilia^502781",
+        "19^PE^508111",
+        "20^Prothrombin Gene Mut^502780",
+        "21^TIA^504577",
+        "22^Valve-Mech^569742",
+        "23^Valve-Tissue^569743"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORB SORT METHOD",
+      "tag_routine": "SORT^ORQORB",
+      "args": null,
+      "vista_output": [
+        "D"
+      ],
+      "akka_output": [
+        "USER"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORB3U2 GETRCPNT",
+      "tag_routine": "GETRCPNT^ORB3U2",
+      "args": [
+        "1"
+      ],
+      "vista_output": null,
+      "akka_output": [
+        "Alert Recipients:",
+        "  3170412.013001",
+        "  3170413.013001",
+        "  3170413.145114",
+        "  3170413.145131",
+        "  3170413.145145",
+        "  3170414.013001",
+        "  3170415.013001",
+        "  3170416.013",
+        "  3170417.013001",
+        "  3170418.013001",
+        "  3170419.013001",
+        "  3170420.013",
+        "  3170421.013001",
+        "  3170422.013001",
+        "  3170423.013",
+        "  3170424.013001",
+        "  3170425.013001",
+        "  3170426.013",
+        "  3170427.013001",
+        "  3170606.155518",
+        "  3170606.16012",
+        "  3170609.072238",
+        "  3170609.073609",
+        "  3170609.075502",
+        "  3170609.080714",
+        "  3170609.092056",
+        "  3170609.093448",
+        "  3170609.09413",
+        "  3170609.095153",
+        "  3170609.111042",
+        "  3170609.111644",
+        "  3170609.113033",
+        "  3170609.114302",
+        "  3170609.12105",
+        "  3170609.12352",
+        "  3170609.134308",
+        "  3170609.134444",
+        "  3170609.134824",
+        "  3170609.141343",
+        "  3170609.141654",
+        "  3170612.062631",
+        "  3170612.063919",
+        "  3170612.06423",
+        "  3170612.064424",
+        "  3170612.064843",
+        "  3170612.065346",
+        "  3170612.065932",
+        "  3170612.070121",
+        "  3170612.070923",
+        "  3170612.071021",
+        "  3170612.072358",
+        "  3170612.080346",
+        "  3170612.080847",
+        "  3170612.081353",
+        "  3170612.08201",
+        "  3170612.0822",
+        "  3170612.082214",
+        "  3170612.085516",
+        "  3170612.090547",
+        "  3170612.093939",
+        "  3170612.09521",
+        "  3170612.095252",
+        "  3170612.095833",
+        "  3170612.09585",
+        "  3170612.101143",
+        "  3170612.102834",
+        "  3170612.110441",
+        "  3170612.110719",
+        "  3170612.111252",
+        "  3170612.112126",
+        "  3170612.112139"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORB3UTL DEFER",
+      "tag_routine": "DEFER^ORB3UTL",
+      "args": [
+        "1",
+        "",
+        "3261204"
+      ],
+      "vista_output": [
+        "-1^No match on alert id. The alert will not be deferred!"
+      ],
+      "akka_output": [
+        "0^Missing provider, alert, or date"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORB3UTL GET EXISTING NOTES",
+      "tag_routine": "GETNOTES^ORB3UTL",
+      "args": [
+        "1",
+        "101"
+      ],
+      "vista_output": [
+        "COUNT="
+      ],
+      "akka_output": [
+        "COUNT=0"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORBCMA1 CHK94",
+      "tag_routine": "CHK94^ORBCMA1",
+      "args": null,
+      "vista_output": [
+        "1"
+      ],
+      "akka_output": [
+        "0"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORBCMA1 ODSLCT",
+      "tag_routine": "ODSLCT^ORBCMA1",
+      "args": [
+        "",
+        "101",
+        "1"
+      ],
+      "vista_output": [
+        "~Priority",
+        "d99^ZD",
+        "~DispMsg",
+        "d0"
+      ],
+      "akka_output": [
+        "~Priority",
+        "~DispMsg",
+        "d"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORBCMA1 SCHALL",
+      "tag_routine": "SCHALL^ORBCMA1",
+      "args": null,
+      "vista_output": [
+        "NOW^^",
+        "STAT^^"
+      ],
+      "akka_output": [],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORBCMA32 FORMALT",
+      "tag_routine": "FORMALT^ORBCMA32",
+      "args": [
+        "1",
+        ""
+      ],
+      "vista_output": [
+        "0"
+      ],
+      "akka_output": [],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORDDPAPI ADMTIME",
+      "tag_routine": "ADMTIME^ORDDPAPI",
+      "args": null,
+      "vista_output": [
+        "this is the time administration text that has been entered for testing ",
+        "only.  This text is in no way valid for use in production, just as a ",
+        "place holder to verify it is being displayed in the proper place and time."
+      ],
+      "akka_output": [],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORDDPAPI RLSMSG",
+      "tag_routine": "RLSMSG^ORDDPAPI",
+      "args": null,
+      "vista_output": [
+        "Use Admit if the patient is newly admitted to the hospital or nursing",
+        "home. Use Transfer if inpatient will move from one ward or treating team",
+        "to another."
+      ],
+      "akka_output": [],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORDEA DEATEXT",
+      "tag_routine": "DEATEXT^ORDEA",
+      "args": null,
+      "vista_output": [
+        "By completing the two-factor authentication protocol at this time, you are legally signing the prescription(s) and authorizing the transmission of the above information to the pharmacy for dispensing.  ",
+        "The two-factor authentication protocol may only be completed by the practitioner whose name and DEA registration number appear above."
+      ],
+      "akka_output": [],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORDEA HASHINFO",
+      "tag_routine": "HASHINFO^ORDEA",
+      "args": [
+        "101",
+        "1",
+        "1"
+      ],
+      "vista_output": [
+        "PatientAddress:100 VETERANS WAY^^^BOSTON^MA^^78701^",
+        "IssuanceDate:Dec 05, 2026",
+        "IssuanceInt:3261205",
+        "ProviderName:PROGRAMMER,ONE",
+        "ProviderNumber:1",
+        "ProviderAddress:VA MEDICAL CENTER^1 3RD sT.^ALBANY^NEW YORK^12180-0097",
+        "ProviderAdd1:VA BOSTON HEALTHCARE SYSTEM",
+        "DeaNumber:",
+        "DeaNumber:"
+      ],
+      "akka_output": [
+        "PatientName:VETERAN,ELENA M",
+        "PatientAddress:",
+        "IssuanceDate:",
+        "IssuanceInt:",
+        "ProviderName:PROGRAMMER,ONE",
+        "ProviderNumber:1",
+        "ProviderAddress:",
+        "ProviderAdd1:",
+        "DeaNumber:"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORDEA LNKMSG",
+      "tag_routine": "LNKMSG^ORDEA",
+      "args": null,
+      "vista_output": [
+        "Please see your Administrator if you are unable to place controlled ",
+        "substance orders and believe you should have this ability."
+      ],
+      "akka_output": [],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORDEA SIGINFO",
+      "tag_routine": "SIGINFO^ORDEA",
+      "args": [
+        "101",
+        "1",
+        "1"
+      ],
+      "vista_output": [
+        "VETERAN,ELENA M",
+        "Date of Issuance: Dec 05, 2026",
+        "Provider: PROGRAMMER,ONE",
+        "VA MEDICAL CENTER",
+        "1 3RD sT.",
+        "ALBANY, NEW YORK  12180-0097",
+        "DEA: "
+      ],
+      "akka_output": [
+        "VETERAN,ELENA M",
+        "Date of Issuance: ",
+        "Provider: PROGRAMMER,ONE",
+        "No Address on record",
+        "DEA: "
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORECS01 CHKESSO",
+      "tag_routine": "CHKESSO^ORECS01",
+      "args": [
+        ""
+      ],
+      "vista_output": [
+        "1"
+      ],
+      "akka_output": [
+        "0"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "ORECS01 GETDIV",
+      "tag_routine": "GETDIV^ORECS01",
+      "args": [
+        ""
+      ],
+      "vista_output": [
+        "500"
+      ],
+      "akka_output": [
+        "0"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "OREDITOR LONGLIST",
+      "tag_routine": "LONGLIST^OREDITOR",
+      "args": [
+        ""
+      ],
+      "vista_output": [
+        "{\"error\":\"Panel ID not passed in\",\"success\":false}"
+      ],
+      "akka_output": [
+        "{\"success\":\"false\",\"error\":\"Panel ID not passed in\"}"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "OREVNTX ACTIVE",
+      "tag_routine": "ACTIVE^OREVNTX",
+      "args": [
+        ""
+      ],
+      "vista_output": [
+        "6",
+        "1^ADMISSION TO VAMC^A^515.6^^^45^^Admission to VA Hospital^^^1",
+        "5^DISCHARGE FROM VAMC^D^515.6^^^45^^Discharged from the hospital^^^1",
+        "3^TRANSFER TO MEDICINE^T^515.6^^^45^^Transfer to Medicine^^^1",
+        "4^TRANSFER TO NEUROLOGY^T^515.6^^^45^^Transfer to Neurology^^^1",
+        "6^TRANSFER TO PSYCHIATRY^T^515.6^^^45^^Transfer to Psychiatry^^^1",
+        "2^TRANSFER TO SURGERY^T^515.6^^^45^^Transfer to Surgery^^^1"
+      ],
+      "akka_output": [
+        "59",
+        "1^ALL SERVICES^All^ALL",
+        "2^PHARMACY^Meds^RX",
+        "3^INPATIENT MEDICATIONS^Inpt. Meds^I RX^",
+        "4^OUTPATIENT MEDICATIONS^Out. Meds^O RX^147",
+        "5^LABORATORY^Lab^LAB^2",
+        "6^CHEMISTRY^Chemistry^CH",
+        "7^HEMATOLOGY^Hematology^HEMA",
+        "8^MICROBIOLOGY^Microbiology^MI",
+        "9^GENERAL RADIOLOGY^Radiology^RAD^1",
+        "10^DIETETICS^Diet^DIET",
+        "11^CONSULTS^Consults^CSLT^51",
+        "12^VITALS/MEASUREMENTS^Vitals^V/M^48",
+        "13^NURSING^Nursing^NURS^179",
+        "14^SURGERY^Surgery^SURG",
+        "15^M.A.S.^A/D/T^ADT",
+        "16^OTHER HOSPITAL SERVICES^Other^OTHER",
+        "17^ORDER ENTRY/RESULTS REPORTING^OE/RR^OE/RR",
+        "18^DIET ORDERS^Diet^DO^23",
+        "19^TUBEFEEDINGS^Tubefeeding^TF^33",
+        "20^DIETETIC CONSULTS^Diet Consult^D CON",
+        "21^DIET ADDITIONAL ORDERS^Diet Add'l^D AO^31",
+        "22^EARLY/LATE TRAYS^Early/Late Trays^E/L T^32",
+        "23^UNIT DOSE MEDICATIONS^Inpt. Meds^UD RX^129",
+        "24^IV MEDICATIONS^Infusion^IV RX^130",
+        "25^ACTIVITY^Activity^ACT^60",
+        "26^SUMMARY ORDER^^SUM",
+        "27^SUPPLIES/DEVICES^Supplies^SPLY^171",
+        "28^BLOOD BANK^Blood Bank^BB",
+        "29^ANATOMIC PATHOLOGY^Anat. Path.^AP",
+        "30^ELECTRON MICROSCOPY^Electron Microscopy^EM",
+        "31^SURGICAL PATHOLOGY^Surg. Path.^SP",
+        "32^AUTOPSY^Autopsy^AU",
+        "33^CYTOLOGY^Cytology^CY",
+        "34^IMAGING^Imaging^XRAY^1",
+        "35^CT SCAN^^CT",
+        "36^MAGNETIC RESONANCE IMAGING^MRI^MRI",
+        "37^ANGIO/NEURO/INTERVENTIONAL^Angio/Neuro^ANI",
+        "38^CARDIOLOGY STUDIES (NUC MED)^Cardiology^CARD",
+        "39^NUCLEAR MEDICINE^Nuclear Med^NM",
+        "40^ULTRASOUND^Ultrasound^US",
+        "41^VASCULAR LAB^Vascular Lab^VAS",
+        "42^MAMMOGRAPHY^Mammography^MAM",
+        "43^PROCEDURES^Procedures^PROC^52",
+        "44^ALLERGIES^Allergy^ALG^",
+        "45^DIAGNOSIS^Diagnosis^DX^125",
+        "46^CONDITION^Condition^COND^124",
+        "47^PRECAUTIONS^Precautions^PREC^163",
+        "48^NON-VA MEDICATIONS^Non-VA Meds (Documentation)^NV RX^389",
+        "49^OUTPATIENT MEALS^Outpt Meal^MEAL^622",
+        "50^BLOOD COMPONENTS^Blood Components^VBC",
+        "51^CLINIC MEDICATIONS^Clinic Medications^C RX^15992",
+        "61^PARENTERAL NUTRITION^TPN^TPN",
+        "62^CLINIC ORDERS^Clinic Orders^CL OR",
+        "65^DIAGNOSTIC TESTS^Diagnostic Tests^VBT",
+        "66^BLOOD PRODUCTS^Blood Bank^VBEC^15664",
+        "67^CLINIC INFUSIONS^Clinic Infusions^CI RX^15993",
+        "280^CLINIC SCHEDULING^Clinic Scheduling^CSDAM^391",
+        "281^DISCHARGE MEDS^DISCHARGE MEDS^DM",
+        "282^PHARMACY UAP^UAP^UAP"
+      ],
+      "matched": false
+    },
+    {
+      "pkg_prefix": "OR",
+      "rpc_name": "OREVNTX1 AUTHMREL",
+      "tag_routine": "AUTHMREL^OREVNTX1",
+      "args": [
+        "1"
+      ],
+      "vista_output": [
+        "1"
+      ],
+      "akka_output": [
+        "0"
+      ],
+      "matched": false
+    }
+  ]
+}

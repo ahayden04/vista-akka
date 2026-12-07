@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Workbench — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="index.html">Overview</a><a href="pitch.html">Executive Brief</a><a class="active" href="demo.html">Live Workbench</a><a href="architecture.html">Architecture</a><a href="oracle.html">VistA + RPMS Oracle</a><a href="packages.html">Package Graph (469)</a><a href="factory.html">Migration Factory</a><a href="akka-specify.html">Akka Specify Report</a><a href="rpms.html">IHS RPMS Federation</a><a href="changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<h1>Clinical &amp; Strangler Modernization Workbench</h1>
+<p class="subtitle">Live controls connected to the Go Strangler Proxy &amp; Binary <code>[XWB]</code> Wire Adapter (<code>vista-node:8095</code> / <code>:9435</code>), Akka SDK 3.7.3 Runtime (<code>akka-node:9000</code>), and Sovereign Local LLM Inference (<code>llm-node:30000</code>).</p>
+
+<div id="offlineBanner" class="callout" style="display:none;border-left-color:#b45309;background:#fffbeb">
+  <strong>Static Preview Mode:</strong> Live backend mesh (<code>http://127.0.0.1:8095</code>) is not currently running on this machine — run <code>./scripts/start-demo-mesh.sh</code> to enable live interactive controls, or browse <a href="pitch.html"><strong>Executive Brief</strong></a>, <a href="factory.html"><strong>Semantic Parity Matrix</strong></a>, and <a href="packages.html"><strong>469-Package Graph</strong></a> offline.
+</div>
+
+<div class="toolbar">
+  <span class="meta" style="font-weight:600;margin-right:4px">ENDPOINTS</span>
+  <input id="proxyUrl" value="http://127.0.0.1:8095" style="width:205px" />
+  <input id="akkaUrl" value="http://127.0.0.1:8095/akka" style="width:240px" />
+  <button id="btnRefreshAll" class="seg-btn active-mode">Refresh All</button>
+  <button id="btnShadowSweep" class="seg-btn">Run 28/28 Shadow Parity</button>
+  <button id="btnWritebackDemo" class="seg-btn">Cutover GMRA + Live HL7 Write-Back</button>
+</div>
+
+<div class="card" style="padding:10px 14px;margin-bottom:14px">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <span class="meta" style="font-weight:600">HIPAA JWT PERSONA:</span>
+      <div class="seg-group">
+        <button class="seg-btn" data-persona="STRANGLER_OPERATOR">STRANGLER_OPERATOR</button>
+        <button class="seg-btn" data-persona="CLINICIAN">CLINICIAN</button>
+        <button class="seg-btn" data-persona="MPI_STEWARD">MPI_STEWARD</button>
+        <button class="seg-btn" data-persona="UNAUTHENTICATED">UNAUTHENTICATED</button>
+      </div>
+      <button id="btnTestRbac" class="seg-btn">Test Clinical Write RBAC (401/403/200)</button>
+    </div>
+    <span id="jwtStatus" class="meta" style="font-family:var(--mono);font-size:12px">Initializing signed HS256 JWT persona…</span>
+  </div>
+</div>
+
+<h2>1. Live Multi-Agency Wire Protocol Probes (VA VistA + IHS RPMS)</h2>
+<table>
+  <thead><tr><th>Facility ID</th><th>Station</th><th>Medical Center / Clinic</th><th>RPC Broker [XWB]</th><th>HL7 v2 MLLP</th></tr></thead>
+  <tbody id="wireBody"><tr><td colspan="5" class="meta">Probing live TCP listeners...</td></tr></tbody>
+</table>
+
+<h2>2. Strangler-Fig Cutover Matrix (LEGACY → SHADOW → CUTOVER)</h2>
+<table>
+  <thead><tr><th>Package</th><th>Current Mode</th><th>Live Route Control (STRANGLER_OPERATOR JWT)</th><th>Parity Telemetry</th></tr></thead>
+  <tbody id="stranglerBody"></tbody>
+</table>
+<pre id="shadowOutput">Click "Run 28/28 Shadow Parity" for live parallel YottaDB + Akka diffing across all 4 sites, "Test Clinical Write RBAC" to verify signed HS256 JWT 401/403 enforcement, or "Cutover GMRA + Live HL7 Write-Back" to flip Allergies to Akka primary.</pre>
+
+<div class="two-col">
+  <div>
+    <h2>3. Sovereign Local LLM Clinical Safety Agent (W3C traceparent)</h2>
+    <div class="card">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <input id="agentQuestion" class="searchbox" style="margin:0;flex:1;min-width:220px;max-width:none" value="Is it safe to prescribe Amoxicillin 500mg for Elena Veteran at VA Boston? Check all VA hospitals and cite exact FileMan records." />
+        <button id="btnAskAgent" class="seg-btn active-mode">Query Local LLM</button>
+      </div>
+      <div style="margin-bottom:8px">
+        <button id="btnPromptBegay" class="seg-btn">Preset: Jonathan Begay (VA South + IHS RPMS Bactrim SJS)</button>
+      </div>
+      <pre id="agentOutput" style="margin:0;min-height:180px">Ready — 100% sovereign on-prem inference on llm-node:30000 (deepseek-v4.1-flash). Full SSNs masked before model exposure; FileMan IEN citations enforced.</pre>
+    </div>
+  </div>
+  <div>
+    <h2>4. Pluggable RxNorm / openFDA Safety Engine</h2>
+    <div class="card">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <button id="btnElenaSafety" class="seg-btn active-mode">Elena: Amoxicillin (VA East/West)</button>
+        <button id="btnBegaySafety" class="seg-btn">Begay: Bactrim (VA South + IHS RPMS)</button>
+        <button id="btnMarcusSafety" class="seg-btn">Marcus: Warfarin + Ibuprofen</button>
+      </div>
+      <pre id="safetyOutput" style="margin:0;min-height:212px">Select a cross-facility clinical scenario to run deterministic RxNorm/openFDA safety verification (zero proprietary licensed drug databases).</pre>
+    </div>
+  </div>
+</div>
+
+<h2>5. Closed-Loop Reactive Safety Inbox (<code>SafetyAlertConsumer → SafetyAlertEntity → SafetyAlertsView</code>)</h2>
+<table>
+  <thead><tr><th>Severity</th><th>Patient &amp; Trigger Event</th><th>Grounded Citation &amp; Autonomous Agent Triage Brief</th><th>Action (CLINICIAN JWT)</th></tr></thead>
+  <tbody id="safetyInboxBody"><tr><td colspan="4" class="meta">Loading durable reactive alerts...</td></tr></tbody>
+</table>
+
+<div class="two-col">
+  <div>
+    <h2>6. Live 4,340-RPC Side-by-Side Shadow Runner (<code>va-east</code> vs. <code>akka-node</code>)</h2>
+    <div class="card">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <button id="btnRpcCombatVet" class="seg-btn active-mode">OR GET COMBAT VET (101)</button>
+        <button id="btnRpcOramProv" class="seg-btn">ORAM PROVIDER</button>
+        <button id="btnRpcOramPat" class="seg-btn">ORAM PATIENT (101)</button>
+        <button id="btnRpcCslt" class="seg-btn">OR NO PATIENT CSLT LOOKUP</button>
+      </div>
+      <pre id="rpcShadowOutput" style="margin:0;min-height:160px">Click any VistA RPC to execute live va-east MUMPS (ZVISTARPC) and compiled akka-node Akka Java (RpcServiceRegistry) side-by-side with W3C traceparent latency waterfall.</pre>
+    </div>
+  </div>
+  <div>
+    <h2>7. Live JSON-RPC 2.0 <code>/mcp</code> &amp; HL7 FHIR R4 Inspector</h2>
+    <div class="card">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <button id="btnMcpList" class="seg-btn active-mode">MCP tools/list</button>
+        <button id="btnMcpCall" class="seg-btn">MCP checkOrderSafety (Begay)</button>
+        <button id="btnFhirPatient" class="seg-btn">FHIR R4 Patient</button>
+        <button id="btnFhirAllergy" class="seg-btn">FHIR R4 AllergyIntolerance</button>
+      </div>
+      <pre id="mcpOutput" style="margin:0;min-height:160px">Inspect live Akka SDK 3.7.3 Model Context Protocol (/mcp JSON-RPC 2.0) and HL7 FHIR R4 endpoints projected from PatientChartEntity.</pre>
+    </div>
+  </div>
+</div>
+
+<h2>8. Durable MPI Duplicate-Patient Reconciliation Workflows (VA + IHS RPMS · <code>MPI_STEWARD</code> JWT)</h2>
+<table>
+  <thead><tr><th>Suspected Duplicate Pair &amp; Match Evidence</th><th>Score</th><th>Safety Preview</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody id="mpiWorkflowsBody"></tbody>
+</table>
+
+<div class="two-col">
+  <div>
+    <h2>9. Federated Master Patient Index (Akka View)</h2>
+    <table>
+      <thead><tr><th>Canonical ID</th><th>Veteran</th><th>Linked Sites</th><th>Panels</th></tr></thead>
+      <tbody id="mpiPatientsBody"></tbody>
+    </table>
+  </div>
+  <div>
+    <h2>10. Wave 2 Compiled Akka Entities (8 Deep Modules Live)</h2>
+    <table>
+      <thead><tr><th>Pkg</th><th>Akka Entity ID</th><th>FileMan Global</th><th>Status</th></tr></thead>
+      <tbody id="wave2Body"></tbody>
+    </table>
+  </div>
+</div>
+<script src="demo.js"></script>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

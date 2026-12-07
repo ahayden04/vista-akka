@@ -1,0 +1,45 @@
+{
+  "agent_sample": "{\"sessionId\":\"zero-mumps-proof-1796439004\",\"modelBackend\":\"local-llm/deepseek-v4.1-flash (sovereign on-prem)\",\"reply\":\"# CRITICAL_BLOCK — DO NOT PRESCRIBE BACTRIM DS\\n\\n**Patient:** BEGAY, JONATHAN M | ICN 1000000707V610707 | SSN ***-**-0707 | DOB 2640812 (FileMan)\\n\\n## Blocking Finding\\n| Field | Value | Provenance |\\n|---|---|---|\\n| Allergy | **SULFAMETHOXAZOLE — SEVERE: STEVENS-JOHNSON SYNDROME** | **ihs-navajo Station 600 ^GMR(120.8,4001)** |\\n| Proposed order | BACTRIM DS (TMP-SMX) 160-800MG TAB | va-south Station 502 ^OR(100,3162) |\\n| Verdict | **CRITICAL_BLOCK / DRUG_ALLERGY** | OpenRxNorm + openFDA Safety Engine v1.0 |\\n\\nBactrim DS is a sulfamethoxazole-containing agent. A documented **severe SJS** reaction to sulfamethoxazole is an absolute contraindication — re-exposure carries risk of recurrent, potentially fatal SJS/TEN. **HOLD the order.**\\n\\n## Cross-Hospital Hazard (missed by legacy single-site VistA)\\n- **va-south (Station 502, VA Central Texas)** chart contains **no local allergy entry** — the urgent care note (^TIU(8925,3163)) explicitly states \\\"No local allergies in VA Central Texas chart; considering Bactrim DS pending cross-agency IHS RPMS check.\\\"\\n- The contraindication lives **only** at **ihs-navajo (Station 600, IHS Chinle Comprehensive Health Care Facility, RPMS)** in ^GMR(120.8,4001).\\n- A site-scoped VistA at Central Texas would have had **zero visibility** to this allergy and would likely have dispensed Bactrim DS. The federated MPI query is what prevented the error.\\n\\n## Supporting Context\\n- Active med: METFORMIN HCL 500MG (RxNorm 860975, BID) — ihs-navajo Station 600 ^PSRX(8001)\\n- HbA1c 8.2% (H, LOINC 4548-4) — ihs-navajo ^LR\\n- Active problem: Type 2 DM (IHS RPMS ^AUPNPROB); dual-enrolled Navajo veteran, ^AUPNPAT=401\\n- Open order: Diabetic retinal screening consult — ihs-navajo ^OR(100,9401)\\n\\n## Recommended Actions\\n1. **Do not order Bactrim DS.** Select a non-sulfonamide regimen for the localized cellulitis (e.g., per local antibiogram — consider clindamycin, doxycycline, or a beta-lactam after verifying beta-lactam tolerance).\\n2. **Back-propagate the allergy:** enter the sulfamethoxazole/SJS allergy into the **va-south Station 502** allergy file so Central Texas is protected on future encounters.\\n3. **Flag the IHS record** as an authoritative allergy source in the MPI reconciliation workflow for this ICN.\\n4. Counsel the veteran explicitly to avoid all sulfonamide antibiotics (including OTC combination products) and to report rash/mucosal symptoms immediately.\\n\\n*Note: I did not verify beta-lactam tolerance — run `checkOrderSafety` on any alternative agent before ordering.*\"}",
+  "mumps_running": 0,
+  "passed": 7,
+  "steps": [
+    {
+      "step": "Flip all 7 Clinical Spine packages -\u003e CUTOVER",
+      "passed": true,
+      "detail": "DG, GMRA, GMRV, PSO, LR, OR, TIU"
+    },
+    {
+      "step": "Stop all 4 VistA/RPMS containers (0 MUMPS)",
+      "passed": true,
+      "detail": "running_mumps_containers=0"
+    },
+    {
+      "step": "CUTOVER read va-west allergies (MUMPS OFF)",
+      "passed": true,
+      "detail": "http=200 source=akka"
+    },
+    {
+      "step": "CUTOVER read ihs-navajo RPMS allergy (MUMPS OFF)",
+      "passed": true,
+      "detail": "http=200 source=akka"
+    },
+    {
+      "step": "Native Akka clinical write -\u003e H2 journal (MUMPS OFF)",
+      "passed": true,
+      "detail": "http=200 persisted=PULSE_OXIMETRY"
+    },
+    {
+      "step": "Cross-agency VA+IHS RxNorm safety block (MUMPS OFF)",
+      "passed": true,
+      "detail": "CRITICAL_BLOCK citing ihs-navajo ^GMR(120.8,4001)"
+    },
+    {
+      "step": "Sovereign Local LLM Akka Agent (VA+IHS, MUMPS OFF)",
+      "passed": true,
+      "detail": "http=200 len=2684 masked_ssn=true cited=Station600:4001"
+    }
+  ],
+  "timestamp": "2026-12-05T02:50:07Z",
+  "total": 7,
+  "zero_mumps_ok": true
+}

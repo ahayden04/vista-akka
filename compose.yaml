@@ -1,0 +1,78 @@
+# Portable production-grade stack: PostgreSQL 17 R2DBC (synchronous_commit=on) + Akka SDK 3.7.3 + Go Strangler Proxy
+# Usage:
+#   export AKKA_PG_PASSWORD="$(openssl rand -hex 20)"
+#   export VISTA_JWT_SECRET="$(openssl rand -hex 32)"
+#   docker compose up --build -d
+#   # (Requires Akka Maven credentials in ~/.m2/settings.xml passed via BuildKit secret; zero secrets baked into images.)
+
+services:
+  postgres:
+    image: docker.io/library/postgres:17-alpine
+    restart: unless-stopped
+    command:
+      - postgres
+      - -c
+      - synchronous_commit=on
+      - -c
+      - fsync=on
+      - -c
+      - full_page_writes=on
+      - -c
+      - max_connections=100
+    environment:
+      POSTGRES_DB: vista_akka
+      POSTGRES_USER: vista_akka
+      POSTGRES_PASSWORD: ${AKKA_PG_PASSWORD:?set AKKA_PG_PASSWORD before starting compose}
+    volumes:
+      - vista_akka_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vista_akka -d vista_akka"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  vista-akka:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      secrets:
+        - m2settings
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:9000:9000"
+    environment:
+      AKKA_CONFIG_RESOURCE: application-postgres.conf
+      AKKA_PERSISTENCE_ENABLED: "false"
+      AKKA_PG_HOST: postgres
+      AKKA_PG_PORT: "5432"
+      AKKA_PG_DB: vista_akka
+      AKKA_PG_USER: vista_akka
+      AKKA_PG_PASSWORD: ${AKKA_PG_PASSWORD:?set AKKA_PG_PASSWORD before starting compose}
+      VISTA_JWT_SECRET: ${VISTA_JWT_SECRET:?set VISTA_JWT_SECRET before starting compose}
+      VISTA_DEMO_AUTH_ENABLED: ${VISTA_DEMO_AUTH_ENABLED:-true}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://127.0.0.1:30000/v1}
+
+  strangler-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile.proxy
+    restart: unless-stopped
+    depends_on:
+      - vista-akka
+    ports:
+      - "127.0.0.1:8095:8095"
+      - "127.0.0.1:9435:9435"
+    environment:
+      AKKA_BASE_URL: http://vista-akka:9000
+      VISTA_JWT_SECRET: ${VISTA_JWT_SECRET:?set VISTA_JWT_SECRET before starting compose}
+      VISTA_WIRE_HOST: ${VISTA_WIRE_HOST:-127.0.0.1}
+
+secrets:
+  m2settings:
+    file: ${M2_SETTINGS_FILE:-~/.m2/settings.xml}
+
+volumes:
+  vista_akka_pgdata:

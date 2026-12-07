@@ -1,0 +1,53 @@
+DEFINITION OF DONE — 38 conditions (31 applicable)    mode: a-la-carte · policy: none (library defaults)
+🔒 locked   ✓ green   ✗ red   ○ open   — not applicable   [akka] platform-guaranteed
+──────────────────────────────────────────────────────────────────────────────
+PRODUCT
+  data-integrity           ✓ DATA-ENTITY-INVARIANTS          — invariant tests passed: io/vistaakka/application/PatientChartEntityInvariantTest.java
+  experience               — EXP-A11Y-WCAG-2.1-AA            not applicable — no UI surface in project
+  functional               ✓ FUNC-TESTS-PASS                 — mvn verify passed (unit and integration tests)
+  operability            🔒 ✓ AKKA-OBS-TRACES                [akka]  — platform-guaranteed
+  operability              ✓ OPS-COMPILES                    — mvn compile succeeded
+  performance              — PERF-WEB-VITALS                 not applicable — no UI surface in project
+  reliability            🔒 ✓ AKKA-RES-RECOVERY              [akka]  — platform-guaranteed
+  reliability            🔒 ✓ AKKA-SCALE-SHARDING            [akka]  — platform-guaranteed
+  security-compliance      ○ SEC-AUTHZ-ENFORCED              — needs your action · some endpoints were not checked: 0 called, 42 skipped as public (GET /api/dg/{site}/patients, GET /api/gmra/{site}/allergies, GET /api/gmrv/{site}/vitals, GET /api/health, GET /api/lr/{site}/labs, GET /api/mpi/chart/{canonicalId}, GET /api/mpi/patients, GET /api/mpi/workflows, GET /api/or/{site}/orders, GET /api/packages, GET /api/packages/{id}, GET /api/pso/{site}/medications, GET /api/safety/audit/{canonicalId}, GET /api/tiu/{site}/notes, GET /api/wave2/catalog, GET /api/wave2/gmrc/consults/{id}, GET /api/wave2/px/encounters/{id}, GET /api/wave2/ra/exams/{id}, GET /api/wave2/sd/appointments/{id}, POST /api/agent/ask, POST /api/clinical/{canonicalId}/allergies, POST /api/clinical/{canonicalId}/labs, POST /api/clinical/{canonicalId}/medications, POST /api/clinical/{canonicalId}/notes, POST /api/clinical/{canonicalId}/orders, POST /api/clinical/{canonicalId}/vitals, POST /api/ingest/site, POST /api/mpi/scan-duplicates, POST /api/mpi/workflows/{workflowId}/approve, POST /api/mpi/workflows/{workflowId}/reject, POST /api/packages/parity-batch, POST /api/packages/register-batch, POST /api/safety/check-order, POST /api/timers/schedule-safety-sweep, POST /api/wave2/gmrc/consults, POST /api/wave2/ib/claims, POST /api/wave2/mag/studies, POST /api/wave2/px/encounters, POST /api/wave2/ra/exams, POST /api/wave2/rmpr/orders, POST /api/wave2/sd/appointments, POST /api/wave2/sro/cases), 1 not checked: POST /mcp (the project source could not be matched to the endpoint, so a call cannot be shown safe); gRPC endpoints are not listed
+PROJECT
+  code-test-health         ○ PROJ-TEST-COVERAGE              — needs your action · no auditor configured — record a sign-off or ask your policy owner to add a check
+  content-brand-governance   — CONTENT-TONE                    not applicable
+  content-brand-governance   — STORY-CITES-CONFIRMED           not applicable
+  content-brand-governance   — STORY-CONCEPTS-VISUAL           not applicable
+  documentation-training   ✓ PROJ-ADR-RECORDED               — docs/adr holds 1 decision record(s)
+  documentation-training   — PROJ-PROVENANCE-DECLARED        not applicable
+  documentation-training   ✓ PROJ-SPEC-SCHEMA                — 1 specification(s) well-formed
+  environment-dependencies   ✓ ENV-DEPS-RESOLVE                — all dependencies resolved
+  environment-dependencies   ○ ENV-SETUP-CURRENT               — needs your action · no auditor configured — record a sign-off or ask your policy owner to add a check
+  pipeline-scanning        ○ PROJ-CI-GREEN                   — blocked outside this project · needs github — install it, or run this check where it is available
+  pipeline-scanning        ○ PROJ-SCAN-SAST-CLEAN            — needs your action · no auditor configured — record a sign-off or ask your policy owner to add a check
+  repository-hygiene       ○ PROJ-REPO-NO-UNMERGED-DRIFT     — blocked outside this project · needs git — install it, or run this check where it is available
+PROCESS
+  build-efficiency         ○ BUILD-WITHIN-BUDGET             — needs your action · no auditor configured — record a sign-off or ask your policy owner to add a check
+  process-integrity      🔒 ○ PROC-ADEQUACY-REVIEWED          — needs your action · adversarial review not recorded yet
+  process-integrity      🔒 ✓ PROC-AUDITOR-COVERAGE           — all surfaces covered
+  process-integrity        ✓ PROC-BASELINE-RECORDED          — not applicable: no specification is marked as a modernization
+  process-integrity        ✓ PROC-FINDINGS-CONFIRMED         — not applicable: no discovery/ folder
+  process-integrity        ✓ PROC-FINDINGS-PROBE-RAN         — not applicable: no discovery/ folder
+  process-integrity        ✓ PROC-MOCKS-APPROVED             — not applicable: no specification is marked as having a user interface
+  process-integrity        ✓ PROC-MODEL-PLAN-PRESENT         — not applicable: no discovery/ folder
+  process-integrity        ✓ PROC-RULE-EVIDENCE              — 12 requirement(s) account for their evidence
+  process-integrity        ○ PROC-SOURCE-GROUNDING           — needs your action · no auditor configured — record a sign-off or ask your policy owner to add a check
+  process-integrity        ✓ PROC-SPEC-CITES-FINDINGS        — not applicable: no discovery/ folder
+  process-integrity        ✓ PROC-UNDERSTANDING-SETTLED      — not applicable: no understanding.md under discovery/
+
+NEVER
+PROJECT
+  content-brand-governance   — CONTENT-LANGUAGE                not applicable
+  environment-dependencies   ✓ NEVER-UNPINNED-DEP              — dependencies pinned
+  pipeline-scanning        ○ SEC-SECRETS-NOT-COMMITTED       — blocked outside this project · needs git — install it, or run this check where it is available
+  repository-hygiene       ○ NEVER-COMMIT-BUILD-OUTPUT       — blocked outside this project · needs git — install it, or run this check where it is available
+──────────────────────────────────────────────────────────────────────────────
+rollup — product: 6✓ 1○ 0✗   project: 4✓ 7○ 0✗   process: 9✓ 3○ 0✗
+
+STATE: NOT_READY   TIER: release   (20 green · 0 red · 11 open of 31 applicable)
+WHY:   not ready for release ship — 4 author-tier precondition(s) unmet; 7 need your action; 4 blocked outside this project
+NEXT:  resolve author-tier blockers first, then re-run akka specify conform
+Error: not ready: NOT_READY

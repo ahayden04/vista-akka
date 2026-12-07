@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Engineering Log — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="index.html">Overview</a><a href="pitch.html">Executive Brief</a><a href="demo.html">Live Workbench</a><a href="architecture.html">Architecture</a><a href="oracle.html">VistA + RPMS Oracle</a><a href="packages.html">Package Graph (469)</a><a href="factory.html">Migration Factory</a><a href="akka-specify.html">Akka Specify Report</a><a href="rpms.html">IHS RPMS Federation</a><a class="active" href="changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<h1>Engineering Progress Log</h1>
+<p class="subtitle">Chronological audit trail of every milestone, infrastructure update, and verification run.</p>
+<table><thead><tr><th>Timestamp</th><th>Milestone / Event</th></tr></thead><tbody><tr><td style="white-space:nowrap"><code>2026-12-05 07:15 CST</code></td><td><strong>Phase 13: Federal ATO &amp; Production Readiness (RS256/JWKS OIDC, Immutable HIPAA Audit Ledger, Prometheus /metrics, CI &amp; compose.yaml)</strong><br><span class="meta">Aligned repo-local identity &amp; Go module to github.com/ahayden04/vista-akka; added asymmetric RS256 OIDC JWT verification &amp; RFC 7517 GET /api/auth/jwks in both Java and Go with strict per-algorithm key pinning (defeating RS256-&gt;HS256 key confusion, verified in unit &amp; TestKit tests); added immutable append-only HipaaAuditLogEntity + HipaaAuditView persisted to PostgreSQL 17.12 R2DBC for HIPAA 45 CFR § 164.312(b) audit logging across clinical, MPI, alert, and Wave 2 mutations (RBAC-gated GET /api/audit/events); exposed standard Prometheus text exposition GET /metrics on Strangler Proxy; shipped public GitHub Actions CI (.github/workflows/ci.yml) covering Go security tests, Lean 4 (0 sorry), TLA+ TLC2, link/hygiene audit, and conditional Akka Maven verify; added portable compose.yaml + Dockerfile.proxy and NIST 800-53 / HIPAA control traceability in EXECUTIVE_BRIEF.md.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-05 06:38 CST</code></td><td><strong>Phase 12: Principal Security &amp; Release Hardening + Podman-Verified Multi-Stage Dockerfile</strong><br><span class="meta">Closed all adversarial P0/P1/P2 audit findings: (1) Eliminated shell/MUMPS/heredoc injection in callVistaRpcLive (strict ^[A-Za-z%][A-Za-z0-9]{0,15}$ validation + base64 stdin passing with zero shell interpolation), wire.go (strict ^[0-9]+(\.[0-9]+)?$ FileMan numeric validation + control-char rejection), client.go (heredoc breakout guard), and enforced JWT RBAC on /api/wire/writeback-allergy with automated Go security tests; (2) Hardened HS256 JWT header alg verification &amp; safe numeric exp checks in Java &amp; Go, gated demo /api/auth/token behind VISTA_DEMO_AUTH_ENABLED (refusing ADMIN), and enforced HIPAA RBAC across all remaining mutating endpoints (ingest, package batch, MPI scan, TaskMan timer, all 8 Wave 2 POSTs); (3) Tightened PhiModelInputGuardrail &amp; ClinicalGroundingResponseGuardrail SSN regex to block dashed, bare, space, dot, and Unicode dash SSNs fail-closed; (4) Fixed and rootless Podman test-built multi-stage Dockerfile (building akka-vista-estate + akka-vista with BuildKit --secret m2settings and booting kalix.runtime.AkkaRuntimeMain cleanly); (5) Removed all remaining private LAN IPs/lab refs, added Apache-2.0 LICENSE, and resolved all stale H2/4,341 doc strings.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-05 06:08 CST</code></td><td><strong>Phase 11: Production PostgreSQL 17.12 R2DBC (synchronous_commit=on) + Instant 0ms-Barrier SIGKILL Zero-Loss Chaos Proof</strong><br><span class="meta">Booted rootless Podman PostgreSQL 17.12 (vista-akka-pg, strictly loopback 127.0.0.1:5432, synchronous_commit=on, fsync=on, full_page_writes=on, zero secrets in git) on akka-node, configured Akka SDK 3.7.3 R2DBC persistence via application.conf + application-postgres.conf (preserving zero-dependency local mvn verify TestKit), verified 14 auto-created PostgreSQL R2DBC tables (journal, snapshot, projection_offset, ledger, view_schema, 4 materialized view tables), and re-synced all 4 VA+IHS facilities, 469 ^DIC(9.4) packages, and 4 MPI workflows. Removed the H2 MVStore flush barrier completely (0ms barrier) in cmd/chaos-load-bench and executed 1,040 concurrent ops (1,628.7 req/s, p50=7.1ms, p95=39.8ms, p99=63.0ms) followed by IMMEDIATE kill -9 SIGKILL while MUMPS=0: recovered in 5s directly from PostgreSQL 17.12 with 260/260 committed writes intact, 0 lost, 0 duplicates, 469/469 packages, 4 MPI workflows, and 1,458 durable journal rows. Re-verified 3/3 rollback-drill, 29/29 parity-suite, 21 green/0 red akka specify conform, 5/5 vista-probe, Lean 4 (0 sorry), and TLA+ TLC (0 errors).</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-05 05:42 CST</code></td><td><strong>Phase 10: Emergency Zero-Loss Rollback Drill (3/3 PASS) + TLA+ TLC &amp; Lean 4 Machine-Checked Formal Proofs</strong><br><span class="meta">Shipped RBAC-gated fenced POST /api/modes/{pkg}/rollback on Go Strangler Proxy (vista-node:8095; unauth 401, CLINICIAN 403) and executed live cmd/rollback-drill across GMRA (^GMR(120.8,9811)), GMRV (^GMR(120.5,9812)), and OR (^OR(100,9813)): committed 3 Akka-only CUTOVER writes, proved absent in va-east pre-rollback, drained idempotently to live YottaDB FileMan globals + xrefs in ~320ms/pkg with 0 duplicates on double-replay and immediate 0-diff SHADOW parity (29/29 parity-suite PASS). Authored self-contained formal/ suite: TLA+ TLC verified NoLostCommittedWrite, NoSplitBrainPrimary, and RollbackRestoresZeroDiff across 132 distinct states (0 errors) while catching split-brain write loss in 5 states when the fence is disabled; Lean 4.36.0 (lake build) kernel-checked all 4 theorems (fenced_cutover_and_rollback_preserves_writes, cross_agency_allergy_safety_monotonic, phi_guardrail_blocks_raw_ssn, self_shrinking_graduation_sound) with 0 sorry and 0 axioms.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-05 05:06 CST</code></td><td><strong>Phase 9 Clean .XWBY Oracle Audit: 97.7% Raw (2,424/2,482) / 99.5% Deterministic Zero-YottaDB Parity (0 Harness-Alias Exclusions) &amp; 91.3% Held-Out</strong><br><span class="meta">Upgraded ZVISTARPC.m to .XWBY (matching real VistA RPC Broker), refreshed rpc_live_oracle.json live on va-east (2,482 live-callable RPCs in 7.1s), and re-certified Tier 1 + Tier 2 with 100% general ANSI MUMPS/FileMan runtime fixes (expression indirection @PCLOG, grouped SET with $P/$E/@indirection, $TEST scoping, 15-digit BigDecimal math, FileMan DIQ output transforms/computed fields/t11 boolean/subfile DIERR=601, FIND1^DIC multi-index, XPAR direct ^XTV(8989.5,&#39;AC&#39;) lookup, $$CREF^DILF open-paren close, DEM^VADPT MAR DD,YYYY, maxDepth 128 with 0 budget exceeded) over 13 MB va_east_global_tree.tsv.gz (1.66M nodes, 0 files &gt;45 MB). Reached 2,424/2,482 (97.7%) Raw Combined Zero-YottaDB Parity (Tier 1 1,828 [73.7%] + Tier 2 +596 [+24.0%]), 2,424/2,437 (99.5%) Deterministic Read Parity with ZERO ORACLE_HARNESS_Y_ALIAS exclusions (45 genuine non-det RPCs classified, 13 remaining deterministic diffs openly logged), and 230/252 (91.3%) Strictly Held-Out Generalization across 69 packages. Proved live MUMPS=0 execution on akka-node:9000 across 12 Tier-1 &amp; Phase 9 Tier-2 RPCs.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-05 00:08 CST</code></td><td><strong>Phase 3 Beyond-Reproach Completion: 66.2% Live RPC Parity (70.5% Held-Out), Closed-Loop EDA, HIPAA JWT, [XWB] Proxy, FHIR R4 &amp; 1,841 req/s SIGKILL Chaos Proof</strong><br><span class="meta">Removed both blindfolds via VistaKernelLib + 2-hop MUMPS call-graph slicer + 201 auto-discovered FileMan globals (68,473 nodes), lifting live differential SHADOW parity from 36.0% blind to 66.2% (1,634/2,470) with 70.5% (170/241) strictly held-out generalization across 67 packages. Shipped Closed-Loop SafetyAlertEntity + SafetyAlertsView + autonomous ClinicalSafetyAgent triage, HS256 JWT HIPAA RBAC (401/403), live 4,340-RPC shadow endpoint + binary [XWB] TCP Proxy :9435, Btrfs CoW write-mutation parity (3/3), HL7 FHIR R4, JSON-RPC 2.0 /mcp verification, working bin/akka-specify-vista-probe (5/5), and 1,040-op SIGKILL chaos durability proof (1,841.6 req/s, p50=9.3ms, 0 lost committed events while MUMPS=0). Live parity-suite: 29/29 PASS.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-04 20:47 CST</code></td><td><strong>Live Zero-MUMPS Survival Proof (7/7 PASS) &amp; Executive Architecture Brief</strong><br><span class="meta">Stopped all 4 VistA/RPMS containers on vista-node (0 MUMPS running) and verified CUTOVER reads, native Akka clinical writes into durable H2 journal, cross-agency VA+IHS RxNorm safety blocking, and live Sovereign Local LLM Agent responses; restarted all 4 containers and verified 22/22 parity-suite.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-04 20:43 CST</code></td><td><strong>Honored Akka Specify Conform (20 green · 0 red) &amp; Durable H2 Journal + Fail-Closed Guardrails</strong><br><span class="meta">Enabled durable H2 R2DBC persistence (db.mv.db) on akka-node, added TaskManReplacementTimedAction and fail-closed PhiModelInputGuardrail + ClinicalGroundingResponseGuardrail, added ADR-0001 + spec traceability + PatientChartEntityInvariantTest, hitting 20 green · 0 red in &#39;akka specify conform --service-url http://127.0.0.1:9000&#39; and logging SPEC-07.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-04 20:42 CST</code></td><td><strong>348 Compiled Akka SDK 3.7.3 Estate Entities &amp; 696/696 EventSourcedTestKit Tests on build-node</strong><br><span class="meta">Generated 348 Java 21 Akka SDK 3.7.3 EventSourcedEntity classes + 348 JUnit 5 EventSourcedTestKit suites across 5 Maven wave modules (akka-vista-estate/) and passed 696/696 tests (0 failures, 0 errors) in 4m08s on parallel build node.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-04 20:28 CST</code></td><td><strong>Editorial Light Swiss-Technical UI Redesign + Interactive 469-Package Dependency Graph</strong><br><span class="meta">Replaced dark AI-dashboard styling across all HTML pages + 469 dossiers with a crisp light editorial workbench (ui/demo.ts + ui/graph.ts), adding a high-DPI interactive 469-package topological Canvas graph and live HL7 v2.5.1 CUTOVER write-back.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-04 20:24 CST</code></td><td><strong>Phase 2 IHS RPMS Live + Native [XWB]/HL7 Wire Probes + 8 Compiled Wave 2 Akka Entities</strong><br><span class="meta">Launched ihs-navajo (Station 600, ^AUPNPAT/^AUPNVSIT/^AUPNPROB) on vista-node; verified live [XWB] TCPConnect &#39;accept&#39; + HL7 MLLP across all 4 facilities; compiled &amp; deployed 8 Wave 2 Akka Event Sourced Entities (SD, RA, GMRC, MAG, IB, RMPR, SRO, PX/AUPN); proved 28/28 0-diff SHADOW parity across VA VistA + IHS RPMS and cross-agency Sulfa/Bactrim SJS blocking for Jonathan Begay.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-04 20:17 CST</code></td><td><strong>Hybrid LLM Factory Achieved 469/469 (100%) ^DIC(9.4) Coverage in 95.6s</strong><br><span class="meta">16 parallel Local LLM workers generated verified Akka SDK 3.7.3 architectural specs &amp; component maps for all 348 active Wave 2+ packages in 95.6s with 0 self-repairs (4,305 total oracle checks passed).</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-04 19:57 CST</code></td><td><strong>Zero-Python Rewrite in Go + TypeScript &amp; Akka Specify Init (--agent agy)</strong><br><span class="meta">Replaced all non-Akka tooling with static Go binaries (vista-graph scanned 39,679 MUMPS routines + 3,348 edges in 0.464s; Go Strangler Proxy live on vista-node:8095; Go docgen generating 469 hyperlinked dossiers). Initialized Akka Specify 3.0.86 + SDK 3.7.3 and logged 6 concrete FDE product findings.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-04 19:41 CST</code></td><td><strong>Local LLM DeepSeek-V4.1-Flash Online (HTTP 200)</strong><br><span class="meta">Started dsv41.service cleanly on dedicated GPU 1 (Local GPU Inference Node, 262k context, :30000) with strict isolation from co-tenant GPU 0 workloads.</span></td></tr><tr><td style="white-space:nowrap"><code>2026-12-04 19:35 CST</code></td><td><strong>Project Kickoff &amp; Compute Cluster Inventory Audit</strong><br><span class="meta">Mapped on-prem lab compute cluster (llm-node, vista-node, akka-node, build-node), verified strict GPU/workload isolation, installed Akka CLI 3.0.86 + OpenJDK 21, and bootstrapped user-local Java 21 + Maven 3.9.9 on build-node and akka-node.</span></td></tr></tbody></table>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

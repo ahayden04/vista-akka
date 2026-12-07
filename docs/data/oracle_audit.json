@@ -1,0 +1,13 @@
+{
+  "image": "docker.io/worldvista/vehu:202609 -> localhost/vista-akka-base:202609",
+  "digest": "sha256:0ddec6370623b9f0706be84d631d302d8f7d5581bd3508143d3acb0d566de25a",
+  "audited_at": "2026-12-04T19:43:00-06:00",
+  "sanitization": "Pre-baked VEHU training cohort (1,755 patients) purged cleanly via PURGE^ZVISTASEED while preserving all FileMan headers, reference dictionaries (^PSDRUG, ^LAB(60), ^GMRD(120.82), ^VA(200), ^DIC, ^DD, ^XWB), and 39,679 MUMPS routines.",
+  "findings": [
+    "Offline inspection (--network=none) verified Rocky Linux 9.8 + YottaDB r2.06_x86_64 + Octo SQL + M Web Server + 39,679 FOIA VistA MUMPS routines.",
+    "Upstream /start.sh started sshd and ydbgui by default; hardened entrypoint /opt/vista-akka/start-audited.sh disables sshd and ydbgui completely (0 sshd processes verified).",
+    "Restricted active listeners strictly to audited VistA transports: RPC Broker (9430), HL7 v2.x (5001), VistALink (8001), and M Web Server (9080).",
+    "Stamped distinct VA facility station numbers and institution names per container: va-east (500, VA Boston), va-west (501, VA Palo Alto), va-south (502, VA Central Texas).",
+    "Seeded 100% synthetic, deterministic multi-hospital cohorts (10/11/10 patients) with cross-site travelers (Penicillin anaphylaxis / Warfarin+NSAID traps) and 3 deliberate fuzzy-duplicate pairs for Akka MPI reconciliation."
+  ]
+}

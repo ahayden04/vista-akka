@@ -1,0 +1,16 @@
+# Static Go multi-stage container build for the VistA/RPMS Strangler-Fig & [XWB] Proxy
+FROM docker.io/library/golang:1.24-alpine AS build
+WORKDIR /src
+COPY go.mod ./
+COPY internal ./internal
+COPY cmd/strangler-proxy ./cmd/strangler-proxy
+RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/strangler-proxy ./cmd/strangler-proxy
+
+FROM docker.io/library/alpine:3.21 AS runtime
+RUN adduser -D -u 10001 proxy
+WORKDIR /app
+COPY --from=build /out/strangler-proxy /app/strangler-proxy
+COPY docs/site /app/docs/site
+USER 10001
+EXPOSE 8095 9435
+ENTRYPOINT ["/app/strangler-proxy", "-listen", ":8095", "-xwb-listen", ":9435", "-docs", "/app/docs/site"]

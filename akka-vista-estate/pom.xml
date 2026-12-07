@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>io.vistaakka</groupId>
+    <artifactId>akka-vista-estate</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>VistA Full Estate Strongly-Typed ^DD Akka SDK 3.7.3 Modules</name>
+    <modules>
+        <module>common</module>
+        <module>spine-dd</module>
+        <module>wave-1</module>
+        <module>wave-2</module>
+        <module>wave-3</module>
+        <module>wave-4</module>
+        <module>wave-5</module>
+        <module>rpc-services</module>
+    </modules>
+</project>

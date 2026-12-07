@@ -1,0 +1,183 @@
+package io.vistaakka.estate.spinedd;
+
+import io.vistaakka.estate.common.FileManDD;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Strongly-Typed ^DD Schema & Bidirectional FileMan Node Mapper for Core/Platform VistA Package:
+ *   Prefix: GMRV | Name: GEN. MED. REC. - VITALS | ^DIC(9.4) IEN: 503 | Tier: tier1_clinical_spine
+ *   Owned FileMan Files: 6 (6 with live ^DD schemas, 62 total ^DD fields)
+ */
+public final class GMRV503Schema {
+  private GMRV503Schema() {}
+
+  public static final String PRIMARY_FILE_NUM = "120.52";
+  public static final int DD_FILES_TYPED = 6;
+  public static final int DD_FIELDS_TYPED = 62;
+  public static final Map<String, FileManDD.FileSchema> FILE_SCHEMAS = buildAllSchemas();
+
+  private static Map<String, FileManDD.FileSchema> buildAllSchemas() {
+    Map<String, FileManDD.FileSchema> map = new LinkedHashMap<>();
+    map.put("120.5", buildSchema_120_5());
+    map.put("120.51", buildSchema_120_51());
+    map.put("120.52", buildSchema_120_52());
+    map.put("120.53", buildSchema_120_53());
+    map.put("120.55", buildSchema_120_55());
+    map.put("120.57", buildSchema_120_57());
+    return Map.copyOf(map);
+  }
+
+  private static void addFields_120_5_0(List<FileManDD.FieldSpec> list) {
+    list.add(new FileManDD.FieldSpec(".01", "DATE/TIME VITALS TAKEN", "dateTimeVitalsTaken", "DATE_FM", "0", "1", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec(".02", "PATIENT", "patient", "POINTER", "0", "2", "2", List.of(), true));
+    list.add(new FileManDD.FieldSpec(".03", "VITAL TYPE", "vitalType", "POINTER", "0", "3", "120.51", List.of(), true));
+    list.add(new FileManDD.FieldSpec(".04", "DATE/TIME VITALS ENTERED", "dateTimeVitalsEntered", "DATE_FM", "0", "4", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec(".05", "HOSPITAL LOCATION", "hospitalLocation", "POINTER", "0", "5", "44", List.of(), true));
+    list.add(new FileManDD.FieldSpec(".06", "ENTERED BY", "enteredBy", "POINTER", "0", "6", "200", List.of(), true));
+    list.add(new FileManDD.FieldSpec("1.2", "RATE", "rate", "STRING", "0", "8", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("1.4", "SUPPLEMENTAL O2", "supplementalO2", "STRING", "0", "10", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("2", "ENTERED IN ERROR", "enteredInError", "SET_OF_CODES", "2", "1", "", List.of("1:YES"), false));
+    list.add(new FileManDD.FieldSpec("3", "ERROR ENTERED BY", "errorEnteredBy", "POINTER", "2", "2", "200", List.of(), false));
+    list.add(new FileManDD.FieldSpec("4", "REASON ENTERED IN ERROR", "reasonEnteredInError", "MULTIPLE", "2.1", "0", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("5", "QUALIFIER", "qualifier", "MULTIPLE", "5", "0", "", List.of(), false));
+  }
+
+  private static FileManDD.FileSchema buildSchema_120_5() {
+    List<FileManDD.FieldSpec> list = new ArrayList<>(12);
+    addFields_120_5_0(list);
+    return new FileManDD.FileSchema("120.5", "GMRV VITAL MEASUREMENT", "^GMR(120.5,", List.copyOf(list));
+  }
+
+  private static void addFields_120_51_0(List<FileManDD.FieldSpec> list) {
+    list.add(new FileManDD.FieldSpec(".01", "NAME", "name", "STRING", "0", "1", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("1", "ABBREVIATION", "abbreviation", "STRING", "0", "2", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("3", "RATE", "rate", "SET_OF_CODES", "0", "4", "", List.of("0:NO", "1:YES"), false));
+    list.add(new FileManDD.FieldSpec("4", "RATE INPUT TRANSFORM", "rateInputTransform", "STRING", "1", "E1,245", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("5", "RATE HELP", "rateHelp", "STRING", "0", "6", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("7", "PCE ABBREVIATION", "pceAbbreviation", "STRING", "0", "7", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("8", "CODING SYSTEM", "codingSystem", "MULTIPLE", "2", "0", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("99.98", "MASTER ENTRY FOR VUID", "masterEntryForVuid", "SET_OF_CODES", "VUID", "2", "", List.of("0:NO", "1:YES"), true));
+    list.add(new FileManDD.FieldSpec("99.99", "VUID", "vuid", "STRING", "VUID", "1", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("99.991", "EFFECTIVE DATE/TIME", "effectiveDateTime", "MULTIPLE", "TERMSTATUS", "0", "", List.of(), false));
+  }
+
+  private static FileManDD.FileSchema buildSchema_120_51() {
+    List<FileManDD.FieldSpec> list = new ArrayList<>(10);
+    addFields_120_51_0(list);
+    return new FileManDD.FileSchema("120.51", "GMRV VITAL TYPE", "^GMRD(120.51,", List.copyOf(list));
+  }
+
+  private static void addFields_120_52_0(List<FileManDD.FieldSpec> list) {
+    list.add(new FileManDD.FieldSpec(".01", "QUALIFIER", "qualifier", "STRING", "0", "1", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec(".02", "SYNONYM", "synonym", "STRING", "0", "2", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("1", "VITAL TYPE", "vitalType", "MULTIPLE", "1", "0", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("2", "CODING SYSTEM", "codingSystem", "MULTIPLE", "2", "0", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("99.98", "MASTER ENTRY FOR VUID", "masterEntryForVuid", "SET_OF_CODES", "VUID", "2", "", List.of("0:NO", "1:YES"), true));
+    list.add(new FileManDD.FieldSpec("99.99", "VUID", "vuid", "STRING", "VUID", "1", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("99.991", "EFFECTIVE DATE/TIME", "effectiveDateTime", "MULTIPLE", "TERMSTATUS", "0", "", List.of(), false));
+  }
+
+  private static FileManDD.FileSchema buildSchema_120_52() {
+    List<FileManDD.FieldSpec> list = new ArrayList<>(7);
+    addFields_120_52_0(list);
+    return new FileManDD.FileSchema("120.52", "GMRV VITAL QUALIFIER", "^GMRD(120.52,", List.copyOf(list));
+  }
+
+  private static void addFields_120_53_0(List<FileManDD.FieldSpec> list) {
+    list.add(new FileManDD.FieldSpec(".01", "CATEGORY", "category", "STRING", "0", "1", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("1", "VITAL TYPE", "vitalType", "MULTIPLE", "1", "0", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("2", "CODING SYSTEM", "codingSystem", "MULTIPLE", "2", "0", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("99.98", "MASTER ENTRY FOR VUID", "masterEntryForVuid", "SET_OF_CODES", "VUID", "2", "", List.of("0:NO", "1:YES"), true));
+    list.add(new FileManDD.FieldSpec("99.99", "VUID", "vuid", "STRING", "VUID", "1", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("99.991", "EFFECTIVE DATE/TIME", "effectiveDateTime", "MULTIPLE", "TERMSTATUS", "0", "", List.of(), false));
+  }
+
+  private static FileManDD.FileSchema buildSchema_120_53() {
+    List<FileManDD.FieldSpec> list = new ArrayList<>(6);
+    addFields_120_53_0(list);
+    return new FileManDD.FileSchema("120.53", "GMRV VITAL CATEGORY", "^GMRD(120.53,", List.copyOf(list));
+  }
+
+  private static void addFields_120_55_0(List<FileManDD.FieldSpec> list) {
+    list.add(new FileManDD.FieldSpec(".01", "NAME", "name", "POINTER", "0", "1", "100", List.of(), true));
+    list.add(new FileManDD.FieldSpec("1", "ADMINISTRATION SCHEDULE", "administrationSchedule", "STRING", "0", "2", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("2", "ADMINISTRATION TIMES", "administrationTimes", "STRING", "0", "3", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("3", "FREQUENCY", "frequency", "STRING", "0", "4", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("10", "OTHER INFORMATION", "otherInformation", "STRING", "O", "1", "", List.of(), false));
+  }
+
+  private static FileManDD.FileSchema buildSchema_120_55() {
+    List<FileManDD.FieldSpec> list = new ArrayList<>(5);
+    addFields_120_55_0(list);
+    return new FileManDD.FileSchema("120.55", "GMRV ORDERS", "^GMR(120.55,", List.copyOf(list));
+  }
+
+  private static void addFields_120_57_0(List<FileManDD.FieldSpec> list) {
+    list.add(new FileManDD.FieldSpec(".01", "NAME", "name", "STRING", "0", "1", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("1", "QUICK ORDER PROTOCOL COUNTER", "quickOrderProtocolCounter", "NUMBER", "Q0", "1", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("1.3", "GMRV INITIALIZATION SWITCH", "gmrvInitializationSwitch", "NUMBER", "INIT", "1", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("2", "STOP DATE DEFAULT", "stopDateDefault", "NUMBER", "0", "2", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("3", "CANCEL ON WARD TRANSFER", "cancelOnWardTransfer", "SET_OF_CODES", "0", "3", "", List.of("1:YES", "0:NO"), false));
+    list.add(new FileManDD.FieldSpec("4", "CANCEL ON SERVICE TRANSFER", "cancelOnServiceTransfer", "SET_OF_CODES", "0", "4", "", List.of("1:YES", "0:NO"), false));
+    list.add(new FileManDD.FieldSpec("5.1", "ABNORMAL TEMPERATURE - HIGH", "abnormalTemperatureHigh", "NUMBER", "1", "1", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("5.2", "ABNORMAL TEMPERATURE - LOW", "abnormalTemperatureLow", "NUMBER", "1", "2", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("5.3", "ABNORMAL PULSE - HIGH", "abnormalPulseHigh", "NUMBER", "1", "3", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("5.4", "ABNORMAL PULSE - LOW", "abnormalPulseLow", "NUMBER", "1", "4", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("5.5", "ABNORMAL RESPIRATION - HIGH", "abnormalRespirationHigh", "NUMBER", "1", "5", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("5.6", "ABNORMAL RESPIRATION - LOW", "abnormalRespirationLow", "NUMBER", "1", "6", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("5.7", "ABNORMAL SYSTOLIC - HIGH", "abnormalSystolicHigh", "NUMBER", "1", "7", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("5.71", "ABNORMAL DIASTOLIC - HIGH", "abnormalDiastolicHigh", "NUMBER", "1", "8", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("5.8", "ABNORMAL SYSTOLIC - LOW", "abnormalSystolicLow", "NUMBER", "1", "9", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("5.81", "ABNORMAL DIASTOLIC - LOW", "abnormalDiastolicLow", "NUMBER", "1", "10", "", List.of(), false));
+    list.add(new FileManDD.FieldSpec("6.1", "ABNORMAL CVP - HIGH", "abnormalCvpHigh", "NUMBER", "1", "11", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("6.2", "ABNORMAL CVP - LOW", "abnormalCvpLow", "NUMBER", "1", "12", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("6.3", "ABNORMAL O2 SATURATION - LOW", "abnormalO2SaturationLow", "NUMBER", "1", "13", "", List.of(), true));
+    list.add(new FileManDD.FieldSpec("999", "PHASE I COMPLETED", "phaseICompleted", "SET_OF_CODES", "PHASEI", "1", "", List.of("1:YES", "0:NO"), false));
+    list.add(new FileManDD.FieldSpec("999.1", "PHASE II COMPLETED", "phaseIiCompleted", "SET_OF_CODES", "PHASEII", "1", "", List.of("1:YES", "0:NO"), false));
+    list.add(new FileManDD.FieldSpec("999.2", "PHASE II LAST RECORD", "phaseIiLastRecord", "NUMBER", "PHASEII", "2", "", List.of(), false));
+  }
+
+  private static FileManDD.FileSchema buildSchema_120_57() {
+    List<FileManDD.FieldSpec> list = new ArrayList<>(22);
+    addFields_120_57_0(list);
+    return new FileManDD.FileSchema("120.57", "GMRV VITALS PARAMETERS", "^GMRD(120.57,", List.copyOf(list));
+  }
+
+  public record PrimaryRecord(
+      String ien,
+      String site,
+      String fileNum,
+      String qualifier,
+      String synonym,
+      String masterEntryForVuid,
+      String vuid,
+      Map<String, String> extendedFields) {
+    public static PrimaryRecord fromFileManNodes(String ien, String site, Map<String, String> rawNodes) {
+      FileManDD.FileSchema schema = FILE_SCHEMAS.get(PRIMARY_FILE_NUM);
+      Map<String, String> ext = (schema != null) ? schema.parseRawNodes(rawNodes) : Map.of();
+      return new PrimaryRecord(
+          ien, site, "120.52",
+          FileManDD.extractPiece(rawNodes.getOrDefault("0", ""), "1"),
+          FileManDD.extractPiece(rawNodes.getOrDefault("0", ""), "2"),
+          FileManDD.extractPiece(rawNodes.getOrDefault("VUID", ""), "2"),
+          FileManDD.extractPiece(rawNodes.getOrDefault("VUID", ""), "1"),
+          ext);
+    }
+
+    public Map<String, String> toFileManNodes() {
+      Map<String, Map<Integer, String>> byNode = new LinkedHashMap<>();
+      if (qualifier != null && !qualifier.isEmpty()) byNode.computeIfAbsent("0", k -> new LinkedHashMap<>()).put(1, qualifier);
+      if (synonym != null && !synonym.isEmpty()) byNode.computeIfAbsent("0", k -> new LinkedHashMap<>()).put(2, synonym);
+      if (masterEntryForVuid != null && !masterEntryForVuid.isEmpty()) byNode.computeIfAbsent("VUID", k -> new LinkedHashMap<>()).put(2, masterEntryForVuid);
+      if (vuid != null && !vuid.isEmpty()) byNode.computeIfAbsent("VUID", k -> new LinkedHashMap<>()).put(1, vuid);
+      Map<String, String> out = new LinkedHashMap<>();
+      for (var e : byNode.entrySet()) {
+        out.put(e.getKey(), FileManDD.buildNodeFromPieces(e.getValue()));
+      }
+      return Map.copyOf(out);
+    }
+  }
+}

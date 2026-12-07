@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-05T01:12:00-06:00",
+  "build_host": "build-node (72 CPU cores, 251 GiB RAM, OpenJDK 21.0.13.1, Maven 3.9.9 -T 12)",
+  "akka_sdk_version": "3.7.3",
+  "wall_clock_seconds": 36,
+  "total_packages_generated": 348,
+  "total_java_files": 1172,
+  "total_test_suites": 606,
+  "total_tests_run": 1308,
+  "total_failures": 0,
+  "total_errors": 0,
+  "total_skipped": 0,
+  "status": "BUILD SUCCESS",
+  "waves": [
+    {"module": "akka-vista-common", "entities": 9, "suites": 2, "tests": 8, "failures": 0, "errors": 0, "status": "SUCCESS"},
+    {"module": "akka-vista-spine-dd", "entities": 25, "suites": 25, "tests": 25, "failures": 0, "errors": 0, "status": "SUCCESS"},
+    {"module": "akka-vista-wave-1", "entities": 128, "suites": 128, "tests": 384, "failures": 0, "errors": 0, "status": "SUCCESS"},
+    {"module": "akka-vista-wave-2", "entities": 127, "suites": 127, "tests": 381, "failures": 0, "errors": 0, "status": "SUCCESS"},
+    {"module": "akka-vista-wave-3", "entities": 90, "suites": 90, "tests": 270, "failures": 0, "errors": 0, "status": "SUCCESS"},
+    {"module": "akka-vista-wave-4", "entities": 2, "suites": 2, "tests": 6, "failures": 0, "errors": 0, "status": "SUCCESS"},
+    {"module": "akka-vista-wave-5", "entities": 1, "suites": 1, "tests": 3, "failures": 0, "errors": 0, "status": "SUCCESS"},
+    {"module": "akka-vista-rpc-services", "entities": 231, "suites": 231, "tests": 231, "failures": 0, "errors": 0, "status": "SUCCESS"}
+  ],
+  "verification_scope_note": "8 Maven modules compiled and verified on parallel build node: (1) akka-vista-common (VistaKernelLib + VistaGlobalStore with full 15,946-entry ^XTV(8989.5) XPAR precedence + pure-Java 21 MumpsGlobalTree & sandboxed AkkaMumpsTailRuntime, 8/8 JUnit 5 tests), (2) akka-vista-spine-dd + wave-1..5 (348 strongly-typed ^DD FileMan EventSourcedEntities + 25 spine schemas covering 2,858 files and 45,741 ^DD fields, 1,069/1,069 EventSourcedTestKit JUnit 5 tests), and (3) akka-vista-rpc-services (231 RPC service shards covering 4,340 compiled RPCs across 80 active packages with explicit 2-tier routing, 231/231 @Timeout(3) JUnit 5 suites). Core clinical platform in akka-vista/ passes 11/11 TestKitSupport & invariant tests."
+}

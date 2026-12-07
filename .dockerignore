@@ -1,0 +1,12 @@
+.git
+bin
+formal/.lake
+docs/site
+docs/assets
+akka-vista/target
+akka-vista-estate/*/target
+akka-vista-estate/wave-*
+akka-vista-estate/spine-dd
+*.log
+*.mv.db
+*.trace.db

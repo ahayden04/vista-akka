@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VEJD — VENDOR - DOCUMENT STORAGE SYS — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="../index.html">Overview</a><a href="../pitch.html">Executive Brief</a><a href="../demo.html">Live Workbench</a><a href="../architecture.html">Architecture</a><a href="../oracle.html">VistA + RPMS Oracle</a><a class="active" href="../packages.html">Package Graph (469)</a><a href="../factory.html">Migration Factory</a><a href="../akka-specify.html">Akka Specify Report</a><a href="../rpms.html">IHS RPMS Federation</a><a href="../changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<p><a href="../packages.html">← Back to All 469 Packages</a></p>
+<h1><code>VEJD</code> — VENDOR - DOCUMENT STORAGE SYS</h1>
+<p class="subtitle">^DIC(9.4) IEN <code>555</code> · Wave <code>2</code> · <span class="badge b-factory_wave">factory_wave</span> · <span class="badge b-verified">verified</span></p>
+<div class="card">
+  <p><strong>Legacy Description:</strong> VA Certified Routines and RPCs for DSS, INC</p>
+  <p><strong>Akka SDK 3.7.3 Modernization Spec:</strong> Event-sourced entities model VEJD PATIENT (#19617) and E&amp;M code over-ride audit (#19619) records with a read-model view keyed by patient, while an HTTP endpoint exposes the 147 legacy RPCs (visit/appointment, problem, DDR finder) as REST/JSON operations. FileMan DDR and temp-array RPCs are adapted via a translation layer preserving legacy field semantics.</p>
+  <p><strong>Akka Module:</strong> <code>vejd-document-storage</code> · <strong>Components:</strong> <code>EventSourcedEntity:VejdPatientEntity</code> · <code>EventSourcedEntity:VejdEmAuditEntity</code> · <code>View:VejdPatientByPatientView</code> · <code>HttpEndpoint:VejdRpcEndpoint</code></p>
+  <p><strong>Phase 2 Semantic Parity:</strong> <code>7</code> ^DD files / <code>57</code> typed fields · <code>146/147</code> RPCs translated &amp; compiled · <strong><code>57/84</code> (67.9%)</strong> live YottaDB differential SHADOW <code>0-diff</code> (32 write/kernel, 1 missing in VEHU)</p>
+  <p><strong>Oracle Parity Checks:</strong> <code>22/22</code> passed · <strong>Self-Repairs:</strong> <code>0</code> · <strong>Model:</strong> <code>local-llm/deepseek-v4.1-flash</code></p>
+  <p><strong>Depends On (36):</strong> <a href="sd-16.html"><code>SD</code> (SCHEDULING)</a>, <a href="z-17.html"><code>%Z</code> (UTILITIES)</a>, <a href="ps-18.html"><code>PS</code> (PHARMACY)</a>, <a href="lr-26.html"><code>LR</code> (LAB SERVICE)</a>, <a href="ra-31.html"><code>RA</code> (RADIOLOGY/NUCLEAR MEDICINE)</a>, <a href="va-44.html"><code>VA</code> (VETERANS ADMINISTRATION)</a>, <a href="xm-54.html"><code>XM</code> (MAILMAN)</a>, <a href="rt-72.html"><code>RT</code> (RECORD TRACKING)</a>, <a href="sow-73.html"><code>SOW</code> (SOCIAL WORK)</a>, <a href="xq-94.html"><code>XQ</code> (MENU DRIVER)</a>, <a href="dg-114.html"><code>DG</code> (REGISTRATION)</a>, <a href="fh-119.html"><code>FH</code> (DIETETICS)</a>, <a href="mcar-139.html"><code>MCAR</code> (MEDICINE/CARDIOLOGY)</a>, <a href="pso-141.html"><code>PSO</code> (OUTPATIENT PHARMACY)</a>, <a href="icd-152.html"><code>ICD</code> (DRG GROUPER)</a>, <a href="psgm-158.html"><code>PSGM</code> (UNIT DOSE MARs)</a>, <a href="gmts-160.html"><code>GMTS</code> (HEALTH SUMMARY)</a>, <a href="xu-163.html"><code>XU</code> (KERNEL)</a>, <a href="sr-167.html"><code>SR</code> (SURGERY)</a>, <a href="or-170.html"><code>OR</code> (ORDER ENTRY/RESULTS REPORTING)</a>, <a href="ib-192.html"><code>IB</code> (INTEGRATED BILLING)</a>, <a href="psj-197.html"><code>PSJ</code> (INPATIENT MEDICATIONS)</a>, <a href="gmra-247.html"><code>GMRA</code> (ADVERSE REACTION TRACKING)</a>, <a href="gmrc-294.html"><code>GMRC</code> (CONSULT/REQUEST TRACKING)</a>, <a href="di-309.html"><code>DI</code> (VA FILEMAN)</a>, <a href="ivm-312.html"><code>IVM</code> (INCOME VERIFICATION MATCH)</a>, <a href="valm-313.html"><code>VALM</code> (LIST MANAGER)</a>, <a href="xt-349.html"><code>XT</code> (TOOLKIT)</a>, <a href="gmpl-402.html"><code>GMPL</code> (PROBLEM LIST)</a>, <a href="gmrv-503.html"><code>GMRV</code> (GEN. MED. REC. - VITALS)</a>, <a href="vsit-506.html"><code>VSIT</code> (VISIT TRACKING)</a>, <a href="px-507.html"><code>PX</code> (PCE PATIENT CARE ENCOUNTER)</a>, <a href="icpt-514.html"><code>ICPT</code> (CPT/HCPCS CODES)</a>, <a href="tiu-516.html"><code>TIU</code> (TEXT INTEGRATION UTILITIES)</a>, <a href="pxrm-534.html"><code>PXRM</code> (CLINICAL REMINDERS)</a>, <a href="dsic-556.html"><code>DSIC</code> (VA CERTIFIED COMPONENTS - DSSI)</a></p>
+  <p><strong>Depended On By (1):</strong> <a href="ib-192.html"><code>IB</code> (INTEGRATED BILLING)</a></p>
+  <p><strong>MUMPS Routines:</strong> 128</p>
+</div>
+<h2>Owned FileMan Files (7)</h2>
+<table><thead><tr><th>File #</th><th>Name</th><th>Global Root</th><th>Fields</th></tr></thead><tbody><tr><td><code>19610.45</code></td><td>VEJD DATA WAREHOUSE LOG</td><td><code>^VEJD(19610.45,</code></td><td>11</td></tr><tr><td><code>19617</code></td><td>VEJD PATIENT</td><td><code>^VEJD(19617,</code></td><td>13</td></tr><tr><td><code>19619</code></td><td>VEJD E&amp;M CODE OVER-RIDE AUDIT</td><td><code>^VEJD(19619,</code></td><td>7</td></tr><tr><td><code>19619.1</code></td><td>VEJD SYSTEM USERS</td><td><code>^VEJD(19619.1,</code></td><td>13</td></tr><tr><td><code>19619.2</code></td><td>VEJD E&amp;M CODES</td><td><code>^VEJD(19619.2,</code></td><td>6</td></tr><tr><td><code>19619.9</code></td><td>VEJD APPLICATION USAGE</td><td><code>^VEJD(19619.9,</code></td><td>5</td></tr><tr><td><code>19619.99</code></td><td>VEJD TEMP RPC ARRAYS</td><td><code>^VEJDTMP(</code></td><td>2</td></tr></tbody></table>
+<h2>Mapped RPC Broker Endpoints (147)</h2>
+<table><thead><tr><th>RPC Name</th><th>MUMPS Entry Point</th></tr></thead><tbody><tr><td><code>VEJD TPA GET KIDS STATUS</code></td><td><code>KID^VEJDTP01</code></td></tr><tr><td><code>VEJDWPB GET SCHED APPTS</code></td><td><code>APPT^VEJDVST1</code></td></tr><tr><td><code>VEJDWPB GET VISITS/APPOINTMENT</code></td><td><code>VSIT^VEJDVST2</code></td></tr><tr><td><code>VEJDWPB GET SC CONDITIONS</code></td><td><code>SCCOND^VEJDVST</code></td></tr><tr><td><code>VEJDWPB ADD PROBLEM</code></td><td><code>CREATE^VEJDWPB0</code></td></tr><tr><td><code>VEJDWPB UPDATE PROBLEM</code></td><td><code>UPDATE^VEJDWPB0</code></td></tr><tr><td><code>VEJDWPB GET VISITS ONLY</code></td><td><code>VS^VEJDVST2</code></td></tr><tr><td><code>VEJD DDR FINDER</code></td><td><code>FIND^VEJDDDR0</code></td></tr><tr><td><code>VEJD DDR GETS ENTRY DATA</code></td><td><code>GET^VEJDDDR0</code></td></tr><tr><td><code>VEJD DDR LISTER</code></td><td><code>LIST^VEJDDDR0</code></td></tr><tr><td><code>VEJD DDR WP FILER</code></td><td><code>WP^VEJDDDR0</code></td></tr><tr><td><code>VEJD DDR DELETE ENTRY</code></td><td><code>KILL^VEJDDDR0</code></td></tr><tr><td><code>VEJD DDR UPDATE FILE</code></td><td><code>UPDATE^VEJDDDR0</code></td></tr><tr><td><code>VEJD DDR FILER</code></td><td><code>FILE^VEJDDDR0</code></td></tr><tr><td><code>VEJD DDR UPDATE SUBFILE</code></td><td><code>UPDATE1^VEJDDDR0</code></td></tr><tr><td><code>VEJDWPB USER/PAID DATA</code></td><td><code>PAID^VEJDWPCS</code></td></tr><tr><td><code>VEJDWPB ORWPT PTINQ</code></td><td><code>PTINQ^VEJDWPB1</code></td></tr><tr><td><code>VEJDWPB ORQQPL LIST</code></td><td><code>LIST^VEJDWPB4</code></td></tr><tr><td><code>VEJDWPB ORQQPL DETAIL</code></td><td><code>DETAIL^VEJDWPB4</code></td></tr><tr><td><code>VEJDWPB ORQQAL LIST</code></td><td><code>LIST^VEJDWPB9</code></td></tr><tr><td><code>VEJDWPB ORQQAL DETAIL</code></td><td><code>DETAIL^VEJDWPB9</code></td></tr><tr><td><code>VEJDWPB ORWCS LST CONSULT RPTS</code></td><td><code>LIST^VEJDWPBD</code></td></tr><tr><td><code>VEJDWPB ORQQPX IMMUN LIST</code></td><td><code>IMMLIST^VEJDWPD0</code></td></tr><tr><td><code>VEJDWPB ORWU DEVICE</code></td><td><code>DEVICE^VEJDWPD3</code></td></tr><tr><td><code>VEJDWPB ORWU CLINLOC</code></td><td><code>CLINLOC^VEJDWPD3</code></td></tr><tr><td><code>VEJDWPB ORQOR LIST</code></td><td><code>LIST^VEJDWPC3</code></td></tr><tr><td><code>VEJDWPB ORQQPP LIST</code></td><td><code>LIST^VEJDWPCB</code></td></tr><tr><td><code>VEJDWPB ORWRA IMAGING EXAMS</code></td><td><code>EXAMS^VEJDWPCI</code></td></tr><tr><td><code>VEJDWPB ORWRA REPORT TEXT</code></td><td><code>RPT^VEJDWPCP</code></td></tr><tr><td><code>VEJDWPB ORQQLR DETAIL</code></td><td><code>DETAIL^VEJDWPBW</code></td></tr><tr><td><code>VEJDWPB ORQQLR LIST</code></td><td><code>LIST^VEJDWPBW</code></td></tr><tr><td><code>VEJDWPB ORQQPS DETAIL</code></td><td><code>DETAIL^VEJDWPBX</code></td></tr><tr><td><code>VEJDWPB ORQQPS LIST</code></td><td><code>LIST^VEJDWPBX</code></td></tr><tr><td><code>VEJDWPB ORWCS REPORT TEXT</code></td><td><code>RPT^VEJDWPBD</code></td></tr><tr><td><code>VEJDWPB ORWMC PATIENT PROCED</code></td><td><code>PROD^VEJDWPBO</code></td></tr><tr><td><code>VEJDWPB ORWRP REPORT LISTS</code></td><td><code>LIST^VEJDWPB3</code></td></tr><tr><td><code>VEJDWPB ORWRP REPORT TEXT</code></td><td><code>RPT^VEJDWPB3</code></td></tr><tr><td><code>VEJDWPB ORWU NEWPERS</code></td><td><code>NEWPERS^VEJDWPBL</code></td></tr><tr><td><code>VEJDWPB ORWU VALIDSIG</code></td><td><code>VALIDSIG^VEJDWPBL</code></td></tr><tr><td><code>VEJDWPB ORQQVI VITALS</code></td><td><code>FASTVIT^VEJDWPBP</code></td></tr><tr><td><code>VEJDWPB LOAD VITALS</code></td><td><code>F^VEJDPOR1</code></td></tr><tr><td><code>VEJD DDR GET FILE LIST</code></td><td><code>GETFILES^VEJDDDR1</code></td></tr><tr><td><code>VEJD DDR GET PRINTERS</code></td><td><code>GETPRINT^VEJDDDR1</code></td></tr><tr><td><code>VEJD DDR GET TEMPLATES</code></td><td><code>GETTMPLT^VEJDDDR1</code></td></tr><tr><td><code>VEJD DDR PRINT</code></td><td><code>PRINT^VEJDDDR1</code></td></tr><tr><td><code>VEJD DDR GET FIELDS FOR FILE</code></td><td><code>FIELDS^VEJDDDR1</code></td></tr><tr><td><code>VEJD TPA SENSITIVE PAT CK</code></td><td><code>SEN^VEJDTP01</code></td></tr><tr><td><code>VEJD TPA SENSITIVE PAT LOG</code></td><td><code>SECLOG^VEJDTP01</code></td></tr><tr><td><code>VEJD TPA SENSITIVE PAT TEXT</code></td><td><code>TS^VEJDTP01</code></td></tr><tr><td><code>VEJD POR VC</code></td><td><code>VC^VEJDPOR1</code></td></tr><tr><td><code>VEJD POR MAILTO</code></td><td><code>MAIL^VEJDPOR6</code></td></tr><tr><td><code>VEJD POR PCP</code></td><td><code>PCP^VEJDPOR1</code></td></tr><tr><td><code>VEJD POR NOTIFY</code></td><td><code>NOTIFY^VEJDPOR8</code></td></tr><tr><td><code>VEJD DDVG UPDATE FILE</code></td><td><code>FILE^VEJDDDR3</code></td></tr><tr><td><code>VEJD DDVG LIST FILE</code></td><td><code>LIST^VEJDDDR3</code></td></tr><tr><td><code>VEJD DDVG DELETE ENTRY</code></td><td><code>DELETE^VEJDDDR3</code></td></tr><tr><td><code>VEJD DDVG FILE WP FIELD</code></td><td><code>WP^VEJDDDR3</code></td></tr><tr><td><code>VEJD DDVG VALIDATE DATA</code></td><td><code>VALIDATE^VEJDDDR3</code></td></tr><tr><td><code>VEJD DDVG FILE FDA</code></td><td><code>FILEFDA^VEJDDDR3</code></td></tr><tr><td><code>VEJD DDVG CLEANUP</code></td><td><code>CLEANUP1^VEJDDDR3</code></td></tr><tr><td><code>VEJD DDVG GET DATA DIC</code></td><td><code>DD^VEJDDDR2</code></td></tr><tr><td><code>VEJD DDVG GET PARAMETERS</code></td><td><code>GETPARMS^VEJDDDR3</code></td></tr><tr><td><code>VEJD PCE VISIT RETRIEVE</code></td><td><code>DISPLAY^VEJDPX</code></td></tr><tr><td><code>VEJD PCE UPDATE</code></td><td><code>UPDATE^VEJDPXCO</code></td></tr><tr><td><code>VEJD CPT MODIFIERS LIST</code></td><td><code>CPTMOD^VEJDPX</code></td></tr><tr><td><code>VEJD DDVG LIST FILE 1</code></td><td><code>LIST1^VEJDDDR3</code></td></tr><tr><td><code>VEJD DDVG CONVERT DATE</code></td><td><code>DATECONV^VEJDDDR3</code></td></tr><tr><td><code>VEJD XVA PERSON CLASS INFO</code></td><td><code>USERCLS^VEJDXVA</code></td></tr><tr><td><code>VEJD SR 130 LOOKUP</code></td><td><code>LOOKUP^VEJDSR</code></td></tr><tr><td><code>VEJD SR 130 GET</code></td><td><code>GET130^VEJDSR</code></td></tr><tr><td><code>VEJD SR 130 UPDATE</code></td><td><code>UPDATE^VEJDSR0</code></td></tr><tr><td><code>VEJD ORWCV VST</code></td><td><code>VST^VEJDORCV</code></td></tr><tr><td><code>VEJD PCE VISIT LIST</code></td><td><code>EN^VEJDPXLU</code></td></tr><tr><td><code>VEJD XUTIL REVERSE RETRIEVE</code></td><td><code>REVLU^VEJDXD</code></td></tr><tr><td><code>VEJD XUTIL GET KEY</code></td><td><code>GETKEY^VEJDXD</code></td></tr><tr><td><code>VEJD XUTIL ADD DATA</code></td><td><code>ADDATA^VEJDXD</code></td></tr><tr><td><code>VEJD XUTIL MOVE DATA</code></td><td><code>MOVEDATA^VEJDXD</code></td></tr><tr><td><code>VEJD XUTIL GET WORD</code></td><td><code>GETWORD^VEJDXD</code></td></tr><tr><td><code>VEJD VESTING</code></td><td><code>RPC^VEJDVEST</code></td></tr><tr><td><code>VEJD MOD ROUTINE LIST</code></td><td><code>LIST^VEJDRMO1</code></td></tr><tr><td><code>VEJD MOD ROUTINE DISPLAY</code></td><td><code>DSP^VEJDRMO1</code></td></tr><tr><td><code>VEJD MOD ROUTINE INSTALL</code></td><td><code>UPD^VEJDRMO1</code></td></tr><tr><td><code>VEJD XUTIL DATE CONVERSION</code></td><td><code>DATECNV^VEJDXD</code></td></tr><tr><td><code>VEJDSD GET LOCATION</code></td><td><code>LOC^VEJDSD01</code></td></tr><tr><td><code>VEJDTIU GET DOC DEF STATUS</code></td><td><code>ACTIVE^VEJDTIU1</code></td></tr><tr><td><code>VEJDSD GET SCHEDULED APPTS</code></td><td><code>APPL^VEJDSD01</code></td></tr><tr><td><code>VEJDSD GET LOC BY STOP CODE</code></td><td><code>CLST^VEJDSD01</code></td></tr><tr><td><code>VEJDSD GET STOP CODES</code></td><td><code>GETSTOP^VEJDSD01</code></td></tr><tr><td><code>VEJDSD GET PAT SCHED APPTS</code></td><td><code>PAT^VEJDSD01</code></td></tr><tr><td><code>VEJD SR GET CASE STATUS</code></td><td><code>STAT^VEJDSR01</code></td></tr><tr><td><code>VEJD SR GET SCHEDULE</code></td><td><code>SCH^VEJDSR02</code></td></tr><tr><td><code>VEJDSD PRIMARY CARE PROV</code></td><td><code>PCMM^VEJDSD02</code></td></tr><tr><td><code>VEJD SR FILE OP NOTE</code></td><td><code>OP^VEJDSR02</code></td></tr><tr><td><code>VEJD AUDIT SEARCH</code></td><td><code>AUDRET^VEJDAUD0</code></td></tr><tr><td><code>VEJD AUDIT CHECK</code></td><td><code>AUDCHK^VEJDAUD0</code></td></tr><tr><td><code>VEJD DG GET MCD</code></td><td><code>ALL^VEJDDGV</code></td></tr><tr><td><code>VEJD SYSTEM USER FIX</code></td><td><code>CHKSYS^VEJDSYSU</code></td></tr><tr><td><code>VEJDVG RADIOLOGY GET LISTS</code></td><td><code>DEF^VEJDVGR0</code></td></tr><tr><td><code>VEJDVG GET ORDERABLE ITEMS</code></td><td><code>RAORDITM^VEJDVGR0</code></td></tr><tr><td><code>VEJDVG VALIDSIG</code></td><td><code>VALIDSIG^VEJDVGR0</code></td></tr><tr><td><code>VEJD HL7 COUNT</code></td><td><code>COUNT^VEJDHLR</code></td></tr><tr><td><code>VEJD HL7 CT</code></td><td><code>CT^VEJDHLR</code></td></tr><tr><td><code>VEJD HL7 EXPAND</code></td><td><code>EXPAND^VEJDHLR</code></td></tr><tr><td><code>VEJD HL7 EXPAND 773</code></td><td><code>EXP773^VEJDHLR</code></td></tr><tr><td><code>VEJD HL7 EXPAND ONE</code></td><td><code>EXPAND1^VEJDHLR</code></td></tr><tr><td><code>VEJD HL7 TIME</code></td><td><code>TIME^VEJDHLR</code></td></tr><tr><td><code>VEJD HL7 DRAEGER</code></td><td><code>DRAEGER^VEJDHLR1</code></td></tr><tr><td><code>VEJD REPORTS</code></td><td><code>RPT^VEJDVGR0</code></td></tr><tr><td><code>VEJDVG RADIOLOGY PLACE ORDER</code></td><td><code>RADORD^VEJDVGR0</code></td></tr><tr><td><code>VEJD VG AUTHENTICATE USER</code></td><td><code>AUTH^VEJDVGR0</code></td></tr><tr><td><code>VEJDVG MED ORDER ENTRY</code></td><td><code>EN^VEJDVGR1</code></td></tr><tr><td><code>VEJD SENSITIVE RECORD BULLETIN</code></td><td><code>NOTICE^VEJDSEC4</code></td></tr><tr><td><code>VEJD HL7 SIZE</code></td><td><code>SIZE^VEJDHLR</code></td></tr><tr><td><code>VEJDVG DELETE CPRS ORDER</code></td><td><code>DEL^VEJDVGR1</code></td></tr><tr><td><code>VEJDG TIU DOCUMENTS BY CONTEXT</code></td><td><code>CONTEXT^VEJDG0</code></td></tr><tr><td><code>VEJDVG GET POI FROM OI</code></td><td><code>OICONV^VEJDVGR1</code></td></tr><tr><td><code>VEJDVG RAD CPT LOOKUP</code></td><td><code>CPTLOOK^VEJDVGR1</code></td></tr><tr><td><code>VEJDVS GET QUAL</code></td><td><code>GETQUAL^VEJDVSI</code></td></tr><tr><td><code>VEJD XWB RPC TEST</code></td><td><code>TEST^VEJDXWBT</code></td></tr><tr><td><code>VEJD HL7 NOW</code></td><td><code>NOW^VEJDHLR</code></td></tr><tr><td><code>VEJD HL7 PICK TIME</code></td><td><code>SETIME^VEJDHLR</code></td></tr><tr><td><code>VEJD DD INFO</code></td><td><code>DDINFO^VEJDXWBT</code></td></tr><tr><td><code>VEJDVG LAB PLACE ORDER</code></td><td><code>LABORD^VEJDVGR8</code></td></tr><tr><td><code>VEJDVG CONSULT</code></td><td><code>CONSULT^VEJDVGR8</code></td></tr><tr><td><code>VEJDIC PATIENT INSURANCE DATA</code></td><td><code>INSUR^VEJDIC3</code></td></tr><tr><td><code>VEJDIC INSURANCE COMPANY</code></td><td><code>INSCO^VEJDIC</code></td></tr><tr><td><code>VEJDIC ADD BUFFER ENTRY</code></td><td><code>ADDBUF^VEJDIC</code></td></tr><tr><td><code>VEJDVG DIET PLACE ORDER</code></td><td><code>DIET^VEJDVGR8</code></td></tr><tr><td><code>VEJDTIU ADMIN COMPLETE CONSULT</code></td><td><code>CNSLT^VEJDTIU1</code></td></tr><tr><td><code>VEJDVG GET ORDER TEXT</code></td><td><code>ORINFO^VEJDVGR1</code></td></tr><tr><td><code>VEJD PCE VALIDATE</code></td><td><code>FINAL^VEJDPXE</code></td></tr><tr><td><code>VEJD HL7 VACC</code></td><td><code>MEDREC^VEJDHLR1</code></td></tr><tr><td><code>VEJDIC FIND ENTRIES</code></td><td><code>FIND^VEJDIC</code></td></tr><tr><td><code>VEJDIC LIST ENTRIES</code></td><td><code>LIST^VEJDIC</code></td></tr><tr><td><code>VEJDIC GETS</code></td><td><code>GETS^VEJDIC</code></td></tr><tr><td><code>VEJDIC ACCEPT BUFFER ENTRY</code></td><td><code>ACCEPT^VEJDICA</code></td></tr><tr><td><code>VEJDIC REJECT BUFFER ENTRY</code></td><td><code>REJECT^VEJDICR</code></td></tr><tr><td><code>VEJDIC GROUP INSURANCE PLAN</code></td><td><code>GRPPOL^VEJDIC</code></td></tr><tr><td><code>VEJDIC GET ICB AUDIT</code></td><td><code>GETIEN^VEJDIC2</code></td></tr><tr><td><code>VEJDIC ALL APPOINTMENTS</code></td><td><code>REQALL^VEJDIC1</code></td></tr><tr><td><code>VEJDIC POLL APPOINTMENTS</code></td><td><code>POLL^VEJDIC1</code></td></tr><tr><td><code>VEJDIC CANCEL APPOINTMENT LIST</code></td><td><code>CANCEL^VEJDIC1</code></td></tr><tr><td><code>VEJDIC ONE LOC APPOINTMENTS</code></td><td><code>REQONE^VEJDIC1</code></td></tr><tr><td><code>VEJDIC PATIENT INSURANCE CHECK</code></td><td><code>CKINS^VEJDIC1</code></td></tr><tr><td><code>VEJDIC PURGE AUDIT</code></td><td><code>PURGE^VEJDIC1</code></td></tr><tr><td><code>VEJDIC REPORT DATA</code></td><td><code>RPT^VEJDICR</code></td></tr><tr><td><code>VEJD HL7 THERADOC</code></td><td><code>THERA^VEJDHLR1</code></td></tr></tbody></table>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="../changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

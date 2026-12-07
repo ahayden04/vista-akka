@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OOPS — ASISTS — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="../index.html">Overview</a><a href="../pitch.html">Executive Brief</a><a href="../demo.html">Live Workbench</a><a href="../architecture.html">Architecture</a><a href="../oracle.html">VistA + RPMS Oracle</a><a class="active" href="../packages.html">Package Graph (469)</a><a href="../factory.html">Migration Factory</a><a href="../akka-specify.html">Akka Specify Report</a><a href="../rpms.html">IHS RPMS Federation</a><a href="../changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<p><a href="../packages.html">← Back to All 469 Packages</a></p>
+<h1><code>OOPS</code> — ASISTS</h1>
+<p class="subtitle">^DIC(9.4) IEN <code>523</code> · Wave <code>3</code> · <span class="badge b-factory_wave">factory_wave</span> · <span class="badge b-verified">verified</span></p>
+<div class="card">
+  <p><strong>Legacy Description:</strong> Automated Safety Incident Surveillance Tracking System</p>
+  <p><strong>Akka SDK 3.7.3 Modernization Spec:</strong> Model ASISTS accident reports (FileMan #2260, 297 fields) and injury characterizations (#2261) as event-sourced entities keyed by case number, with a read-model view projecting incidents by employee/patient and an HTTP endpoint replacing the 65 OOPSGUI RPCs. Reference/lookup files (#2261.1-#2261.5) become static catalog entities or seeded value objects.</p>
+  <p><strong>Akka Module:</strong> <code>oops-asists</code> · <strong>Components:</strong> <code>EventSourcedEntity:IncidentReportEntity</code> · <code>EventSourcedEntity:InjuryCharacterizationEntity</code> · <code>View:IncidentByEmployeeView</code> · <code>HttpEndpoint:AsistsEndpoint</code></p>
+  <p><strong>Phase 2 Semantic Parity:</strong> <code>32</code> ^DD files / <code>471</code> typed fields · <code>64/65</code> RPCs translated &amp; compiled · <strong><code>15/23</code> (65.2%)</strong> live YottaDB differential SHADOW <code>0-diff</code> (22 write/kernel, 1 missing in VEHU)</p>
+  <p><strong>Oracle Parity Checks:</strong> <code>47/47</code> passed · <strong>Self-Repairs:</strong> <code>0</code> · <strong>Model:</strong> <code>local-llm/deepseek-v4.1-flash</code></p>
+  <p><strong>Depends On (9):</strong> <a href="z-17.html"><code>%Z</code> (UTILITIES)</a>, <a href="xm-54.html"><code>XM</code> (MAILMAN)</a>, <a href="sow-73.html"><code>SOW</code> (SOCIAL WORK)</a>, <a href="xq-94.html"><code>XQ</code> (MENU DRIVER)</a>, <a href="dpt-105.html"><code>DPT</code> (PATIENT FILE)</a>, <a href="xu-163.html"><code>XU</code> (KERNEL)</a>, <a href="ect-189.html"><code>ECT</code> (INTERIM MANAGEMENT SUPPORT)</a>, <a href="di-309.html"><code>DI</code> (VA FILEMAN)</a>, <a href="xwb-501.html"><code>XWB</code> (RPC BROKER)</a></p>
+  <p><strong>Depended On By (0):</strong> <em>None</em></p>
+  <p><strong>MUMPS Routines:</strong> 89</p>
+</div>
+<h2>Owned FileMan Files (32)</h2>
+<table><thead><tr><th>File #</th><th>Name</th><th>Global Root</th><th>Fields</th></tr></thead><tbody><tr><td><code>2260</code></td><td>ASISTS ACCIDENT REPORTING</td><td><code>^OOPS(2260,</code></td><td>297</td></tr><tr><td><code>2261</code></td><td>ASISTS CHARACTERIZATION OF INJURY</td><td><code>^OOPS(2261,</code></td><td>2</td></tr><tr><td><code>2261.1</code></td><td>ASISTS DOL ANATOMICAL LOCATION CODES</td><td><code>^OOPS(2261.1,</code></td><td>3</td></tr><tr><td><code>2261.2</code></td><td>ASISTS CRITICAL TRACKING ISSUES</td><td><code>^OOPS(2261.2,</code></td><td>2</td></tr><tr><td><code>2261.21</code></td><td>ASISTS INCIDENT WEATHER FACTORS</td><td><code>^OOPS(2261.21,</code></td><td>2</td></tr><tr><td><code>2261.22</code></td><td>ASISTS INCIDENT SOURCE</td><td><code>^OOPS(2261.22,</code></td><td>2</td></tr><tr><td><code>2261.24</code></td><td>ASISTS PREVENTION METHODS</td><td><code>^OOPS(2261.24,</code></td><td>2</td></tr><tr><td><code>2261.3</code></td><td>ASISTS PERSONAL PROTECTIVE EQUIPMENT</td><td><code>^OOPS(2261.3,</code></td><td>1</td></tr><tr><td><code>2261.4</code></td><td>ASISTS SETTING OF INJURY</td><td><code>^OOPS(2261.4,</code></td><td>4</td></tr><tr><td><code>2261.5</code></td><td>ASISTS PURPOSE FOR USING SHARPS</td><td><code>^OOPS(2261.5,</code></td><td>2</td></tr><tr><td><code>2261.6</code></td><td>ASISTS OCCURRENCE OF SHARPS INJURY</td><td><code>^OOPS(2261.6,</code></td><td>2</td></tr><tr><td><code>2261.7</code></td><td>ASISTS DEVICE/EQUIPMENT</td><td><code>^OOPS(2261.7,</code></td><td>3</td></tr><tr><td><code>2261.8</code></td><td>ASISTS RESULTS</td><td><code>^OOPS(2261.8,</code></td><td>2</td></tr><tr><td><code>2261.9</code></td><td>ASISTS SAFETY CHARACTERISTICS</td><td><code>^OOPS(2261.9,</code></td><td>2</td></tr><tr><td><code>2262</code></td><td>ASISTS SITE PARAMETER</td><td><code>^OOPS(2262,</code></td><td>4</td></tr><tr><td><code>2262.1</code></td><td>ASISTS DOL DISTRICT OFFICE</td><td><code>^OOPS(2262.1,</code></td><td>2</td></tr><tr><td><code>2262.2</code></td><td>ASISTS DEVICE SIZE</td><td><code>^OOPS(2262.2,</code></td><td>2</td></tr><tr><td><code>2262.3</code></td><td>ASISTS NEEDLESTICK BRANDS</td><td><code>^OOPS(2262.3,</code></td><td>1</td></tr><tr><td><code>2262.4</code></td><td>ASISTS REASON FOR CONTROVERT</td><td><code>^OOPS(2262.4,</code></td><td>2</td></tr><tr><td><code>2262.5</code></td><td>ASISTS ADDITIONAL PAY TYPES</td><td><code>^OOPS(2262.5,</code></td><td>2</td></tr><tr><td><code>2262.6</code></td><td>ASISTS STANDARD INDUSTRIAL CLASS. (SIC)</td><td><code>^OOPS(2262.6,</code></td><td>2</td></tr><tr><td><code>2262.7</code></td><td>ASISTS N.A. INDUSTRIAL CLASSIFICATION (NAICS)</td><td><code>^OOPS(2262.7,</code></td><td>2</td></tr><tr><td><code>2262.8</code></td><td>ASISTS REASON FOR DISPUTE CODES</td><td><code>^OOPS(2262.8,</code></td><td>2</td></tr><tr><td><code>2263</code></td><td>ASISTS DOL TYPE OF INJURY CODES</td><td><code>^OOPS(2263,</code></td><td>2</td></tr><tr><td><code>2263.1</code></td><td>ASISTS DOL SOURCE OF INJURY CODES</td><td><code>^OOPS(2263.1,</code></td><td>2</td></tr><tr><td><code>2263.2</code></td><td>ASISTS DOL CAUSE OF INJURY CODES</td><td><code>^OOPS(2263.2,</code></td><td>2</td></tr><tr><td><code>2263.3</code></td><td>ASISTS DOL NATURE OF INJURY CODES</td><td><code>^OOPS(2263.3,</code></td><td>2</td></tr><tr><td><code>2263.5</code></td><td>ASISTS DOL PROVIDER TITLE</td><td><code>^OOPS(2263.5,</code></td><td>2</td></tr><tr><td><code>2263.6</code></td><td>ASISTS OWCP CHARGEBACK CODES</td><td><code>^OOPS(2263.6,</code></td><td>5</td></tr><tr><td><code>2263.7</code></td><td>ASISTS UNION INFORMATION</td><td><code>^OOPS(2263.7,</code></td><td>3</td></tr><tr><td><code>2263.8</code></td><td>ASISTS BODY PART GROUPINGS</td><td><code>^OOPS(2263.8,</code></td><td>2</td></tr><tr><td><code>2264</code></td><td>ASISTS COMPENSATION CLAIM (CA7)</td><td><code>^OOPS(2264,</code></td><td>106</td></tr></tbody></table>
+<h2>Mapped RPC Broker Endpoints (65)</h2>
+<table><thead><tr><th>RPC Name</th><th>MUMPS Entry Point</th></tr></thead><tbody><tr><td><code>OOPS REMOTE GET USER OPTIONS</code></td><td><code>OPT^OOPSGUI1</code></td></tr><tr><td><code>OOPS GET POINTED TO</code></td><td><code>GETLIST^OOPSGUI3</code></td></tr><tr><td><code>OOPS GET BODY PART</code></td><td><code>BODY^OOPSGUI3</code></td></tr><tr><td><code>OOPS GET CASE NUMBERS</code></td><td><code>GETCASE^OOPSGUI0</code></td></tr><tr><td><code>OOPS GET DUPLICATES</code></td><td><code>DUP^OOPSGUI4</code></td></tr><tr><td><code>OOPS LOAD OOPS</code></td><td><code>LOAD^OOPSGUI4</code></td></tr><tr><td><code>OOPS EMPLOYEE DATA</code></td><td><code>PAID^OOPSGUI4</code></td></tr><tr><td><code>OOPS NEW PERSON DATA</code></td><td><code>PER^OOPSGUI4</code></td></tr><tr><td><code>OOPS GET 2260 DATA</code></td><td><code>GET^OOPSGUI2</code></td></tr><tr><td><code>OOPS REPLACE DATE/TIME</code></td><td><code>DTFC^OOPSGUI8</code></td></tr><tr><td><code>OOPS GET CKRANGE</code></td><td><code>GETSCHED^OOPSGUI3</code></td></tr><tr><td><code>OOPS GET WITNESSES</code></td><td><code>WITR^OOPSGUI2</code></td></tr><tr><td><code>OOPS GET DEFAULT MD</code></td><td><code>DEFMD^OOPSGUI2</code></td></tr><tr><td><code>OOPS GET SUPERVISOR</code></td><td><code>SUPER^OOPSGUI4</code></td></tr><tr><td><code>OOPS CREATE AMENDMENT</code></td><td><code>AMEND^OOPSGUI8</code></td></tr><tr><td><code>OOPS EDIT 2260</code></td><td><code>EDIT^OOPSGUI5</code></td></tr><tr><td><code>OOPS CHANGE CASE STATUS</code></td><td><code>CHGCASE^OOPSGUI6</code></td></tr><tr><td><code>OOPS REPLACE WP</code></td><td><code>REPLWP^OOPSGUI2</code></td></tr><tr><td><code>OOPS VALIDATE TIME</code></td><td><code>DTVALID^OOPSGUI2</code></td></tr><tr><td><code>OOPS GET DATA</code></td><td><code>GETDATA^OOPSGUI3</code></td></tr><tr><td><code>OOPS GET UNION</code></td><td><code>UNIGET^OOPSGUI6</code></td></tr><tr><td><code>OOPS DELETE UNION</code></td><td><code>UNIKILL^OOPSGUI6</code></td></tr><tr><td><code>OOPS PUT UNION</code></td><td><code>UNIEDT^OOPSGUI6</code></td></tr><tr><td><code>OOPS GET SITE PARAMETER</code></td><td><code>SITEPGET^OOPSGUI6</code></td></tr><tr><td><code>OOPS SET FIELD</code></td><td><code>SETFIELD^OOPSGUI2</code></td></tr><tr><td><code>OOPS DELETE SITEP STATION</code></td><td><code>^</code></td></tr><tr><td><code>OOPS DELETE SITEPAR STATION</code></td><td><code>SITEPKIL^OOPSGUI6</code></td></tr><tr><td><code>OOPS EDIT SITEPAR STATION</code></td><td><code>SITEPEDT^OOPSGUI6</code></td></tr><tr><td><code>OOPS DELETE WITNESS</code></td><td><code>DELWITN^OOPSGUI2</code></td></tr><tr><td><code>OOPS WITNESS CREATE</code></td><td><code>ADDWITN^OOPSGUI2</code></td></tr><tr><td><code>OOPS WITNESS EDIT</code></td><td><code>EDTWITN^OOPSGUI2</code></td></tr><tr><td><code>OOPS WITNESS DELETE</code></td><td><code>DELWITN^OOPSGUI2</code></td></tr><tr><td><code>OOPS EDIT SITE PARAMETER</code></td><td><code>PARMEDT^OOPSGUI6</code></td></tr><tr><td><code>OOPS APPROVE SIGN FOR EMPLOYEE</code></td><td><code>EN1^OOPSGUI8</code></td></tr><tr><td><code>OOPS VALIDATE AND SIGN</code></td><td><code>SETSIGN^OOPSGUI1</code></td></tr><tr><td><code>OOPS REPLACE MULTIPLE</code></td><td><code>REPLMULT^OOPSGUI3</code></td></tr><tr><td><code>OOPS UNION CONSENT</code></td><td><code>CONSENT^OOPSGUI7</code></td></tr><tr><td><code>OOPS GET STATION INFORMATION</code></td><td><code>STATINFO^OOPSGUI3</code></td></tr><tr><td><code>OOPS MANUAL XMIT DATA</code></td><td><code>ENT^OOPSGUI7</code></td></tr><tr><td><code>OOPS INCIDENT REPORT</code></td><td><code>ENT^OOPSGUIT</code></td></tr><tr><td><code>OOPS WCEDIT</code></td><td><code>OWCPCLR^OOPSGUI7</code></td></tr><tr><td><code>OOPS GET OSHA DATA</code></td><td><code>OSHA^OOPSGUIF</code></td></tr><tr><td><code>OOPS GET PRT ACC STATUS RPT</code></td><td><code>ACCID^OOPSGUIT</code></td></tr><tr><td><code>OOPS CLEAR SIGNATURE</code></td><td><code>CSIGN^OOPSGUI8</code></td></tr><tr><td><code>OOPS NEEDLESTICK LOG</code></td><td><code>NSTICK^OOPSGUIF</code></td></tr><tr><td><code>OOPS GET NOI CODE</code></td><td><code>GETNOI^OOPSGUI8</code></td></tr><tr><td><code>OOPS SET RECORD LOCK</code></td><td><code>SETLCK^OOPSGUI3</code></td></tr><tr><td><code>OOPS RELEASE RECORD LOCK</code></td><td><code>CLRLCK^OOPSGUI3</code></td></tr><tr><td><code>OOPS GET ASISTS CASE</code></td><td><code>ASISTS^OOPSGUI4</code></td></tr><tr><td><code>OOPS CHECK PAID EMP DATA</code></td><td><code>VALEMP^OOPSGUI1</code></td></tr><tr><td><code>OOPS GET SINGLE FIELD</code></td><td><code>GETFLD^OOPSGUI7</code></td></tr><tr><td><code>OOPS GET INSTITUTIONS</code></td><td><code>GETINST^OOPSGUI7</code></td></tr><tr><td><code>OOPS SENSITIVE DATA</code></td><td><code>SENSDATA^OOPSGUI7</code></td></tr><tr><td><code>OOPS GET MISC REPORT DATA</code></td><td><code>ENT^OOPSGUIR</code></td></tr><tr><td><code>OOPS GET FAC SHORT LIST</code></td><td><code>STA^OOPSGUIS</code></td></tr><tr><td><code>OOPS SELECT CA7</code></td><td><code>CA7LIST^OOPSGUIC</code></td></tr><tr><td><code>OOPS LIST CAS</code></td><td><code>LISTCA^OOPSGUIC</code></td></tr><tr><td><code>OOPS MULTIPLE DATA</code></td><td><code>MULTIPLE^OOPSGUIC</code></td></tr><tr><td><code>OOPS SET DUAL BENEFITS DATA</code></td><td><code>DUAL^OOPSGUID</code></td></tr><tr><td><code>OOPS SIGN CA7</code></td><td><code>SIGNCA7^OOPSGUIS</code></td></tr><tr><td><code>OOPS SIGNATURE VALIDATION</code></td><td><code>DECODE^OOPSGUIS</code></td></tr><tr><td><code>OOPS ZIP CODE MISMATCH CHECK</code></td><td><code>ZIPCHK^OOPSGUI8</code></td></tr><tr><td><code>OOPS SET OSHA300A</code></td><td><code>OSHA300^OOPSGUIC</code></td></tr><tr><td><code>OOPS GET DETAIL LOCATION</code></td><td><code>GETDLOC^OOPSGUIS</code></td></tr><tr><td><code>OOPS SET DETAIL LOCATION</code></td><td><code>SETDLOC^OOPSGUI8</code></td></tr></tbody></table>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="../changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

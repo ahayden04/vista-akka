@@ -1,0 +1,57 @@
+{
+  "cli_version": "3.0.86",
+  "sdk_version": "3.7.3",
+  "constitution_version": "1.1.0",
+  "agent_profile": "agy",
+  "entries": [
+    {
+      "id": "SPEC-01",
+      "stage": "init",
+      "title": "Native --agent agy profile installs full SDK 3.7.3 context & constitution cleanly",
+      "verdict": "verified",
+      "detail": "akka specify init . --agent agy scaffolded pom.xml (akka-javasdk-parent 3.7.3), 12 native Agy skills under .agents/skills/, .agents/mcp_config.json, .akka/constitution/akka-sdk-constitution.md (v1.1.0), and the complete akka-context/ SDK documentation tree — including first-class OpenAI-compatible DeepSeek reasoning support (ModelProvider.openAi with base-url + thinking=true)."
+    },
+    {
+      "id": "SPEC-02",
+      "stage": "init / brownfield-gap",
+      "title": "13 brownfield discovery templates & 'discover' command missing from stable marketplace bundle",
+      "verdict": "warn",
+      "detail": "akka specify init emitted 13 warnings on the stable channel: templates system-map, landscape, scan, understanding, behaviour, concepts, research, materials, mock-index, models, topic, notes and command 'discover' were not found in the marketplace bundle. Fix recommendation: publish the brownfield discovery templates to stable (or gate CLI warnings by channel) — for legacy MUMPS/COBOL/mainframe FDE engagements, brownfield system-map & scan are Day-1 necessities."
+    },
+    {
+      "id": "SPEC-03",
+      "stage": "auth / headless-ci",
+      "title": "Separate interactive browser flow for Maven resolver token (akka code token) blocks headless bootstrap",
+      "verdict": "warn",
+      "detail": "After completing akka auth signup + akka auth login, akka specify init --disable-prompt still leaves ~/.m2/settings.xml unconfigured because akka code token launches a separate interactive browser prompt ('Press enter to continue...'). Fix recommendation: allow akka code token --non-interactive to mint/write ~/.m2/settings.xml directly from an authenticated CLI session so FDEs can provision remote build farms (build-node/akka-node) cleanly."
+    },
+    {
+      "id": "SPEC-04",
+      "stage": "onboarding / identity",
+      "title": "Split identity portals (console.akka.io vs account.akka.io) cause Day-1 login failures",
+      "verdict": "warn",
+      "detail": "akka auth signup registers on console.akka.io (Akka Cloud CLI), whereas akka code token redirects to account.akka.io/token (separate Akka/Lightbend Maven repo portal) with no SSO between them. New developers enter their freshly created console.akka.io credentials and get rejected with no hint that a second account is required. Fix recommendation: unify SSO between console.akka.io and account.akka.io, or automatically issue the free Maven download token from console.akka.io."
+    },
+    {
+      "id": "SPEC-05",
+      "stage": "brownfield probes / extension shipped",
+      "title": "All 19 built-in probes report 'Unavailable' on MUMPS/YottaDB — CLOSED via working bin/akka-specify-vista-probe Extension",
+      "verdict": "verified",
+      "detail": "Running 'akka specify probes list' showed all 19 built-in probes marked Unavailable on MUMPS (.m) / YottaDB FileMan (^DIC/^DD) / VistA [XWB]. Phase 3 closed this gap with working code: cmd/akka-specify-vista-probe (bin/akka-specify-vista-probe) probes 4/4 live [XWB] facilities, 469/469 ^DIC(9.4) packages, HIPAA JWT 401 enforcement, HL7 FHIR R4, and JSON-RPC 2.0 /mcp (5/5 PASSED) and is registered & cryptographically approved as VISTA-PROBE-EXTENSION in akka-vista/.akka/exit-conditions.yaml."
+    },
+    {
+      "id": "SPEC-06",
+      "stage": "implementation / conform",
+      "title": "Constitution v1.1.0 + AGENTS.md + TestKitSupport produced compiling Phase 3 Akka SDK 3.7.3 platform",
+      "verdict": "verified",
+      "detail": "Following .akka/constitution/akka-sdk-constitution.md and akka-context/ docs produced 23 live Java 21 Akka SDK 3.7.3 components (11 EventSourcedEntities, 4 Views, 1 Workflow, 1 Closed-Loop Consumer, 1 TimedAction, 1 Agent, 2 Fail-Closed Guardrails, 5 HTTP/FHIR/RPC Endpoints, 1 MCP Endpoint) with 11/11 passing unit, invariant, and TestKitSupport integration tests plus 1,302/1,302 estate JUnit 5 tests on parallel build node. Only minor SDK footgun hit: calling commandContext().entityId() inside emptyState() throws IllegalStateException — AGENTS.md should explicitly remind developers to inject EventSourcedEntityContext in the constructor for emptyState()."
+    },
+    {
+      "id": "SPEC-07",
+      "stage": "a-la-carte exit conditions / conform",
+      "title": "Honored exit conditions hit 20 green · 0 red — and surfaced 2 sharp product gaps (@McpEndpoint matcher + derived condition rollup)",
+      "verdict": "warn",
+      "detail": "Enabling 'akka specify mode a-la-carte --exit-conditions=honor' and running 'akka specify conform --service-url http://127.0.0.1:9000' verified 20/31 applicable conditions with 0 RED (automatically discovering and running PatientChartEntityInvariantTest for DATA-ENTITY-INVARIANTS, validating docs/adr for PROJ-ADR-RECORDED, and verifying 12 requirement rows in spec.md for PROJ-SPEC-SCHEMA + PROC-RULE-EVIDENCE). Two high-value FDE product findings: (1) SEC-AUTHZ-ENFORCED inspects live endpoints cleanly (42 HTTP paths checked) but reports '1 not checked: POST /mcp (the project source could not be matched to the endpoint)' because the static source matcher does not yet recognize SDK 3.7.3 @McpEndpoint annotations; (2) authoring a custom brownfield exit condition ('akka specify conditions author VISTA-ORACLE-PARITY --consent-for vista') persists cleanly in 'conditions list' but does not appear in the 'conform' manifest rollup unless a discovery/ folder is active."
+    }
+  ]
+}

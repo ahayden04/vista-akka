@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DSIV — INSURANCE CAPTURE BUFFER — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="../index.html">Overview</a><a href="../pitch.html">Executive Brief</a><a href="../demo.html">Live Workbench</a><a href="../architecture.html">Architecture</a><a href="../oracle.html">VistA + RPMS Oracle</a><a class="active" href="../packages.html">Package Graph (469)</a><a href="../factory.html">Migration Factory</a><a href="../akka-specify.html">Akka Specify Report</a><a href="../rpms.html">IHS RPMS Federation</a><a href="../changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<p><a href="../packages.html">← Back to All 469 Packages</a></p>
+<h1><code>DSIV</code> — INSURANCE CAPTURE BUFFER</h1>
+<p class="subtitle">^DIC(9.4) IEN <code>568</code> · Wave <code>3</code> · <span class="badge b-factory_wave">factory_wave</span> · <span class="badge b-verified">verified</span></p>
+<div class="card">
+  <p><strong>Legacy Description:</strong> INSURANCE CAPTURE BUFFER</p>
+  <p><strong>Akka SDK 3.7.3 Modernization Spec:</strong> Models the VistA Insurance Capture Buffer as an event-sourced entity per buffer entry with a patient-indexed read model and a workflow orchestrating DM queue check/add/delete and accept operations. HTTP endpoints expose the 75 legacy RPCs (XPAR config, DM status/queue, buffer accept/add, viewing audit, exception reports) as typed Akka SDK routes.</p>
+  <p><strong>Akka Module:</strong> <code>DSIV</code> · <strong>Components:</strong> <code>EventSourcedEntity:InsuranceBufferEntity</code> · <code>View:InsuranceBufferByPatientView</code> · <code>Workflow:InsuranceCaptureWorkflow</code> · <code>HttpEndpoint:InsuranceBufferEndpoint</code></p>
+  <p><strong>Phase 2 Semantic Parity:</strong> <code>0</code> ^DD files / <code>0</code> typed fields · <code>74/75</code> RPCs translated &amp; compiled · <strong><code>30/38</code> (78.9%)</strong> live YottaDB differential SHADOW <code>0-diff</code> (28 write/kernel, 1 missing in VEHU)</p>
+  <p><strong>Oracle Parity Checks:</strong> <code>15/15</code> passed · <strong>Self-Repairs:</strong> <code>0</code> · <strong>Model:</strong> <code>local-llm/deepseek-v4.1-flash</code></p>
+  <p><strong>Depends On (11):</strong> <a href="z-17.html"><code>%Z</code> (UTILITIES)</a>, <a href="va-44.html"><code>VA</code> (VETERANS ADMINISTRATION)</a>, <a href="xm-54.html"><code>XM</code> (MAILMAN)</a>, <a href="xq-94.html"><code>XQ</code> (MENU DRIVER)</a>, <a href="dg-114.html"><code>DG</code> (REGISTRATION)</a>, <a href="xu-163.html"><code>XU</code> (KERNEL)</a>, <a href="ib-192.html"><code>IB</code> (INTEGRATED BILLING)</a>, <a href="di-309.html"><code>DI</code> (VA FILEMAN)</a>, <a href="xt-349.html"><code>XT</code> (TOOLKIT)</a>, <a href="xwb-501.html"><code>XWB</code> (RPC BROKER)</a>, <a href="dsic-556.html"><code>DSIC</code> (VA CERTIFIED COMPONENTS - DSSI)</a></p>
+  <p><strong>Depended On By (0):</strong> <em>None</em></p>
+  <p><strong>MUMPS Routines:</strong> 41</p>
+</div>
+<h2>Owned FileMan Files (0)</h2>
+<table><thead><tr><th>File #</th><th>Name</th><th>Global Root</th><th>Fields</th></tr></thead><tbody><tr><td colspan="4" class="meta">No FileMan files owned by this package</td></tr></tbody></table>
+<h2>Mapped RPC Broker Endpoints (75)</h2>
+<table><thead><tr><th>RPC Name</th><th>MUMPS Entry Point</th></tr></thead><tbody><tr><td><code>DSIV XPAR GET ALL FOR ENT</code></td><td><code>GET^DSIVXPR</code></td></tr><tr><td><code>DSIV DM GET STATUS</code></td><td><code>STATUS^DSIVDM</code></td></tr><tr><td><code>DSIV DM ADD/DELETE QUEUE</code></td><td><code>UPD^DSIVDM</code></td></tr><tr><td><code>DSIV DM CHECK</code></td><td><code>IMPCK^DSIVDM</code></td></tr><tr><td><code>DSIV DM GET STATUS1</code></td><td><code>STAT^DSIVDM</code></td></tr><tr><td><code>DSIV DM DEL QUEUE ENTRIES</code></td><td><code>DEL^DSIVDM</code></td></tr><tr><td><code>DSIV ACCEPT BUFFER ENTRY</code></td><td><code>ACCEPT^DSIVICA</code></td></tr><tr><td><code>DSIV ADD BUFFER ENTRY</code></td><td><code>ADDBUF^DSIVIC</code></td></tr><tr><td><code>DSIV ADD VIEWING AUDIT</code></td><td><code>AAUDIT^DSIVIC2</code></td></tr><tr><td><code>DSIV EXCEPTION REPORT2</code></td><td><code>RPTP^DSIVICR1</code></td></tr><tr><td><code>DSIV FIND ENTRIES</code></td><td><code>FIND^DSIVIC</code></td></tr><tr><td><code>DSIV GET ICB AUDIT</code></td><td><code>GETIEN^DSIVIC2</code></td></tr><tr><td><code>DSIV GETS</code></td><td><code>GETS^DSIVIC</code></td></tr><tr><td><code>DSIV GROUP INSURANCE PLAN</code></td><td><code>GRPPOL^DSIVIC</code></td></tr><tr><td><code>DSIV INSURANCE COMPANY</code></td><td><code>INSCO^DSIVIC</code></td></tr><tr><td><code>DSIV LIST ENTRIES2</code></td><td><code>LIST^DSIVIC3</code></td></tr><tr><td><code>DSIV NO INSURANCE</code></td><td><code>NOI^DSIVIC2</code></td></tr><tr><td><code>DSIV ONE LOC APPOINTMENTS</code></td><td><code>REQONE^DSIVIC1</code></td></tr><tr><td><code>DSIV PATIENT INSURANCE CHECK</code></td><td><code>CKINS^DSIVIC1</code></td></tr><tr><td><code>DSIV PATIENT INSURANCE DATA</code></td><td><code>INSUR^DSIVIC3</code></td></tr><tr><td><code>DSIV POLL REPORT</code></td><td><code>POLL^DSIVICR1</code></td></tr><tr><td><code>DSIV POLLED DATA</code></td><td><code>POLL^DSIVICR</code></td></tr><tr><td><code>DSIV PURGE AUDIT</code></td><td><code>PURGE^DSIVIC1</code></td></tr><tr><td><code>DSIV REJECT BUFFER ENTRY</code></td><td><code>REJECT^DSIVICR</code></td></tr><tr><td><code>DSIV REPORT QUEUE</code></td><td><code>PRPT^DSIVICR</code></td></tr><tr><td><code>DSIV UPDATE SUBFILE MULT</code></td><td><code>ADDUPD^DSIVIC2</code></td></tr><tr><td><code>DSIV EXCEPTION REPORT</code></td><td><code>RRPT^DSIVICR2</code></td></tr><tr><td><code>DSIV GET EIV REPORT</code></td><td><code>IIV^DSIVIC3</code></td></tr><tr><td><code>DSIV REPORT DATA</code></td><td><code>RPT^DSIVICR</code></td></tr><tr><td><code>DSIV LIST ENTERED STATUS</code></td><td><code>ENST^DSIVIC4</code></td></tr><tr><td><code>DSIV GET EIV PATIENT REPORT</code></td><td><code>PIIV^DSIVIC3</code></td></tr><tr><td><code>DSIV XPAR CHGWP</code></td><td><code>CHGWP^DSIVXPR</code></td></tr><tr><td><code>DSIV VALIDATE VI INDEX TERMS</code></td><td><code>VLDTSP^DSIVTSP</code></td></tr><tr><td><code>DSIV ONE LOC APPTS</code></td><td><code>RQONELOC^DSIVIC5</code></td></tr><tr><td><code>DSIV PRODUCTIVITY REPORT</code></td><td><code>RPT^DSIVICR3</code></td></tr><tr><td><code>DSIV POLL PRODUCTIVITY</code></td><td><code>POLL^DSIVICR3</code></td></tr><tr><td><code>DSIV FILE INSURANCE TO AUDIT</code></td><td><code>IN^DSIVIM</code></td></tr><tr><td><code>DSIV ACTIVE USER</code></td><td><code>ACT^DSIVDUZ</code></td></tr><tr><td><code>DSIV XPAR GET VALUE</code></td><td><code>GET1^DSIVXPR</code></td></tr><tr><td><code>DSIV LOCK</code></td><td><code>LOCK^DSIVLOCK</code></td></tr><tr><td><code>DSIV SEND ALERT</code></td><td><code>SEND^DSIVXQA</code></td></tr><tr><td><code>DSIV VA DEFAULT SITE</code></td><td><code>SITE^DSIVVA</code></td></tr><tr><td><code>DSIV USER DEF DIV</code></td><td><code>DIV^DSIVDUZ</code></td></tr><tr><td><code>DSIV SEND MAIL MSG</code></td><td><code>SEND^DSIVXM</code></td></tr><tr><td><code>DSIV XPAR ADD</code></td><td><code>ADD^DSIVXPR</code></td></tr><tr><td><code>DSIV XPAR ADD WP</code></td><td><code>ADDWP^DSIVXPR</code></td></tr><tr><td><code>DSIV XPAR DEL ALL</code></td><td><code>DELALL^DSIVXPR</code></td></tr><tr><td><code>DSIV XPAR DEL</code></td><td><code>DEL^DSIVXPR</code></td></tr><tr><td><code>DSIV XPAR REPLACE INST</code></td><td><code>REPL^DSIVXPR</code></td></tr><tr><td><code>DSIV XPAR EDIT</code></td><td><code>CHG^DSIVXPR</code></td></tr><tr><td><code>DSIV XPAR GET ALL</code></td><td><code>GETALL^DSIVXPR</code></td></tr><tr><td><code>DSIV XPAR GET WP</code></td><td><code>GETWP^DSIVXPR</code></td></tr><tr><td><code>DSIV XPD VERSION</code></td><td><code>VERSION^DSIVXPDU</code></td></tr><tr><td><code>DSIV XPD LAST INSTALL</code></td><td><code>RLAST^DSIVXPDU</code></td></tr><tr><td><code>DSIV XPAR MULT ACTION</code></td><td><code>MULT^DSIVXPR</code></td></tr><tr><td><code>DSIV XPD INSTALL LIST</code></td><td><code>INSLIST^DSIVXPDU</code></td></tr><tr><td><code>DSIV ACTIVE USER LIST</code></td><td><code>LIST^DSIVDUZ</code></td></tr><tr><td><code>DSIV DATE CONVERT</code></td><td><code>CNVT^DSIVDT</code></td></tr><tr><td><code>DSIV DPT GET DEMO</code></td><td><code>DEM^DSIVDPT</code></td></tr><tr><td><code>DSIV FM LIST</code></td><td><code>LIST^DSIVFM05</code></td></tr><tr><td><code>DSIV FM GET FIELD ATTRIB</code></td><td><code>FIELD^DSIVFM06</code></td></tr><tr><td><code>DSIV FM FIND</code></td><td><code>FIND^DSIVFM05</code></td></tr><tr><td><code>DSIV DDR WP FILER</code></td><td><code>WP^DSIVDDR0</code></td></tr><tr><td><code>DSIV DDR UPDATE SUBFILE</code></td><td><code>UPDATE1^DSIVDDR0</code></td></tr><tr><td><code>DSIV DDR LISTER</code></td><td><code>LIST^DSIVDDR0</code></td></tr><tr><td><code>DSIV DDR GETS ENTRY DATA</code></td><td><code>GET^DSIVDDR0</code></td></tr><tr><td><code>DSIV DDR FINDER</code></td><td><code>FIND^DSIVDDR0</code></td></tr><tr><td><code>DSIV DDR FILER</code></td><td><code>FILE^DSIVDDR0</code></td></tr><tr><td><code>DSIV DDR DELETE ENTRY</code></td><td><code>KILL^DSIVDDR0</code></td></tr><tr><td><code>DSIV DDR UPDATE FILE</code></td><td><code>UPDATE^DSIVDDR0</code></td></tr><tr><td><code>DSIV FM GET FIELD ATTRIB MULT</code></td><td><code>MULT^DSIVFM06</code></td></tr><tr><td><code>DSIV FM FILER</code></td><td><code>FILE^DSIVFM04</code></td></tr><tr><td><code>DSIV LIMIT EIV</code></td><td><code>LIMITEIV^DSIVUTL</code></td></tr><tr><td><code>DSIV DDR GETS EXTENDED DATA</code></td><td><code>GET2^DSIVDDR0</code></td></tr><tr><td><code>DSIV XPAR GET PARAM LIST</code></td><td><code>LIST^DSIVXPR</code></td></tr></tbody></table>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="../changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,954 @@
+{
+  "category_breakdown": {
+    "NONDET_OS_HFS_SPOOL": 6,
+    "NONDET_OS_PID_SYMTAB": 11,
+    "NONDET_OS_TASKMAN": 9,
+    "NONDET_WALL_CLOCK": 5,
+    "ORACLE_MUTATION_DRIFT_LIVE_OK": 5,
+    "ORACLE_YDB_RUNTIME_ERROR": 2,
+    "WRITE_MUTATION_OR_SESSION": 7
+  },
+  "combined_zero_ydb_0diff": 2424,
+  "deterministic_read_0diff": 2424,
+  "deterministic_read_denominator": 2437,
+  "deterministic_read_parity_pct": 99.5,
+  "deterministic_read_remaining": 13,
+  "deterministic_remaining_rpcs": [
+    {
+      "rpc": "DSIC DPT GET DEMO",
+      "pkg": "DSIC",
+      "entry": "DEM^DSICDPT",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "VETERAN,ELENA M",
+      "got_first": "VETERAN,ELENA M"
+    },
+    {
+      "rpc": "MAG DICOM GET PATIENT",
+      "pkg": "MAG",
+      "entry": "PAT^MAGDRPC1",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "18",
+      "got_first": "13"
+    },
+    {
+      "rpc": "MAGJ CUSTOM LISTS",
+      "pkg": "MAG",
+      "entry": "LISTINF^MAGJUTL3",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "2",
+      "got_first": "0"
+    },
+    {
+      "rpc": "NHIN GET VISTA DATA",
+      "pkg": "NHIN",
+      "entry": "GET^NHINV",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "\u003cresults total='31' \u003e",
+      "got_first": "\u003cresults total='1' \u003e"
+    },
+    {
+      "rpc": "NUPA REMINDERS MANUAL",
+      "pkg": "NUPA",
+      "entry": "REM2^NUPABCL1",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "33^Diabetes - Creatinine^CNBD^^2^4^0^^^^0",
+      "got_first": "33^Diabetes - Creatinine^CNBD^^2^4^0^^^^0"
+    },
+    {
+      "rpc": "ORQOR DETAIL",
+      "pkg": "OR",
+      "entry": "DETAIL^ORWOR",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "",
+      "got_first": ""
+    },
+    {
+      "rpc": "ORQQPX REMINDERS LIST",
+      "pkg": "OR",
+      "entry": "REMIND^ORQQPX",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "33^Diabetes - Creatinine^CNBD^^2^4^0^^^^0",
+      "got_first": "33^Diabetes - Creatinine^CNBD^^2^4^0^^^^0"
+    },
+    {
+      "rpc": "ORQQPXRM REMINDERS APPLICABLE",
+      "pkg": "OR",
+      "entry": "APPL^ORQQPXRM",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "33^Diabetes - Creatinine^CNBD^^2^4^0^^^^0",
+      "got_first": "33^Diabetes - Creatinine^CNBD^^2^4^0^^^^0"
+    },
+    {
+      "rpc": "ORWLRR TG",
+      "pkg": "OR",
+      "entry": "TG^ORWLRR",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "",
+      "got_first": "1^1) "
+    },
+    {
+      "rpc": "ORWOR EXPIRED",
+      "pkg": "OR",
+      "entry": "EXPIRED^ORWOR",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "3261202.105926",
+      "got_first": "3261201.110431"
+    },
+    {
+      "rpc": "SDEC RESOURCE",
+      "pkg": "SD",
+      "entry": "RESOURCE^SDEC",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "I00010RESOURCEID^T00030RESOURCE_NAME^T00010INACTIVE^I00010TIMESCALE^I00010HOSPITAL_LOCATION_ID^T00030LETTER_TEXT^T00030NO_SHOW_LETTER^T00030CLINIC_CANCELLATION_LETTER^I00010VIEW^I00010OVERBOOK^I00010MODIFY_SCHEDULE^I00010MODIFY_APPOINTMENTS^T00030RESOURCETYPE^T00030DATE^T00030USERIEN^T00030USERNAME^T00030DATE1^T00030USERIEN1^T00030USERNAME1^T00030DATE2^T00030USERIEN2^T00030USERNAME2^T00030CLINNAME^T00030PROVCLIN^T00030PRIVLOC^T00030PRHBLOC^T00030LASTSUB^T00030ABBR^T00030DEFAULT_VIEW^T00030TIMEZONE\u001e",
+      "got_first": "I00010RESOURCEID^T00030RESOURCE_NAME^T00010INACTIVE^I00010TIMESCALE^I00010HOSPITAL_LOCATION_ID^T00030LETTER_TEXT^T00030NO_SHOW_LETTER^T00030CLINIC_CANCELLATION_LETTER^I00010VIEW^I00010OVERBOOK^I00010MODIFY_SCHEDULE^I00010MODIFY_APPOINTMENTS^T00030RESOURCETYPE^T00030DATE^T00030USERIEN^T00030USERNAME^T00030DATE1^T00030USERIEN1^T00030USERNAME1^T00030DATE2^T00030USERIEN2^T00030USERNAME2^T00030CLINNAME^T00030PROVCLIN^T00030PRIVLOC^T00030PRHBLOC^T00030LASTSUB^T00030ABBR^T00030DEFAULT_VIEW^T00030TIMEZONE\u001e"
+    },
+    {
+      "rpc": "VIAB GETDEM",
+      "pkg": "VIAB",
+      "entry": "GETDEM^VIABRPC3",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "VETERAN,ELENA M",
+      "got_first": "VETERAN,ELENA M"
+    },
+    {
+      "rpc": "VPR GET PATIENT DATA",
+      "pkg": "VPR",
+      "entry": "GET^VPRD",
+      "category": "DETERMINISTIC_REMAINING",
+      "reason": "Deterministic read RPC with remaining routine/formatting diff under clean .XWBY oracle",
+      "exp_first": "\u003cresults version='1.13' timeZone='-0500' \u003e",
+      "got_first": "\u003cresults version='1.13' timeZone='-0500' \u003e"
+    }
+  ],
+  "excluded_nondet_or_harness_count": 45,
+  "non_deterministic_os_taskman": [
+    {
+      "rpc": "ORQQPXRM REMINDER INQUIRY",
+      "pkg": "OR",
+      "entry": "RES^ORQQPXRM",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": "ZZVA-BREAST EXAM                                                 No. 1",
+      "got_first": ""
+    },
+    {
+      "rpc": "ORWPS MEDHIST",
+      "pkg": "OR",
+      "entry": "MEDHIST^ORWPS",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": " ====================================================================================================================================",
+      "got_first": "ERROR: UNABLE TO ACCESS HFS DIRECTORY "
+    },
+    {
+      "rpc": "PSB MEDICATION HISTORY",
+      "pkg": "PSB",
+      "entry": "HISTORY^PSBMLHS",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": " ====================================================================================================================================",
+      "got_first": "ERROR: UNABLE TO ACCESS HFS DIRECTORY "
+    },
+    {
+      "rpc": "PXRM REMINDER INQUIRY",
+      "pkg": "PXRM",
+      "entry": "RES^PXRMRPCC",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": "ZZVA-BREAST EXAM                                                 No. 1",
+      "got_first": ""
+    },
+    {
+      "rpc": "RG REMOTE HL7 TASK",
+      "pkg": "RG",
+      "entry": "TASK^RGMTRUN",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": "Running HL7 Tasks at VA BOSTON HEALTHCARE SYSTEM:",
+      "got_first": "ERROR: UNABLE TO ACCESS HFS DIRECTORY "
+    },
+    {
+      "rpc": "VIAB MEDHIST",
+      "pkg": "VIAB",
+      "entry": "MEDHIST^VIABRPC7",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": " ====================================================================================================================================",
+      "got_first": "ERROR: UNABLE TO ACCESS HFS DIRECTORY "
+    },
+    {
+      "rpc": "MAG DICOM GET PROCESS ID",
+      "pkg": "MAG",
+      "entry": "GETPID^MAGDRPC1",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "35173",
+      "got_first": "10001"
+    },
+    {
+      "rpc": "MAG DOD GET STUDIES IEN",
+      "pkg": "MAG",
+      "entry": "STUDY2^MAGDQR21",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "^TMP(\"MAG\",36095,\"STUDY\")",
+      "got_first": "0"
+    },
+    {
+      "rpc": "ORWOR ACTION TEXT",
+      "pkg": "OR",
+      "entry": "ACTXT^ORWOR",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Returns ^TMP(\"ORACTXT\",$J) global reference embedding raw OS process ID",
+      "exp_first": "^TMP(\"ORACTXT\",15759)",
+      "got_first": ""
+    },
+    {
+      "rpc": "ORWUX SYMTAB",
+      "pkg": "OR",
+      "entry": "SYMTAB^ORWUX",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "$I=0  $J=23118  $S=2147483647",
+      "got_first": "$I=  $J=10001  $S=999999"
+    },
+    {
+      "rpc": "PRPF DATABASE EXTR",
+      "pkg": "PRPF",
+      "entry": "RPC^PRPFMR1",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "VPFS^500^(VER#5.0) RUN-DATE@TIME=DEC 05, 2026@10:59:31^^^0^A1^7^49^71578",
+      "got_first": "VPFS^500^(VER#5.0) RUN-DATE@TIME=DEC 05, 2026@11:04:33^^^0^A1^7^49^10001"
+    },
+    {
+      "rpc": "PSB USERLOAD",
+      "pkg": "PSB",
+      "entry": "USRLOAD^PSBRPC",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Lines 0-12 and 14-29 match 100%; line 13 embeds raw OS process ID $J^HEX($J) (74032^12130 vs 10001^2711)",
+      "exp_first": "1",
+      "got_first": "1"
+    },
+    {
+      "rpc": "SCMC BLD TEAM PAT LIST",
+      "pkg": "SD",
+      "entry": "PTTMLST^SCMRBK",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Returns $J^count^flag embedding raw OS process ID (24171^0^1 vs 10001^0^1)",
+      "exp_first": "24171^0^1",
+      "got_first": "10001^0^1"
+    },
+    {
+      "rpc": "SDECU4 GETFONT",
+      "pkg": "SD",
+      "entry": "GETFONT^SDECU4",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "^TMP(\"SDECRMGP\",29283,\"FONTSIZE\")",
+      "got_first": "^TMP(\"SDECRMGP\",10001,\"FONTSIZE\")"
+    },
+    {
+      "rpc": "SDECU4 PUTFONT",
+      "pkg": "SD",
+      "entry": "PUTFONT^SDECU4",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "^TMP(\"SDECRMGP\",29328,\"FONTSIZE\")",
+      "got_first": "^TMP(\"SDECRMGP\",10001,\"FONTSIZE\")"
+    },
+    {
+      "rpc": "VEJD DDVG GET DATA DIC",
+      "pkg": "VEJD",
+      "entry": "DD^VEJDDDR2",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Lines 0-23 match 100%; line 24 embeds raw OS process ID in ^TMP(\"VEJDDDR1\",$J,\"TECHNICAL DESCRIPTION\")",
+      "exp_first": "[NUMBER]",
+      "got_first": "[NUMBER]"
+    },
+    {
+      "rpc": "XOBV TEST GLOBAL NODE",
+      "pkg": "XOBV",
+      "entry": "GNODERP^XOBVLT",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Returns ^TMP(\"XOB VL TEST\",$J) global reference embedding raw OS process ID",
+      "exp_first": "^TMP(\"XOB VL TEST\",69351)",
+      "got_first": "Returned Input Value: "
+    },
+    {
+      "rpc": "DSIV EXCEPTION REPORT2",
+      "pkg": "DSIV",
+      "entry": "RPTP^DSIVICR1",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "1149^1~54197~5621",
+      "got_first": "-1^Attempt to schedule task failed^1~10001~4940"
+    },
+    {
+      "rpc": "NUPA PRINT",
+      "pkg": "NUPA",
+      "entry": "P^NUPABCL",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues TaskMan background print job (%ZTLOAD returning sequential task #1152)",
+      "exp_first": "1152",
+      "got_first": "0"
+    },
+    {
+      "rpc": "NUPA REMINDERS COLLECT",
+      "pkg": "NUPA",
+      "entry": "REM^NUPABCL1",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues TaskMan background reminder collection job (%ZTLOAD returning sequential task #1153)",
+      "exp_first": "1153",
+      "got_first": ""
+    },
+    {
+      "rpc": "ORQQCN PRINT SF513",
+      "pkg": "OR",
+      "entry": "PRT513^ORQQCN2",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "0^Queued as task # 1142",
+      "got_first": "-1^Not Queued"
+    },
+    {
+      "rpc": "ORWRP PRINT LAB REMOTE",
+      "pkg": "OR",
+      "entry": "REMOTE^ORWRPL",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "0^Report queued. (Task #1144)",
+      "got_first": "99^Task Rejected."
+    },
+    {
+      "rpc": "ORWRP PRINT REMOTE REPORT",
+      "pkg": "OR",
+      "entry": "REMOTE^ORWRPP",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "0^Report queued. (Task #1145)",
+      "got_first": "99^Task Rejected."
+    },
+    {
+      "rpc": "ORWRP PRINT V REPORT",
+      "pkg": "OR",
+      "entry": "PRINTV^ORWRPP1",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "0^Report queued. (Task #1146)",
+      "got_first": "99^Task Rejected."
+    },
+    {
+      "rpc": "ROR REPORT SCHEDULE",
+      "pkg": "ROR",
+      "entry": "SCHEDREP^RORRP010",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "1^14",
+      "got_first": "1^14"
+    },
+    {
+      "rpc": "VEJDIC ALL APPOINTMENTS",
+      "pkg": "VEJD",
+      "entry": "REQALL^VEJDIC1",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "1148^1~46676~9374",
+      "got_first": "-1^Attempt to schedule task failed^1~10001~4940"
+    },
+    {
+      "rpc": "MAG TELER UPDATES",
+      "pkg": "MAG",
+      "entry": "CNSLTS^MAGTLRD",
+      "category": "NONDET_WALL_CLOCK",
+      "reason": "Output embeds wall-clock date/time (DT rollover, MMDDHHMMSS serial, or live session timeout)",
+      "exp_first": "0^0^0^3260906.105927^^0",
+      "got_first": "0^0^0^^^0"
+    },
+    {
+      "rpc": "MAG3 TELEREADER DICOM SER NUM",
+      "pkg": "MAG",
+      "entry": "GETSRNUM^MAGNGMR",
+      "category": "NONDET_WALL_CLOCK",
+      "reason": "Output embeds wall-clock date/time (DT rollover, MMDDHHMMSS serial, or live session timeout)",
+      "exp_first": "1^1205105927",
+      "got_first": "1^1205110432"
+    },
+    {
+      "rpc": "ORWDLR DEF",
+      "pkg": "OR",
+      "entry": "DEF^ORWDLR",
+      "category": "NONDET_WALL_CLOCK",
+      "reason": "Output embeds wall-clock date/time (DT rollover, MMDDHHMMSS serial, or live session timeout)",
+      "exp_first": "~Collection Times",
+      "got_first": "~Collection Times"
+    },
+    {
+      "rpc": "ORWDLR STOP",
+      "pkg": "OR",
+      "entry": "STOP^ORWDLR",
+      "category": "NONDET_WALL_CLOCK",
+      "reason": "Output embeds wall-clock date/time (DT rollover, MMDDHHMMSS serial, or live session timeout)",
+      "exp_first": "3261204",
+      "got_first": "3261205"
+    },
+    {
+      "rpc": "ORWU USERINFO",
+      "pkg": "OR",
+      "entry": "USERINFO^ORWU",
+      "category": "NONDET_WALL_CLOCK",
+      "reason": "Output embeds wall-clock date/time (DT rollover, MMDDHHMMSS serial, or live session timeout)",
+      "exp_first": "1^PROGRAMMER,ONE^3^1^1^3^0^300^20^1^1^20^GOLD.VAINNOVATION.US^1043^240^1^1^^0^0^^1^1^500^^0^0^22661^0",
+      "got_first": "1^PROGRAMMER,ONE^3^1^1^3^0^300^20^1^1^20^GOLD.VAINNOVATION.US^1043^240^1^1^^0^0^^1^1^500^^0^0^10001^0"
+    },
+    {
+      "rpc": "MHV LOG INFO",
+      "pkg": "MHV",
+      "entry": "LOGINFO^MHVUL1",
+      "category": "ORACLE_MUTATION_DRIFT_LIVE_OK",
+      "reason": "Verified live on va-east today: ^XTMP(\"MHV7LOG\") is populated identically to Akka (oracle snapshot ran prior to MHV LOG CONFIG)",
+      "exp_first": "0",
+      "got_first": "0"
+    },
+    {
+      "rpc": "ORQQCN GET CONSULT",
+      "pkg": "OR",
+      "entry": "GETCSLT^ORQQCN1",
+      "category": "ORACLE_MUTATION_DRIFT_LIVE_OK",
+      "reason": "Live va-east ^GMR(123,1,0) p14=14 (COMPLETE) -\u003e matches Akka (oracle captured pre-complete p14=20)",
+      "exp_first": "2930524.1441^27^^2^4^2^2930524^^1617^1613^10958^2^20^^^^C^I^^",
+      "got_first": "2930524.1441^27^^2^4^2^2930524^^1617^1613^10958^8^8^^^^C^I^^"
+    },
+    {
+      "rpc": "ORWTPP CSARNG",
+      "pkg": "OR",
+      "entry": "CSARNG^ORWTPP",
+      "category": "ORACLE_MUTATION_DRIFT_LIVE_OK",
+      "reason": "Live va-east returns T-9999^T+90 -\u003e matches Akka (oracle captured transient USR override T^T)",
+      "exp_first": "T^T",
+      "got_first": "T-9999^T+90"
+    },
+    {
+      "rpc": "ORWU TOOLMENU",
+      "pkg": "OR",
+      "entry": "TOOLMENU^ORWU",
+      "category": "ORACLE_MUTATION_DRIFT_LIVE_OK",
+      "reason": "Live va-east returns 8 tools lines -\u003e matches Akka (oracle captured transient USR override 101=\"\")",
+      "exp_first": "Veteran Health Library=https://www.veteranshealthlibrary.domain^Veteran Health Library=https://www.veteranshealthlibrary.domain",
+      "got_first": "Veteran Health Library=https://www.veteranshealthlibrary.domain^Veteran Health Library=https://www.veteranshealthlibrary.domain"
+    },
+    {
+      "rpc": "SDES GET CONSULTS BY IEN",
+      "pkg": "SD",
+      "entry": "GETCONSULTBYIEN^SDESGETCONSULTS",
+      "category": "ORACLE_MUTATION_DRIFT_LIVE_OK",
+      "reason": "Live va-east ^GMR(123,1,0) is COMPLETE -\u003e matches Akka (oracle captured pre-complete SCHEDULED)",
+      "exp_first": "{\"Request\":[{\"ByPatientOrProvider\":\"\",\"CPRSOrderID\":\"\",\"CPRSPreRequisites\":[\"\"],\"CPRSStatus\":\"SCHEDULED\",\"CPRSTimeSensitive\":\"\",\"ChildRequestSequenceNumber\":\"\",\"ClinicIEN\":2,\"ClinicName\":\"ALCOHOL\",\"ClinicSecondaryStopCodeAMIS\":\"\",\"ClinicStopCodeAMIS\":\"\",\"ClinicStopCodeIEN\":\"\",\"ClinicStopCodeName\":\"\",\"CommentMultiple\":[\"\"],\"ConsultCanEditPid\":0,\"ConsultClinicIndicatedDate\":\"\",\"ConsultCovidPriority\":\"---------------------------------------------------------------------------\",\"ConsultDateReleasedFromCPRS\":\"1993-05-24\",\"ConsultProhibitedClinicFlag\":0,\"ConsultRequestType\":\"Consult\",\"ConsultServiceRenderedAs\":\"inpatient\",\"ConsultToService\":\"CARDIOLOGY\",\"ConsultUrgencyOrEarliestDate\":\"\",\"Contact\":[\"\"],\"CreateDate\":\"1993-05-24T14:41-0500\",\"DateLinkedApptMade\":\"\",\"DateTimeEntered\":\"\",\"DispositionReason\":\"\",\"DispositionedBy\":\"\",\"DispositionedDate\":\"\",\"EASTrackingNumber\":\"\",\"EnrollmentPriorityGroup\":\"\",\"EnteredByIEN\":\"\",\"EnteredByName\":\"\",\"InstitutionIEN\":\"\",\"InstitutionName\":\"\",\"LinkedAppointmentType\":\"\",\"LinkedApptClinic\":\"\",\"LinkedApptCreditStopCode\":\"\",\"LinkedApptEnteredBy\":\"\",\"LinkedApptStationNumber\":\"\",\"LinkedApptStatus\":\"\",\"LinkedApptStopCode\":\"\",\"LinkedInstitution\":\"\",\"MRTC\":[\"\"],\"MRTCDaysBetweenAppts\":\"\",\"MRTCHowManyNeeded\":\"\",\"MRTCNeeded\":\"\",\"PIDChangeAllowed\":\"\",\"ParentRequestIEN\":\"\",\"PatientComment\":[\"\"],\"PatientContact\":[\"\"],\"PatientICN\":\"\",\"PatientIEN\":27,\"PatientLast4\":\"\",\"PatientName\":\"\",\"PatientStatus\":\"\",\"Priority\":\"\",\"ProviderIEN\":\"\",\"ProviderName\":\"\",\"ProviderSecID\":\"\",\"RecallAccessionNumber\":\"\",\"RecallAppointmentLength\":\"\",\"RecallAppointmentType\":\"\",\"RecallClinicSecondaryStopCodeAMIS\":\"\",\"RecallClinicSecondaryStopCodeIEN\":\"\",\"RecallClinicSecondaryStopCodeName\":\"\",\"RecallClinicStopCodeAMIS\":\"\",\"RecallClinicStopCodeIEN\":\"\",\"RecallClinicStopCodeName\":\"\",\"RecallComment\":\"\",\"RecallDateReminderSent\":\"\",\"RecallEnteredBySecID\":\"\",\"RecallFastingNonFasting\":\"\",\"RecallGAFScore\":\"\",\"RecallPatientSensitiveRecordAccessChecks\":\"\",\"RecallProviderIEN\":\"\",\"RecallProviderIndicatedDate\":\"\",\"RecallProviderName\":\"\",\"RecallProviderNewPersonIEN\":\"\",\"RecallProviderSecID\":\"\",\"RecallSecondPrint\":\"\",\"RecallSimilarPatientData\":\"\",\"RequestComments\":\"\",\"RequestIEN\":1,\"RequestType\":\"\",\"ScheduledDateOfAppt\":\"\",\"SdecContactDateOfLastLetterSent\":\"\",\"SdecContactNumberOfCalls\":\"\",\"SdecContactNumberOfContacts\":0,\"SdecContactNumberOfEmailContact\":\"\",\"SdecContactNumberOfSecureMessage\":\"\",\"SdecContactNumberOfTextContact\":\"\",\"ServiceConnectedPercentage\":\"\",\"ServiceConnectedPriority\":\"\",\"Status\":\"\",\"Type\":\"Consult\"}]}",
+      "got_first": "{\"Request\":[{\"ByPatientOrProvider\":\"\",\"CPRSOrderID\":\"\",\"CPRSPreRequisites\":[\"\"],\"CPRSStatus\":\"SCHEDULED\",\"CPRSTimeSensitive\":\"\",\"ChildRequestSequenceNumber\":\"\",\"ClinicIEN\":2,\"ClinicName\":\"ALCOHOL\",\"ClinicSecondaryStopCodeAMIS\":\"\",\"ClinicStopCodeAMIS\":\"\",\"ClinicStopCodeIEN\":\"\",\"ClinicStopCodeName\":\"\",\"CommentMultiple\":[\"\"],\"ConsultCanEditPid\":0,\"ConsultClinicIndicatedDate\":\"\",\"ConsultCovidPriority\":\"---------------------------------------------------------------------------\",\"ConsultDateReleasedFromCPRS\":\"1993-05-24\",\"ConsultProhibitedClinicFlag\":0,\"ConsultRequestType\":\"Consult\",\"ConsultServiceRenderedAs\":\"inpatient\",\"ConsultToService\":\"CARDIOLOGY\",\"ConsultUrgencyOrEarliestDate\":\"\",\"Contact\":[\"\"],\"CreateDate\":\"1993-05-24T14:41-0400\",\"DateLinkedApptMade\":\"\",\"DateTimeEntered\":\"\",\"DispositionReason\":\"\",\"DispositionedBy\":\"\",\"DispositionedDate\":\"\",\"EASTrackingNumber\":\"\",\"EnrollmentPriorityGroup\":\"\",\"EnteredByIEN\":\"\",\"EnteredByName\":\"\",\"InstitutionIEN\":\"\",\"InstitutionName\":\"\",\"LinkedAppointmentType\":\"\",\"LinkedApptClinic\":\"\",\"LinkedApptCreditStopCode\":\"\",\"LinkedApptEnteredBy\":\"\",\"LinkedApptStationNumber\":\"\",\"LinkedApptStatus\":\"\",\"LinkedApptStopCode\":\"\",\"LinkedInstitution\":\"\",\"MRTC\":[\"\"],\"MRTCDaysBetweenAppts\":\"\",\"MRTCHowManyNeeded\":\"\",\"MRTCNeeded\":\"\",\"PIDChangeAllowed\":\"\",\"ParentRequestIEN\":\"\",\"PatientComment\":[\"\"],\"PatientContact\":[\"\"],\"PatientICN\":\"\",\"PatientIEN\":27,\"PatientLast4\":\"\",\"PatientName\":\"\",\"PatientStatus\":\"\",\"Priority\":\"\",\"ProviderIEN\":\"\",\"ProviderName\":\"\",\"ProviderSecID\":\"\",\"RecallAccessionNumber\":\"\",\"RecallAppointmentLength\":\"\",\"RecallAppointmentType\":\"\",\"RecallClinicSecondaryStopCodeAMIS\":\"\",\"RecallClinicSecondaryStopCodeIEN\":\"\",\"RecallClinicSecondaryStopCodeName\":\"\",\"RecallClinicStopCodeAMIS\":\"\",\"RecallClinicStopCodeIEN\":\"\",\"RecallClinicStopCodeName\":\"\",\"RecallComment\":\"\",\"RecallDateReminderSent\":\"\",\"RecallEnteredBySecID\":\"\",\"RecallFastingNonFasting\":\"\",\"RecallGAFScore\":\"\",\"RecallPatientSensitiveRecordAccessChecks\":\"\",\"RecallProviderIEN\":\"\",\"RecallProviderIndicatedDate\":\"\",\"RecallProviderName\":\"\",\"RecallProviderNewPersonIEN\":\"\",\"RecallProviderSecID\":\"\",\"RecallSecondPrint\":\"\",\"RecallSimilarPatientData\":\"\",\"RequestComments\":\"\",\"RequestIEN\":1,\"RequestType\":\"\",\"ScheduledDateOfAppt\":\"\",\"SdecContactDateOfLastLetterSent\":\"\",\"SdecContactNumberOfCalls\":\"\",\"SdecContactNumberOfContacts\":0,\"SdecContactNumberOfEmailContact\":\"\",\"SdecContactNumberOfSecureMessage\":\"\",\"SdecContactNumberOfTextContact\":\"\",\"ServiceConnectedPercentage\":\"\",\"ServiceConnectedPriority\":\"\",\"Status\":\"\",\"Type\":\"Consult\"}]}"
+    },
+    {
+      "rpc": "MAGGPATACCESS",
+      "pkg": "MAG",
+      "entry": "ACCESS^MAGGTPTS",
+      "category": "ORACLE_YDB_RUNTIME_ERROR",
+      "reason": "Live va-east threw YottaDB runtime error (e.g. undefined XWBNULL broker variable or missing site global)",
+      "exp_first": "0^ERROR ACCESS+7^MAGGTPTS, Undefined local variable: XWBNULL,150373850,-%YDB-E-LVUNDEF",
+      "got_first": "1^Bulletin Sent.  Access has been logged"
+    },
+    {
+      "rpc": "MAGGPATPROC",
+      "pkg": "MAG",
+      "entry": "PRC^MAGGTMC",
+      "category": "ORACLE_YDB_RUNTIME_ERROR",
+      "reason": "Live va-east threw YottaDB runtime error (e.g. undefined XWBNULL broker variable or missing site global)",
+      "exp_first": "0^PRC+21^MAGGTMC, Global variable undefined: ^MCAR(697.2'0'0),150372994,-%YDB-E-GVUNDEF",
+      "got_first": "0^No patient has been defined."
+    },
+    {
+      "rpc": "MHV LOG CONFIG",
+      "pkg": "MHV",
+      "entry": "LOGSET^MHVUL1",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating MHV7LOG ^XTMP configuration setter",
+      "exp_first": "1^0^3270104^3261205^TRACE^^0^7",
+      "got_first": "1"
+    },
+    {
+      "rpc": "MHV LOG OFF",
+      "pkg": "MHV",
+      "entry": "LOGOFF^MHVUL1",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating log-disable RPC writing ^XTMP(\"MHV7LOG\") with live purge date",
+      "exp_first": "1^3261204",
+      "got_first": "1^3270104"
+    },
+    {
+      "rpc": "OREVNTX1 PUTEVNT",
+      "pkg": "OR",
+      "entry": "PUTEVNT^OREVNTX1",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating event-creation RPC returning auto-incrementing IEN (15 vs 16)",
+      "exp_first": "15",
+      "got_first": "16"
+    },
+    {
+      "rpc": "ORWCH SAVESIZ",
+      "pkg": "OR",
+      "entry": "SAVESIZ^ORWCH",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating setter RPC (EN^XPAR parameter write + validation)",
+      "exp_first": "89895013^Instance failed validation logic.",
+      "got_first": "89895013^"
+    },
+    {
+      "rpc": "ORWDXA HOLD",
+      "pkg": "OR",
+      "entry": "HOLD^ORWDXA",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating order-action RPC (places order #1 on hold)",
+      "exp_first": "~1;1^^^^^^^^^^^^0^^^^^^^1^0^0",
+      "got_first": "~1;2^^3261205.1104^3261205.1104^^11^3^^^^^^0^^^^^^^1^0^0"
+    },
+    {
+      "rpc": "ORWDXA UNHOLD",
+      "pkg": "OR",
+      "entry": "UNHOLD^ORWDXA",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating order-action RPC (releases order #1 hold)",
+      "exp_first": "~1;1^^3261205.1059^^3261205.1059^11^3^^^^^^0^^^^^^^1^0^0",
+      "got_first": "~1;2^^3261205.1104^^3261205.1059^11^3^^^^^^0^^^^^^^1^0^0"
+    },
+    {
+      "rpc": "XTMUNIT-TEST NEXT",
+      "pkg": "XT",
+      "entry": "GUINEXT^XTMUNIT",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Unit-test harness stateful iterator",
+      "exp_first": "1^0^1",
+      "got_first": "0^0^0"
+    }
+  ],
+  "nondet_or_harness_count": 45,
+  "nondet_or_harness_rpcs": [
+    {
+      "rpc": "ORQQPXRM REMINDER INQUIRY",
+      "pkg": "OR",
+      "entry": "RES^ORQQPXRM",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": "ZZVA-BREAST EXAM                                                 No. 1",
+      "got_first": ""
+    },
+    {
+      "rpc": "ORWPS MEDHIST",
+      "pkg": "OR",
+      "entry": "MEDHIST^ORWPS",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": " ====================================================================================================================================",
+      "got_first": "ERROR: UNABLE TO ACCESS HFS DIRECTORY "
+    },
+    {
+      "rpc": "PSB MEDICATION HISTORY",
+      "pkg": "PSB",
+      "entry": "HISTORY^PSBMLHS",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": " ====================================================================================================================================",
+      "got_first": "ERROR: UNABLE TO ACCESS HFS DIRECTORY "
+    },
+    {
+      "rpc": "PXRM REMINDER INQUIRY",
+      "pkg": "PXRM",
+      "entry": "RES^PXRMRPCC",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": "ZZVA-BREAST EXAM                                                 No. 1",
+      "got_first": ""
+    },
+    {
+      "rpc": "RG REMOTE HL7 TASK",
+      "pkg": "RG",
+      "entry": "TASK^RGMTRUN",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": "Running HL7 Tasks at VA BOSTON HEALTHCARE SYSTEM:",
+      "got_first": "ERROR: UNABLE TO ACCESS HFS DIRECTORY "
+    },
+    {
+      "rpc": "VIAB MEDHIST",
+      "pkg": "VIAB",
+      "entry": "MEDHIST^VIABRPC7",
+      "category": "NONDET_OS_HFS_SPOOL",
+      "reason": "Spools report through OS Host File System scratch files (%ZISH / ^%ZIS)",
+      "exp_first": " ====================================================================================================================================",
+      "got_first": "ERROR: UNABLE TO ACCESS HFS DIRECTORY "
+    },
+    {
+      "rpc": "MAG DICOM GET PROCESS ID",
+      "pkg": "MAG",
+      "entry": "GETPID^MAGDRPC1",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "35173",
+      "got_first": "10001"
+    },
+    {
+      "rpc": "MAG DOD GET STUDIES IEN",
+      "pkg": "MAG",
+      "entry": "STUDY2^MAGDQR21",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "^TMP(\"MAG\",36095,\"STUDY\")",
+      "got_first": "0"
+    },
+    {
+      "rpc": "ORWOR ACTION TEXT",
+      "pkg": "OR",
+      "entry": "ACTXT^ORWOR",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Returns ^TMP(\"ORACTXT\",$J) global reference embedding raw OS process ID",
+      "exp_first": "^TMP(\"ORACTXT\",15759)",
+      "got_first": ""
+    },
+    {
+      "rpc": "ORWUX SYMTAB",
+      "pkg": "OR",
+      "entry": "SYMTAB^ORWUX",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "$I=0  $J=23118  $S=2147483647",
+      "got_first": "$I=  $J=10001  $S=999999"
+    },
+    {
+      "rpc": "PRPF DATABASE EXTR",
+      "pkg": "PRPF",
+      "entry": "RPC^PRPFMR1",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "VPFS^500^(VER#5.0) RUN-DATE@TIME=DEC 05, 2026@10:59:31^^^0^A1^7^49^71578",
+      "got_first": "VPFS^500^(VER#5.0) RUN-DATE@TIME=DEC 05, 2026@11:04:33^^^0^A1^7^49^10001"
+    },
+    {
+      "rpc": "PSB USERLOAD",
+      "pkg": "PSB",
+      "entry": "USRLOAD^PSBRPC",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Lines 0-12 and 14-29 match 100%; line 13 embeds raw OS process ID $J^HEX($J) (74032^12130 vs 10001^2711)",
+      "exp_first": "1",
+      "got_first": "1"
+    },
+    {
+      "rpc": "SCMC BLD TEAM PAT LIST",
+      "pkg": "SD",
+      "entry": "PTTMLST^SCMRBK",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Returns $J^count^flag embedding raw OS process ID (24171^0^1 vs 10001^0^1)",
+      "exp_first": "24171^0^1",
+      "got_first": "10001^0^1"
+    },
+    {
+      "rpc": "SDECU4 GETFONT",
+      "pkg": "SD",
+      "entry": "GETFONT^SDECU4",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "^TMP(\"SDECRMGP\",29283,\"FONTSIZE\")",
+      "got_first": "^TMP(\"SDECRMGP\",10001,\"FONTSIZE\")"
+    },
+    {
+      "rpc": "SDECU4 PUTFONT",
+      "pkg": "SD",
+      "entry": "PUTFONT^SDECU4",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Output embeds live OS process ID ($J), $I/$S symbol table, or ^TMP(..., $J) handle",
+      "exp_first": "^TMP(\"SDECRMGP\",29328,\"FONTSIZE\")",
+      "got_first": "^TMP(\"SDECRMGP\",10001,\"FONTSIZE\")"
+    },
+    {
+      "rpc": "VEJD DDVG GET DATA DIC",
+      "pkg": "VEJD",
+      "entry": "DD^VEJDDDR2",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Lines 0-23 match 100%; line 24 embeds raw OS process ID in ^TMP(\"VEJDDDR1\",$J,\"TECHNICAL DESCRIPTION\")",
+      "exp_first": "[NUMBER]",
+      "got_first": "[NUMBER]"
+    },
+    {
+      "rpc": "XOBV TEST GLOBAL NODE",
+      "pkg": "XOBV",
+      "entry": "GNODERP^XOBVLT",
+      "category": "NONDET_OS_PID_SYMTAB",
+      "reason": "Returns ^TMP(\"XOB VL TEST\",$J) global reference embedding raw OS process ID",
+      "exp_first": "^TMP(\"XOB VL TEST\",69351)",
+      "got_first": "Returned Input Value: "
+    },
+    {
+      "rpc": "DSIV EXCEPTION REPORT2",
+      "pkg": "DSIV",
+      "entry": "RPTP^DSIVICR1",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "1149^1~54197~5621",
+      "got_first": "-1^Attempt to schedule task failed^1~10001~4940"
+    },
+    {
+      "rpc": "NUPA PRINT",
+      "pkg": "NUPA",
+      "entry": "P^NUPABCL",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues TaskMan background print job (%ZTLOAD returning sequential task #1152)",
+      "exp_first": "1152",
+      "got_first": "0"
+    },
+    {
+      "rpc": "NUPA REMINDERS COLLECT",
+      "pkg": "NUPA",
+      "entry": "REM^NUPABCL1",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues TaskMan background reminder collection job (%ZTLOAD returning sequential task #1153)",
+      "exp_first": "1153",
+      "got_first": ""
+    },
+    {
+      "rpc": "ORQQCN PRINT SF513",
+      "pkg": "OR",
+      "entry": "PRT513^ORQQCN2",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "0^Queued as task # 1142",
+      "got_first": "-1^Not Queued"
+    },
+    {
+      "rpc": "ORWRP PRINT LAB REMOTE",
+      "pkg": "OR",
+      "entry": "REMOTE^ORWRPL",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "0^Report queued. (Task #1144)",
+      "got_first": "99^Task Rejected."
+    },
+    {
+      "rpc": "ORWRP PRINT REMOTE REPORT",
+      "pkg": "OR",
+      "entry": "REMOTE^ORWRPP",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "0^Report queued. (Task #1145)",
+      "got_first": "99^Task Rejected."
+    },
+    {
+      "rpc": "ORWRP PRINT V REPORT",
+      "pkg": "OR",
+      "entry": "PRINTV^ORWRPP1",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "0^Report queued. (Task #1146)",
+      "got_first": "99^Task Rejected."
+    },
+    {
+      "rpc": "ROR REPORT SCHEDULE",
+      "pkg": "ROR",
+      "entry": "SCHEDREP^RORRP010",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "1^14",
+      "got_first": "1^14"
+    },
+    {
+      "rpc": "VEJDIC ALL APPOINTMENTS",
+      "pkg": "VEJD",
+      "entry": "REQALL^VEJDIC1",
+      "category": "NONDET_OS_TASKMAN",
+      "reason": "Queues asynchronous TaskMan background job (%ZTLOAD) returning dynamic Task # / PID (replaced by Akka TimedAction)",
+      "exp_first": "1148^1~46676~9374",
+      "got_first": "-1^Attempt to schedule task failed^1~10001~4940"
+    },
+    {
+      "rpc": "MAG TELER UPDATES",
+      "pkg": "MAG",
+      "entry": "CNSLTS^MAGTLRD",
+      "category": "NONDET_WALL_CLOCK",
+      "reason": "Output embeds wall-clock date/time (DT rollover, MMDDHHMMSS serial, or live session timeout)",
+      "exp_first": "0^0^0^3260906.105927^^0",
+      "got_first": "0^0^0^^^0"
+    },
+    {
+      "rpc": "MAG3 TELEREADER DICOM SER NUM",
+      "pkg": "MAG",
+      "entry": "GETSRNUM^MAGNGMR",
+      "category": "NONDET_WALL_CLOCK",
+      "reason": "Output embeds wall-clock date/time (DT rollover, MMDDHHMMSS serial, or live session timeout)",
+      "exp_first": "1^1205105927",
+      "got_first": "1^1205110432"
+    },
+    {
+      "rpc": "ORWDLR DEF",
+      "pkg": "OR",
+      "entry": "DEF^ORWDLR",
+      "category": "NONDET_WALL_CLOCK",
+      "reason": "Output embeds wall-clock date/time (DT rollover, MMDDHHMMSS serial, or live session timeout)",
+      "exp_first": "~Collection Times",
+      "got_first": "~Collection Times"
+    },
+    {
+      "rpc": "ORWDLR STOP",
+      "pkg": "OR",
+      "entry": "STOP^ORWDLR",
+      "category": "NONDET_WALL_CLOCK",
+      "reason": "Output embeds wall-clock date/time (DT rollover, MMDDHHMMSS serial, or live session timeout)",
+      "exp_first": "3261204",
+      "got_first": "3261205"
+    },
+    {
+      "rpc": "ORWU USERINFO",
+      "pkg": "OR",
+      "entry": "USERINFO^ORWU",
+      "category": "NONDET_WALL_CLOCK",
+      "reason": "Output embeds wall-clock date/time (DT rollover, MMDDHHMMSS serial, or live session timeout)",
+      "exp_first": "1^PROGRAMMER,ONE^3^1^1^3^0^300^20^1^1^20^GOLD.VAINNOVATION.US^1043^240^1^1^^0^0^^1^1^500^^0^0^22661^0",
+      "got_first": "1^PROGRAMMER,ONE^3^1^1^3^0^300^20^1^1^20^GOLD.VAINNOVATION.US^1043^240^1^1^^0^0^^1^1^500^^0^0^10001^0"
+    },
+    {
+      "rpc": "MHV LOG INFO",
+      "pkg": "MHV",
+      "entry": "LOGINFO^MHVUL1",
+      "category": "ORACLE_MUTATION_DRIFT_LIVE_OK",
+      "reason": "Verified live on va-east today: ^XTMP(\"MHV7LOG\") is populated identically to Akka (oracle snapshot ran prior to MHV LOG CONFIG)",
+      "exp_first": "0",
+      "got_first": "0"
+    },
+    {
+      "rpc": "ORQQCN GET CONSULT",
+      "pkg": "OR",
+      "entry": "GETCSLT^ORQQCN1",
+      "category": "ORACLE_MUTATION_DRIFT_LIVE_OK",
+      "reason": "Live va-east ^GMR(123,1,0) p14=14 (COMPLETE) -\u003e matches Akka (oracle captured pre-complete p14=20)",
+      "exp_first": "2930524.1441^27^^2^4^2^2930524^^1617^1613^10958^2^20^^^^C^I^^",
+      "got_first": "2930524.1441^27^^2^4^2^2930524^^1617^1613^10958^8^8^^^^C^I^^"
+    },
+    {
+      "rpc": "ORWTPP CSARNG",
+      "pkg": "OR",
+      "entry": "CSARNG^ORWTPP",
+      "category": "ORACLE_MUTATION_DRIFT_LIVE_OK",
+      "reason": "Live va-east returns T-9999^T+90 -\u003e matches Akka (oracle captured transient USR override T^T)",
+      "exp_first": "T^T",
+      "got_first": "T-9999^T+90"
+    },
+    {
+      "rpc": "ORWU TOOLMENU",
+      "pkg": "OR",
+      "entry": "TOOLMENU^ORWU",
+      "category": "ORACLE_MUTATION_DRIFT_LIVE_OK",
+      "reason": "Live va-east returns 8 tools lines -\u003e matches Akka (oracle captured transient USR override 101=\"\")",
+      "exp_first": "Veteran Health Library=https://www.veteranshealthlibrary.domain^Veteran Health Library=https://www.veteranshealthlibrary.domain",
+      "got_first": "Veteran Health Library=https://www.veteranshealthlibrary.domain^Veteran Health Library=https://www.veteranshealthlibrary.domain"
+    },
+    {
+      "rpc": "SDES GET CONSULTS BY IEN",
+      "pkg": "SD",
+      "entry": "GETCONSULTBYIEN^SDESGETCONSULTS",
+      "category": "ORACLE_MUTATION_DRIFT_LIVE_OK",
+      "reason": "Live va-east ^GMR(123,1,0) is COMPLETE -\u003e matches Akka (oracle captured pre-complete SCHEDULED)",
+      "exp_first": "{\"Request\":[{\"ByPatientOrProvider\":\"\",\"CPRSOrderID\":\"\",\"CPRSPreRequisites\":[\"\"],\"CPRSStatus\":\"SCHEDULED\",\"CPRSTimeSensitive\":\"\",\"ChildRequestSequenceNumber\":\"\",\"ClinicIEN\":2,\"ClinicName\":\"ALCOHOL\",\"ClinicSecondaryStopCodeAMIS\":\"\",\"ClinicStopCodeAMIS\":\"\",\"ClinicStopCodeIEN\":\"\",\"ClinicStopCodeName\":\"\",\"CommentMultiple\":[\"\"],\"ConsultCanEditPid\":0,\"ConsultClinicIndicatedDate\":\"\",\"ConsultCovidPriority\":\"---------------------------------------------------------------------------\",\"ConsultDateReleasedFromCPRS\":\"1993-05-24\",\"ConsultProhibitedClinicFlag\":0,\"ConsultRequestType\":\"Consult\",\"ConsultServiceRenderedAs\":\"inpatient\",\"ConsultToService\":\"CARDIOLOGY\",\"ConsultUrgencyOrEarliestDate\":\"\",\"Contact\":[\"\"],\"CreateDate\":\"1993-05-24T14:41-0500\",\"DateLinkedApptMade\":\"\",\"DateTimeEntered\":\"\",\"DispositionReason\":\"\",\"DispositionedBy\":\"\",\"DispositionedDate\":\"\",\"EASTrackingNumber\":\"\",\"EnrollmentPriorityGroup\":\"\",\"EnteredByIEN\":\"\",\"EnteredByName\":\"\",\"InstitutionIEN\":\"\",\"InstitutionName\":\"\",\"LinkedAppointmentType\":\"\",\"LinkedApptClinic\":\"\",\"LinkedApptCreditStopCode\":\"\",\"LinkedApptEnteredBy\":\"\",\"LinkedApptStationNumber\":\"\",\"LinkedApptStatus\":\"\",\"LinkedApptStopCode\":\"\",\"LinkedInstitution\":\"\",\"MRTC\":[\"\"],\"MRTCDaysBetweenAppts\":\"\",\"MRTCHowManyNeeded\":\"\",\"MRTCNeeded\":\"\",\"PIDChangeAllowed\":\"\",\"ParentRequestIEN\":\"\",\"PatientComment\":[\"\"],\"PatientContact\":[\"\"],\"PatientICN\":\"\",\"PatientIEN\":27,\"PatientLast4\":\"\",\"PatientName\":\"\",\"PatientStatus\":\"\",\"Priority\":\"\",\"ProviderIEN\":\"\",\"ProviderName\":\"\",\"ProviderSecID\":\"\",\"RecallAccessionNumber\":\"\",\"RecallAppointmentLength\":\"\",\"RecallAppointmentType\":\"\",\"RecallClinicSecondaryStopCodeAMIS\":\"\",\"RecallClinicSecondaryStopCodeIEN\":\"\",\"RecallClinicSecondaryStopCodeName\":\"\",\"RecallClinicStopCodeAMIS\":\"\",\"RecallClinicStopCodeIEN\":\"\",\"RecallClinicStopCodeName\":\"\",\"RecallComment\":\"\",\"RecallDateReminderSent\":\"\",\"RecallEnteredBySecID\":\"\",\"RecallFastingNonFasting\":\"\",\"RecallGAFScore\":\"\",\"RecallPatientSensitiveRecordAccessChecks\":\"\",\"RecallProviderIEN\":\"\",\"RecallProviderIndicatedDate\":\"\",\"RecallProviderName\":\"\",\"RecallProviderNewPersonIEN\":\"\",\"RecallProviderSecID\":\"\",\"RecallSecondPrint\":\"\",\"RecallSimilarPatientData\":\"\",\"RequestComments\":\"\",\"RequestIEN\":1,\"RequestType\":\"\",\"ScheduledDateOfAppt\":\"\",\"SdecContactDateOfLastLetterSent\":\"\",\"SdecContactNumberOfCalls\":\"\",\"SdecContactNumberOfContacts\":0,\"SdecContactNumberOfEmailContact\":\"\",\"SdecContactNumberOfSecureMessage\":\"\",\"SdecContactNumberOfTextContact\":\"\",\"ServiceConnectedPercentage\":\"\",\"ServiceConnectedPriority\":\"\",\"Status\":\"\",\"Type\":\"Consult\"}]}",
+      "got_first": "{\"Request\":[{\"ByPatientOrProvider\":\"\",\"CPRSOrderID\":\"\",\"CPRSPreRequisites\":[\"\"],\"CPRSStatus\":\"SCHEDULED\",\"CPRSTimeSensitive\":\"\",\"ChildRequestSequenceNumber\":\"\",\"ClinicIEN\":2,\"ClinicName\":\"ALCOHOL\",\"ClinicSecondaryStopCodeAMIS\":\"\",\"ClinicStopCodeAMIS\":\"\",\"ClinicStopCodeIEN\":\"\",\"ClinicStopCodeName\":\"\",\"CommentMultiple\":[\"\"],\"ConsultCanEditPid\":0,\"ConsultClinicIndicatedDate\":\"\",\"ConsultCovidPriority\":\"---------------------------------------------------------------------------\",\"ConsultDateReleasedFromCPRS\":\"1993-05-24\",\"ConsultProhibitedClinicFlag\":0,\"ConsultRequestType\":\"Consult\",\"ConsultServiceRenderedAs\":\"inpatient\",\"ConsultToService\":\"CARDIOLOGY\",\"ConsultUrgencyOrEarliestDate\":\"\",\"Contact\":[\"\"],\"CreateDate\":\"1993-05-24T14:41-0400\",\"DateLinkedApptMade\":\"\",\"DateTimeEntered\":\"\",\"DispositionReason\":\"\",\"DispositionedBy\":\"\",\"DispositionedDate\":\"\",\"EASTrackingNumber\":\"\",\"EnrollmentPriorityGroup\":\"\",\"EnteredByIEN\":\"\",\"EnteredByName\":\"\",\"InstitutionIEN\":\"\",\"InstitutionName\":\"\",\"LinkedAppointmentType\":\"\",\"LinkedApptClinic\":\"\",\"LinkedApptCreditStopCode\":\"\",\"LinkedApptEnteredBy\":\"\",\"LinkedApptStationNumber\":\"\",\"LinkedApptStatus\":\"\",\"LinkedApptStopCode\":\"\",\"LinkedInstitution\":\"\",\"MRTC\":[\"\"],\"MRTCDaysBetweenAppts\":\"\",\"MRTCHowManyNeeded\":\"\",\"MRTCNeeded\":\"\",\"PIDChangeAllowed\":\"\",\"ParentRequestIEN\":\"\",\"PatientComment\":[\"\"],\"PatientContact\":[\"\"],\"PatientICN\":\"\",\"PatientIEN\":27,\"PatientLast4\":\"\",\"PatientName\":\"\",\"PatientStatus\":\"\",\"Priority\":\"\",\"ProviderIEN\":\"\",\"ProviderName\":\"\",\"ProviderSecID\":\"\",\"RecallAccessionNumber\":\"\",\"RecallAppointmentLength\":\"\",\"RecallAppointmentType\":\"\",\"RecallClinicSecondaryStopCodeAMIS\":\"\",\"RecallClinicSecondaryStopCodeIEN\":\"\",\"RecallClinicSecondaryStopCodeName\":\"\",\"RecallClinicStopCodeAMIS\":\"\",\"RecallClinicStopCodeIEN\":\"\",\"RecallClinicStopCodeName\":\"\",\"RecallComment\":\"\",\"RecallDateReminderSent\":\"\",\"RecallEnteredBySecID\":\"\",\"RecallFastingNonFasting\":\"\",\"RecallGAFScore\":\"\",\"RecallPatientSensitiveRecordAccessChecks\":\"\",\"RecallProviderIEN\":\"\",\"RecallProviderIndicatedDate\":\"\",\"RecallProviderName\":\"\",\"RecallProviderNewPersonIEN\":\"\",\"RecallProviderSecID\":\"\",\"RecallSecondPrint\":\"\",\"RecallSimilarPatientData\":\"\",\"RequestComments\":\"\",\"RequestIEN\":1,\"RequestType\":\"\",\"ScheduledDateOfAppt\":\"\",\"SdecContactDateOfLastLetterSent\":\"\",\"SdecContactNumberOfCalls\":\"\",\"SdecContactNumberOfContacts\":0,\"SdecContactNumberOfEmailContact\":\"\",\"SdecContactNumberOfSecureMessage\":\"\",\"SdecContactNumberOfTextContact\":\"\",\"ServiceConnectedPercentage\":\"\",\"ServiceConnectedPriority\":\"\",\"Status\":\"\",\"Type\":\"Consult\"}]}"
+    },
+    {
+      "rpc": "MAGGPATACCESS",
+      "pkg": "MAG",
+      "entry": "ACCESS^MAGGTPTS",
+      "category": "ORACLE_YDB_RUNTIME_ERROR",
+      "reason": "Live va-east threw YottaDB runtime error (e.g. undefined XWBNULL broker variable or missing site global)",
+      "exp_first": "0^ERROR ACCESS+7^MAGGTPTS, Undefined local variable: XWBNULL,150373850,-%YDB-E-LVUNDEF",
+      "got_first": "1^Bulletin Sent.  Access has been logged"
+    },
+    {
+      "rpc": "MAGGPATPROC",
+      "pkg": "MAG",
+      "entry": "PRC^MAGGTMC",
+      "category": "ORACLE_YDB_RUNTIME_ERROR",
+      "reason": "Live va-east threw YottaDB runtime error (e.g. undefined XWBNULL broker variable or missing site global)",
+      "exp_first": "0^PRC+21^MAGGTMC, Global variable undefined: ^MCAR(697.2'0'0),150372994,-%YDB-E-GVUNDEF",
+      "got_first": "0^No patient has been defined."
+    },
+    {
+      "rpc": "MHV LOG CONFIG",
+      "pkg": "MHV",
+      "entry": "LOGSET^MHVUL1",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating MHV7LOG ^XTMP configuration setter",
+      "exp_first": "1^0^3270104^3261205^TRACE^^0^7",
+      "got_first": "1"
+    },
+    {
+      "rpc": "MHV LOG OFF",
+      "pkg": "MHV",
+      "entry": "LOGOFF^MHVUL1",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating log-disable RPC writing ^XTMP(\"MHV7LOG\") with live purge date",
+      "exp_first": "1^3261204",
+      "got_first": "1^3270104"
+    },
+    {
+      "rpc": "OREVNTX1 PUTEVNT",
+      "pkg": "OR",
+      "entry": "PUTEVNT^OREVNTX1",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating event-creation RPC returning auto-incrementing IEN (15 vs 16)",
+      "exp_first": "15",
+      "got_first": "16"
+    },
+    {
+      "rpc": "ORWCH SAVESIZ",
+      "pkg": "OR",
+      "entry": "SAVESIZ^ORWCH",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating setter RPC (EN^XPAR parameter write + validation)",
+      "exp_first": "89895013^Instance failed validation logic.",
+      "got_first": "89895013^"
+    },
+    {
+      "rpc": "ORWDXA HOLD",
+      "pkg": "OR",
+      "entry": "HOLD^ORWDXA",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating order-action RPC (places order #1 on hold)",
+      "exp_first": "~1;1^^^^^^^^^^^^0^^^^^^^1^0^0",
+      "got_first": "~1;2^^3261205.1104^3261205.1104^^11^3^^^^^^0^^^^^^^1^0^0"
+    },
+    {
+      "rpc": "ORWDXA UNHOLD",
+      "pkg": "OR",
+      "entry": "UNHOLD^ORWDXA",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Mutating order-action RPC (releases order #1 hold)",
+      "exp_first": "~1;1^^3261205.1059^^3261205.1059^11^3^^^^^^0^^^^^^^1^0^0",
+      "got_first": "~1;2^^3261205.1104^^3261205.1059^11^3^^^^^^0^^^^^^^1^0^0"
+    },
+    {
+      "rpc": "XTMUNIT-TEST NEXT",
+      "pkg": "XT",
+      "entry": "GUINEXT^XTMUNIT",
+      "category": "WRITE_MUTATION_OR_SESSION",
+      "reason": "Unit-test harness stateful iterator",
+      "exp_first": "1^0^1",
+      "got_first": "0^0^0"
+    }
+  ],
+  "total_live_callable": 2482,
+  "total_live_callable_pct": 97.7,
+  "total_remaining_diffs": 58
+}

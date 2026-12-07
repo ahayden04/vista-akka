@@ -1,0 +1,19 @@
+# Audited VistA Sandbox Base Image (YottaDB r2.06 + FOIA VistA 202609)
+# Hardened: sshd & ydbgui disabled, deterministic patient purge & synthetic seeding
+FROM docker.io/worldvista/vehu:202609
+
+LABEL org.opencontainers.image.title="vista-akka-base" \
+      org.opencontainers.image.description="Audited multi-hospital VistA ground-truth oracle base"
+
+RUN mkdir -p /opt/vista-akka/seeds /tmp/extract && chown -R vehu:vehu /tmp/extract
+
+COPY mumps/ZVISTAEXT.m /home/vehu/p/ZVISTAEXT.m
+COPY mumps/ZVISTASEED.m /home/vehu/p/ZVISTASEED.m
+COPY seeds/ /opt/vista-akka/seeds/
+COPY start-audited.sh /opt/vista-akka/start-audited.sh
+
+RUN chown vehu:vehu /home/vehu/p/ZVISTAEXT.m /home/vehu/p/ZVISTASEED.m && \
+    chmod +x /opt/vista-akka/start-audited.sh
+
+EXPOSE 9430 5001 8001 9080
+ENTRYPOINT ["/opt/vista-akka/start-audited.sh"]

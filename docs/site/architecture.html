@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Architecture — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="index.html">Overview</a><a href="pitch.html">Executive Brief</a><a href="demo.html">Live Workbench</a><a class="active" href="architecture.html">Architecture</a><a href="oracle.html">VistA + RPMS Oracle</a><a href="packages.html">Package Graph (469)</a><a href="factory.html">Migration Factory</a><a href="akka-specify.html">Akka Specify Report</a><a href="rpms.html">IHS RPMS Federation</a><a href="changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<h1>Architecture &amp; Strangler-Fig Design</h1>
+<p class="subtitle">Zero-big-bang incremental modernization combining live YottaDB/MUMPS facilities, a static Go Strangler Proxy &amp; wire adapter, Akka SDK 3.7.3 Event Sourced Entities, and sovereign Local LLM inference.</p>
+<h2 id="strangler">Strangler-Fig Traffic Lifecycle</h2>
+<pre>
+                           ┌── LEGACY         ──▶ VistA / RPMS on vista-node (baseline)
+                           │
+Client / Workbench / API ──┼── SHADOW         ──▶ VistA (authoritative) + Akka on akka-node (shadow)
+  (Go Strangler Proxy)     │                      ──▶ Canonical Diff Engine (28/28 0-diff proof)
+                           │
+                           ├── CUTOVER        ──▶ Akka SDK 3.7.3 (system of record, MUMPS=0 capable)
+                           │                      + Production PostgreSQL 17.12 R2DBC EventSourcedEntity Journal
+                           │                        (synchronous_commit=on, fsync=on, 0ms-barrier SIGKILL verified)
+                           │
+                           └── ROLLBACK_FENCE ──▶ POST /api/modes/{pkg}/rollback (STRANGLER_OPERATOR JWT)
+                                                  Pauses cutover writes → idempotent replay to YottaDB
+                                                  (^GMR(120.8)/^GMR(120.5)/^OR(100) + xrefs) → 0-diff SHADOW</pre>
+<h2>Emergency Rollback &amp; Formal Verification Architecture</h2>
+<div class="two-col">
+  <div class="card">
+    <h3>Fenced Rollback Drill (<code>3/3 PASS</code>)</h3>
+    <p class="meta">Proves <code>CUTOVER → ROLLBACK_FENCE → SHADOW</code> drains Akka-only writes back to live <code>va-east</code> YottaDB with <strong>0 data loss</strong> and <strong>0 duplicates</strong> on repeated replay (RBAC: unauth <code>401</code>, clinician <code>403</code>).</p>
+    <table><thead><tr><th>Pkg</th><th>Akka Write</th><th>Replay → 2×</th><th>Live YottaDB Global + Xref</th><th>Result</th></tr></thead><tbody><tr><td><code>GMRA</code></td><td><code>IEN 9811</code></td><td><code>1 → 0 dup</code></td><td><code>ALG|CODEINE PHOSPHATE|B=1|C=1</code></td><td><code>492ms</code> <span class="badge b-done">PASS</span></td></tr><tr><td><code>GMRV</code></td><td><code>IEN 9812</code></td><td><code>1 → 0 dup</code></td><td><code>VIT|PULSE OXIMETRY=99|C=1</code></td><td><code>352ms</code> <span class="badge b-done">PASS</span></td></tr><tr><td><code>OR</code></td><td><code>IEN 9813</code></td><td><code>1 → 0 dup</code></td><td><code>ORD|PULSE OXIMETRY MONITORING Q4H|C=1</code></td><td><code>434ms</code> <span class="badge b-done">PASS</span></td></tr></tbody></table>
+  </div>
+  <div class="card">
+    <h3>TLA+ TLC &amp; Lean 4 Proofs (<code>formal/</code>)</h3>
+    <p class="meta"><strong>TLA+ (<code>StranglerCutover.tla</code>):</strong> 132 distinct states, 0 errors on fenced protocol; unfenced bug config caught <code>NoLostCommittedWrite</code> in 5 states.<br><strong>Lean 4 (<code>VistaAkkaSafety.lean</code>):</strong> 4 machine-checked theorems (0 sorry, 0 axioms) wired into <code>scripts/verify-all.sh</code>.</p>
+    <table><thead><tr><th>Theorem</th><th>Verified Invariant</th><th>Status</th></tr></thead><tbody><tr><td><code>fenced_cutover_and_rollback_preserves_writes</code></td><td>Every committed clinician write across LEGACY, SHADOW, CUTOVER, and fenced ROLLBACK_FENCE drain is preserved in the active authoritative store with zero data loss.</td><td><span class="badge b-done">PROVED</span></td></tr><tr><td><code>cross_agency_allergy_safety_monotonic</code></td><td>Once a severe drug-class allergy is recorded at any federated agency (va-east, va-west, va-south, ihs-navajo) and linked via MPI reconciliation, no subsequent chart growth can ever allow a contraindicated order (plus corollary cross_agency_warfarin_nsaid_monotonic).</td><td><span class="badge b-done">PROVED</span></td></tr><tr><td><code>phi_guardrail_blocks_raw_ssn</code></td><td>Any prompt containing an unmasked 9-digit SSN (dashed DDD-DD-DDDD or bare DDDDDDDDD) anywhere in the input is deterministically rejected fail-closed before model invocation.</td><td><span class="badge b-done">PROVED</span></td></tr><tr><td><code>self_shrinking_graduation_sound</code></td><td>Graduating a 0-diff-certified RPC from Tier 2 (AkkaMumpsTailRuntime) to Tier 1 (IdiomaticAkka) preserves exact input-output equivalence while strictly decreasing Tier-2 shim surface area.</td><td><span class="badge b-done">PROVED</span></td></tr></tbody></table>
+  </div>
+</div>
+<h2>Deployed Akka SDK 3.7.3 Component Inventory</h2>
+<table>
+  <thead><tr><th>Component Type</th><th>Count</th><th>Deployed Components</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Event Sourced Entities</strong></td><td><code>12 live + 348 estate</code></td><td>Live on <code>akka-node</code>: <code>PatientChartEntity</code> (with native standalone clinical writes), <code>VistaPackageEntity</code>, <code>SafetyAlertEntity</code>, <code>HipaaAuditLogEntity</code>, + 8 deep Wave 2 entities (<code>SD</code>, <code>RA</code>, <code>GMRC</code>, <code>MAG</code>, <code>IB</code>, <code>RMPR</code>, <code>SRO</code>, <code>PX/AUPN</code>); plus 348 compiled Wave 2+ entities in <code>akka-vista-estate/</code> (1,308/1,308 estate JUnit 5 tests on <code>build-node</code>)</td></tr>
+    <tr><td><strong>Views</strong></td><td><code>5</code></td><td><code>PatientIndexView</code>, <code>MpiWorkflowsView</code>, <code>SafetyAlertsView</code>, <code>VistaPackageView</code>, <code>HipaaAuditView</code> (production PostgreSQL 17.12 R2DBC tables on <code>akka-node:5432</code>)</td></tr>
+    <tr><td><strong>Workflows &amp; Timers</strong></td><td><code>2</code></td><td><code>MpiReconciliationWorkflow</code> (durable human-in-the-loop duplicate merge with compensation) + <code>TaskManReplacementTimedAction</code> (replaces VistA TaskMan <code>ZTM</code>)</td></tr>
+    <tr><td><strong>Consumers</strong></td><td><code>1</code></td><td><code>SafetyAlertConsumer</code> (reactive cross-site clinical safety auditing)</td></tr>
+    <tr><td><strong>Agents, Guardrails &amp; MCP</strong></td><td><code>4</code></td><td><code>ClinicalSafetyAgent</code> (sovereign Local LLM DeepSeek-V4.1-Flash), runtime-enforced fail-closed <code>PhiModelInputGuardrail</code> (<code>ModelCallGuardrail</code>) &amp; <code>ClinicalGroundingResponseGuardrail</code> (<code>AgentResponseGuardrail</code>), + <code>VistaClinicalMcpEndpoint</code> (<code>/mcp</code>)</td></tr>
+    <tr><td><strong>HTTP Endpoints</strong></td><td><code>5</code></td><td><code>ClinicalStranglerEndpoint</code>, <code>MpiAndSafetyEndpoint</code>, <code>Wave2ClinicalEndpoint</code>, <code>FhirR4Endpoint</code>, <code>RpcShadowEndpoint</code></td></tr>
+  </tbody>
+</table>
+<h2>Language Boundaries</h2>
+<table>
+  <thead><tr><th>Layer</th><th>Language</th><th>Host</th></tr></thead>
+  <tbody>
+    <tr><td>Modernized EHR Services (<code>akka-vista/</code>)</td><td>Java 21 LTS + Akka SDK 3.7.3</td><td><code>akka-node</code> / <code>build-node</code></td></tr>
+    <tr><td>Strangler Proxy, [XWB]/HL7 Adapter, Graph Extractor, Factory, DocGen</td><td>Go 1.24+ (static Linux x86_64 binaries)</td><td><code>vista-node</code> / Mac</td></tr>
+    <tr><td>Live Workbench &amp; 469-Package Interactive Graph (<code>ui/</code>)</td><td>TypeScript (Bun bundle, zero runtime deps)</td><td>Served via <code>vista-node:8095/docs/</code></td></tr>
+    <tr><td>Introspection &amp; Deterministic Seeding Hooks (<code>oracle/mumps/</code>)</td><td>MUMPS (YottaDB r2.06)</td><td><code>vista-node</code> containers</td></tr>
+    <tr><td>Machine-Checked Protocol &amp; Safety Proofs (<code>formal/</code>)</td><td>TLA+ (TLC 2.19) &amp; Lean 4.36.0</td><td><code>scripts/verify-all.sh</code> / Mac</td></tr>
+  </tbody>
+</table>
+<h2>Enclave Compute Allocation</h2>
+<table><thead><tr><th>Host</th><th>Role &amp; Isolation</th><th>Status</th></tr></thead><tbody><tr><td><strong><code>llm-node</code></strong><br><span class="meta">Private Lab LAN · aarch64</span></td><td>Dedicated LLM Inference — DeepSeek-V4.1-Flash NVFP4 (:30000, verified 348/348 Wave 2+ packages in 95.6s + powers Sovereign Akka Clinical Agent)<br><span class="meta">Dedicated GPU 1 (Local GPU Inference Node); GPU 0 strictly isolated for co-tenant inference</span></td><td><span class="badge b-ready">ready</span></td></tr><tr><td><strong><code>vista-node</code></strong><br><span class="meta">Private Lab LAN · x86_64</span></td><td>Audited 4-Facility VA VistA + IHS RPMS Sandbox (va-east, va-west, va-south, ihs-navajo) + Go Strangler Proxy &amp; [XWB]/HL7 Wire Adapter (:8095)<br><span class="meta">CPU/Podman/Go only; host GPU strictly isolated for co-tenant workloads</span></td><td><span class="badge b-ready">ready</span></td></tr><tr><td><strong><code>akka-node</code></strong><br><span class="meta">Private Lab LAN · x86_64</span></td><td>Modernized Akka SDK 3.7.3 Runtime (:9000) — 11 Event Sourced Entities, 4 Views, 1 Workflow, 1 Closed-Loop Consumer, 1 TimedAction, 1 Sovereign Agent, 2 Guardrails, 5 HTTP/FHIR/RPC Endpoints (4,340 live RPCs), 1 MCP Endpoint<br><span class="meta">CPU/JVM only; host GPU strictly isolated for co-tenant workloads</span></td><td><span class="badge b-ready">ready</span></td></tr><tr><td><strong><code>build-node</code></strong><br><span class="meta">Private Lab LAN · x86_64</span></td><td>Parallel Maven Build &amp; Test Farm (Akka resolver token synced)<br><span class="meta">User-local JDK 21 &amp; Maven 3.9.9; isolated from co-tenant lab services</span></td><td><span class="badge b-ready">ready</span></td></tr><tr><td><strong><code>control-node</code></strong><br><span class="meta">LAN Trusted · arm64</span></td><td>Git Repo, Encrypted SSH Mesh, Akka Specify Dogfooding (--agent agy), Editorial HTML Docs &amp; Live Workbench Browser<br><span class="meta">Zero heavy containers running locally</span></td><td><span class="badge b-ready">ready</span></td></tr></tbody></table>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

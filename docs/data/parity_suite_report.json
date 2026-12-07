@@ -1,0 +1,200 @@
+{
+  "checks": [
+    {
+      "category": "WIRE_PROTOCOL",
+      "name": "va-east (Station 500) [XWB]+HL7",
+      "passed": true,
+      "detail": "XWB=\"accept\" (22.3ms) HL7=true (0.05ms)"
+    },
+    {
+      "category": "WIRE_PROTOCOL",
+      "name": "va-west (Station 501) [XWB]+HL7",
+      "passed": true,
+      "detail": "XWB=\"accept\" (11.6ms) HL7=true (0.06ms)"
+    },
+    {
+      "category": "WIRE_PROTOCOL",
+      "name": "va-south (Station 502) [XWB]+HL7",
+      "passed": true,
+      "detail": "XWB=\"accept\" (9.9ms) HL7=true (0.05ms)"
+    },
+    {
+      "category": "WIRE_PROTOCOL",
+      "name": "ihs-navajo (Station 600) [XWB]+HL7",
+      "passed": true,
+      "detail": "XWB=\"accept\" (9.1ms) HL7=true (0.05ms)"
+    },
+    {
+      "category": "XWB_TCP_PROXY",
+      "name": "Binary [XWB] TCP Proxy :9435 -\u003e Akka RPC",
+      "passed": true,
+      "detail": "TCPConnect=accept, [XWB] OR GET COMBAT VET(101)=\"NOTCV\""
+    },
+    {
+      "category": "MUMPS_ORACLE",
+      "name": "MUMPS ^DPT(\"BS5\",\"V0101\") \u0026 ^DPT(\"SSN\") lookup",
+      "passed": true,
+      "detail": "out=\"101|101\""
+    },
+    {
+      "category": "MUMPS_ORACLE",
+      "name": "MUMPS ^GMR(120.8,\"B\",201) Penicillin allergy index",
+      "passed": true,
+      "detail": "out=\"3001|PENICILLIN\""
+    },
+    {
+      "category": "MUMPS_ORACLE",
+      "name": "MUMPS ^OR(100,\"C\",\"316;DPT(\") Begay Bactrim order",
+      "passed": true,
+      "detail": "out=\"3162|TRIMETHOPRIM-SULFAMETHOXAZOLE DS (BACTRIM) - SKIN INFECTION\""
+    },
+    {
+      "category": "MUMPS_ORACLE",
+      "name": "IHS RPMS ^AUPNPAT / ^AUPNVSIT / ^AUPNPROB live globals",
+      "passed": true,
+      "detail": "out=\"600|PCC|E11.9\""
+    },
+    {
+      "category": "SHADOW_PARITY",
+      "name": "DG (patients) across 4 VA+IHS sites",
+      "passed": true,
+      "detail": "4/4 facilities 0-diff verified"
+    },
+    {
+      "category": "SHADOW_PARITY",
+      "name": "GMRA (allergies) across 4 VA+IHS sites",
+      "passed": true,
+      "detail": "4/4 facilities 0-diff verified"
+    },
+    {
+      "category": "SHADOW_PARITY",
+      "name": "GMRV (vitals) across 4 VA+IHS sites",
+      "passed": true,
+      "detail": "4/4 facilities 0-diff verified"
+    },
+    {
+      "category": "SHADOW_PARITY",
+      "name": "PSO (medications) across 4 VA+IHS sites",
+      "passed": true,
+      "detail": "4/4 facilities 0-diff verified"
+    },
+    {
+      "category": "SHADOW_PARITY",
+      "name": "LR (labs) across 4 VA+IHS sites",
+      "passed": true,
+      "detail": "4/4 facilities 0-diff verified"
+    },
+    {
+      "category": "SHADOW_PARITY",
+      "name": "OR (orders) across 4 VA+IHS sites",
+      "passed": true,
+      "detail": "4/4 facilities 0-diff verified"
+    },
+    {
+      "category": "SHADOW_PARITY",
+      "name": "TIU (notes) across 4 VA+IHS sites",
+      "passed": true,
+      "detail": "4/4 facilities 0-diff verified"
+    },
+    {
+      "category": "NEGATIVE_PARITY",
+      "name": "Invalid DFN 999999 returns [] with 0-diff",
+      "passed": true,
+      "detail": "http=200 matched=true len=0"
+    },
+    {
+      "category": "NEGATIVE_PARITY",
+      "name": "Unknown facility returns HTTP 404",
+      "passed": true,
+      "detail": "http=404"
+    },
+    {
+      "category": "HIPAA_JWT_RBAC",
+      "name": "Unauthenticated clinical write -\u003e HTTP 401",
+      "passed": true,
+      "detail": "http=401"
+    },
+    {
+      "category": "HIPAA_JWT_RBAC",
+      "name": "MPI_STEWARD clinical write -\u003e HTTP 403",
+      "passed": true,
+      "detail": "http=403"
+    },
+    {
+      "category": "HIPAA_JWT_RBAC",
+      "name": "CLINICIAN strangler cutover -\u003e HTTP 403",
+      "passed": true,
+      "detail": "http=403"
+    },
+    {
+      "category": "HL7_FHIR_R4",
+      "name": "FHIR R4 Patient/Allergy/Observation/MedReq",
+      "passed": true,
+      "detail": "Patient=200 Allergy=200 Obs=200 MedReq=200"
+    },
+    {
+      "category": "MCP_JSONRPC_2_0",
+      "name": "Live /mcp initialize + tools/list + tools/call",
+      "passed": true,
+      "detail": "init=200 list=200 call=200"
+    },
+    {
+      "category": "AKKA_GUARDRAIL",
+      "name": "PhiModelInputGuardrail blocks raw 9-digit SSN",
+      "passed": true,
+      "detail": "http=200 blocked=true"
+    },
+    {
+      "category": "REACTIVE_EDA",
+      "name": "Durable SafetyAlertsView Inbox endpoint",
+      "passed": true,
+      "detail": "http=200 len=6412"
+    },
+    {
+      "category": "AKKA_TIMEDACTION",
+      "name": "TaskManReplacementTimedAction schedules timer",
+      "passed": true,
+      "detail": "{\"replaces\":\"VistA TaskMan (ZTM)\",\"status\":\"SCHEDULED\",\"triggerId\":\"sweep-95ae95e1\"}"
+    },
+    {
+      "category": "CLINICAL_SAFETY",
+      "name": "Elena VA-East Amoxicillin vs VA-West Penicillin",
+      "passed": true,
+      "detail": "citation=va-west Station 501 ^GMR(120.8,3001)"
+    },
+    {
+      "category": "CLINICAL_SAFETY",
+      "name": "Begay VA-South Bactrim vs IHS RPMS Sulfa SJS",
+      "passed": true,
+      "detail": "citation=ihs-navajo Station 600 ^GMR(120.8,4001)"
+    },
+    {
+      "category": "CLINICAL_SAFETY",
+      "name": "Marcus VA-South Ibuprofen vs VA-West Warfarin",
+      "passed": true,
+      "detail": "citation=va-west Station 501 ^PSRX(6002)"
+    },
+    {
+      "category": "OIDC_RS256_JWKS",
+      "name": "RFC 7517 /api/auth/jwks + asymmetric RS256 issuance",
+      "passed": true,
+      "detail": "jwks=200 rs256_token=200 alg=RS256"
+    },
+    {
+      "category": "HIPAA_AUDIT_LEDGER",
+      "name": "45 CFR 164.312(b) /api/audit/events RBAC (401/403/200 RS256)",
+      "passed": true,
+      "detail": "unauth=401 clin=403 op_rs256=200"
+    },
+    {
+      "category": "PROMETHEUS_METRICS",
+      "name": "Live /metrics exposition with non-zero SHADOW \u0026 [XWB] counters",
+      "passed": true,
+      "detail": "http=200 bytes=4001"
+    }
+  ],
+  "generated_at": "2026-12-05T13:16:45Z",
+  "pass_rate": "100.0%",
+  "passed": 32,
+  "total": 32
+}

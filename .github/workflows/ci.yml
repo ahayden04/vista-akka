@@ -1,0 +1,138 @@
+name: CI — Security, Formal Proofs & Release Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  go-security-and-tests:
+    name: Go Vet & Security Unit Tests (RCE / Heredoc / RS256 / Prometheus)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Go vet
+        run: go vet ./...
+      - name: Go unit & security regression tests
+        run: go test -v -race ./cmd/strangler-proxy ./internal/vista
+      - name: Build static Go binaries
+        run: |
+          go build -o /tmp/strangler-proxy ./cmd/strangler-proxy
+          go build -o /tmp/parity-suite ./cmd/parity-suite
+          go build -o /tmp/rollback-drill ./cmd/rollback-drill
+          go build -o /tmp/docgen ./cmd/docgen
+
+  lean4-formal-proofs:
+    name: Lean 4 Machine-Checked Theorems (0 sorry, 0 axioms)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4 proofs & verify zero sorry/axioms
+        working-directory: formal
+        run: |
+          lake build
+          ! grep -E '\b(sorry|axiom)\b' VistaAkkaSafety.lean
+
+  tlaplus-tlc-model-check:
+    name: TLA+ TLC2 Model Check (Fenced PASS + Unfenced Bug Caught)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Download TLA+ TLC2 (tla2tools.jar)
+        run: |
+          curl -fsSL -o /tmp/tla2tools.jar \
+            https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+      - name: Verify fenced StranglerCutover (0 errors) & negative-control unfenced bug
+        working-directory: formal
+        run: |
+          java -XX:+UseParallelGC -cp /tmp/tla2tools.jar tlc2.TLC \
+            -workers auto -deadlock -cleanup -config StranglerCutover.cfg StranglerCutover.tla
+          set +e
+          java -XX:+UseParallelGC -cp /tmp/tla2tools.jar tlc2.TLC \
+            -workers auto -deadlock -cleanup -config StranglerCutover_UnfencedBug.cfg StranglerCutover.tla \
+            > /tmp/tlc_unfenced.log 2>&1
+          RC=$?
+          set -e
+          cat /tmp/tlc_unfenced.log
+          test "$RC" -eq 12
+          grep -q "Invariant NoLostCommittedWrite is violated" /tmp/tlc_unfenced.log
+
+  hygiene-and-links:
+    name: Hygiene, Zero-Leak & Local Link Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zero hardcoded secrets, private keys, or oversized blobs
+        run: |
+          ! git grep -inE 'BEGIN (RSA|OPENSSH|EC|PRIVATE) KEY|ghp_[A-Za-z0-9]{20}|AKKA_PG_PASSWORD=[A-Za-z0-9]' -- ':!.github/workflows/ci.yml'
+          ! grep -rn '%!' docs/site/
+          test -z "$(find . -maxdepth 4 -not -path './.git/*' -not -path './formal/.lake/*' -size +45M)"
+      - name: Verify local Markdown & HTML links
+        run: |
+          for f in README.md docs/EXECUTIVE_BRIEF.md docs/AKKA_SPECIFY_FIELD_REPORT.md; do
+            dir=$(dirname "$f")
+            grep -oE '\]\([^)#:]+\)' "$f" | sed -E 's/^\]\(//; s/\)$//' | while read -r target; do
+              case "$target" in http*|mailto:*|/*) continue ;; esac
+              test -e "$dir/$target" || { echo "BROKEN LINK in $f -> $target"; exit 1; }
+            done
+          done
+          echo "ALL_DOC_LINKS_VERIFIED"
+
+  akka-maven-verify:
+    name: Akka SDK 3.7.3 Maven Build & TestKit Verify
+    runs-on: ubuntu-latest
+    if: ${{ vars.ENABLE_AKKA_MAVEN_CI == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Configure Akka Maven resolver secret
+        run: |
+          mkdir -p "$HOME/.m2"
+          cat > "$HOME/.m2/settings.xml" <<EOF
+          <settings>
+            <servers>
+              <server>
+                <id>akka-secure-mvn</id>
+                <username>token</username>
+                <password>${{ secrets.AKKA_MAVEN_TOKEN }}</password>
+              </server>
+            </servers>
+            <profiles>
+              <profile>
+                <id>akka</id>
+                <repositories>
+                  <repository>
+                    <id>akka-secure-mvn</id>
+                    <url>https://repo.akka.io/${{ secrets.AKKA_MAVEN_TOKEN }}/secure</url>
+                  </repository>
+                </repositories>
+              </profile>
+            </profiles>
+            <activeProfiles><activeProfile>akka</activeProfile></activeProfiles>
+          </settings>
+          EOF
+          chmod 600 "$HOME/.m2/settings.xml"
+      - name: Install estate modules & verify Akka SDK 3.7.3 service
+        run: |
+          mvn -B -q -f akka-vista-estate/common/pom.xml -DskipTests install
+          mvn -B -q -f akka-vista-estate/rpc-services/pom.xml -DskipTests install
+          mvn -B -q -f akka-vista/pom.xml verify

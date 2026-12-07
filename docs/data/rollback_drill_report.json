@@ -1,0 +1,82 @@
+{
+  "executed_at": "2026-12-05T13:16:01Z",
+  "proxy_url": "http://127.0.0.1:8095",
+  "site": "va-east",
+  "station": "500",
+  "canonical_patient_id": "1000000101V420101",
+  "dfn": "101",
+  "rbac_unauth_status": 401,
+  "rbac_clinician_denied_status": 403,
+  "packages_tested": 3,
+  "packages_passed": 3,
+  "all_passed": true,
+  "total_elapsed_ms": 5511.057,
+  "packages": [
+    {
+      "package": "GMRA",
+      "resource": "allergies",
+      "test_ien": "9811",
+      "record_summary": "Allergy CODEINE PHOSPHATE (MODERATE / NAUSEA) -\u003e ^GMR(120.8,9811)",
+      "akka_write_http": 200,
+      "absent_in_vista_pre_rollback": true,
+      "first_rollback_replayed": 1,
+      "first_rollback_zero_diff": true,
+      "double_replay_new_writes": 0,
+      "double_replay_already_present": 1,
+      "idempotent_zero_duplicates": true,
+      "vista_global_verification": "ALG|CODEINE PHOSPHATE|B=1|C=1",
+      "vista_xref_verified": true,
+      "shadow_parity_matched": true,
+      "shadow_diff_count": 0,
+      "fileman_citations": [
+        "va-east Station 500 ^GMR(120.8,9811)"
+      ],
+      "rollback_elapsed_ms": 492.162,
+      "passed": true
+    },
+    {
+      "package": "GMRV",
+      "resource": "vitals",
+      "test_ien": "9812",
+      "record_summary": "Vital PULSE OXIMETRY 99 % -\u003e ^GMR(120.5,9812)",
+      "akka_write_http": 200,
+      "absent_in_vista_pre_rollback": true,
+      "first_rollback_replayed": 1,
+      "first_rollback_zero_diff": true,
+      "double_replay_new_writes": 0,
+      "double_replay_already_present": 4,
+      "idempotent_zero_duplicates": true,
+      "vista_global_verification": "VIT|PULSE OXIMETRY=99|C=1",
+      "vista_xref_verified": true,
+      "shadow_parity_matched": true,
+      "shadow_diff_count": 0,
+      "fileman_citations": [
+        "va-east Station 500 ^GMR(120.5,9812)"
+      ],
+      "rollback_elapsed_ms": 352.384,
+      "passed": true
+    },
+    {
+      "package": "OR",
+      "resource": "orders",
+      "test_ien": "9813",
+      "record_summary": "Order PULSE OXIMETRY MONITORING Q4H -\u003e ^OR(100,9813)",
+      "akka_write_http": 200,
+      "absent_in_vista_pre_rollback": true,
+      "first_rollback_replayed": 1,
+      "first_rollback_zero_diff": true,
+      "double_replay_new_writes": 0,
+      "double_replay_already_present": 2,
+      "idempotent_zero_duplicates": true,
+      "vista_global_verification": "ORD|PULSE OXIMETRY MONITORING Q4H|C=1",
+      "vista_xref_verified": true,
+      "shadow_parity_matched": true,
+      "shadow_diff_count": 0,
+      "fileman_citations": [
+        "va-east Station 500 ^OR(100,9813)"
+      ],
+      "rollback_elapsed_ms": 434.28,
+      "passed": true
+    }
+  ]
+}

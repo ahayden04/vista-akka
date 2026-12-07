@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PRC — IFCAP — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="../index.html">Overview</a><a href="../pitch.html">Executive Brief</a><a href="../demo.html">Live Workbench</a><a href="../architecture.html">Architecture</a><a href="../oracle.html">VistA + RPMS Oracle</a><a class="active" href="../packages.html">Package Graph (469)</a><a href="../factory.html">Migration Factory</a><a href="../akka-specify.html">Akka Specify Report</a><a href="../rpms.html">IHS RPMS Federation</a><a href="../changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<p><a href="../packages.html">← Back to All 469 Packages</a></p>
+<h1><code>PRC</code> — IFCAP</h1>
+<p class="subtitle">^DIC(9.4) IEN <code>121</code> · Wave <code>2</code> · <span class="badge b-factory_wave">factory_wave</span> · <span class="badge b-verified">verified</span></p>
+<div class="card">
+  <p><strong>Legacy Description:</strong> IFCAP System Files</p>
+  <p><strong>Akka SDK 3.7.3 Modernization Spec:</strong> Model IFCAP control point activity and purchase request transactions as event-sourced entities keyed by FileMan IEN, with projections for patient/control-point lookups and an HTTP endpoint exposing the PRCHL LIST, PRCHL LIST X, and PRCHL ITEM DET RPC equivalents.</p>
+  <p><strong>Akka Module:</strong> <code>prc-ifcap</code> · <strong>Components:</strong> <code>EventSourcedEntity:ControlPointActivityEntity</code> · <code>EventSourcedEntity:PurchaseRequestEntity</code> · <code>View:ControlPointActivityByPatientView</code> · <code>HttpEndpoint:IfcapEndpoint</code></p>
+  <p><strong>Phase 2 Semantic Parity:</strong> <code>121</code> ^DD files / <code>1999</code> typed fields · <code>3/3</code> RPCs translated &amp; compiled · <strong><code>2/2</code> (100.0%)</strong> live YottaDB differential SHADOW <code>0-diff</code> (0 write/kernel, 0 missing in VEHU)</p>
+  <p><strong>Oracle Parity Checks:</strong> <code>124/124</code> passed · <strong>Self-Repairs:</strong> <code>0</code> · <strong>Model:</strong> <code>local-llm/deepseek-v4.1-flash</code></p>
+  <p><strong>Depends On (18):</strong> <a href="z-17.html"><code>%Z</code> (UTILITIES)</a>, <a href="ps-18.html"><code>PS</code> (PHARMACY)</a>, <a href="en-33.html"><code>EN</code> (ENGINEERING)</a>, <a href="va-44.html"><code>VA</code> (VETERANS ADMINISTRATION)</a>, <a href="xm-54.html"><code>XM</code> (MAILMAN)</a>, <a href="sow-73.html"><code>SOW</code> (SOCIAL WORK)</a>, <a href="xq-94.html"><code>XQ</code> (MENU DRIVER)</a>, <a href="dpt-105.html"><code>DPT</code> (PATIENT FILE)</a>, <a href="gec-154.html"><code>GEC</code> (GENERIC CODE SHEET)</a>, <a href="xu-163.html"><code>XU</code> (KERNEL)</a>, <a href="ect-189.html"><code>ECT</code> (INTERIM MANAGEMENT SUPPORT)</a>, <a href="hl-304.html"><code>HL</code> (HEALTH LEVEL SEVEN)</a>, <a href="di-309.html"><code>DI</code> (VA FILEMAN)</a>, <a href="valm-313.html"><code>VALM</code> (LIST MANAGER)</a>, <a href="prcp-326.html"><code>PRCP</code> (GENERIC INVENTORY PACKAGE)</a>, <a href="fb-344.html"><code>FB</code> (FEE BASIS)</a>, <a href="xt-349.html"><code>XT</code> (TOOLKIT)</a>, <a href="xqor-399.html"><code>XQOR</code> (UNWINDER)</a></p>
+  <p><strong>Depended On By (21):</strong> <a href="z-12.html"><code>Z</code> (TEMPORARY)</a>, <a href="ps-18.html"><code>PS</code> (PHARMACY)</a>, <a href="en-33.html"><code>EN</code> (ENGINEERING)</a>, <a href="fi-95.html"><code>FI</code> (FUND CONTROL POINT)</a>, <a href="dg-114.html"><code>DG</code> (REGISTRATION)</a>, <a href="fh-119.html"><code>FH</code> (DIETETICS)</a>, <a href="pso-141.html"><code>PSO</code> (OUTPATIENT PHARMACY)</a>, <a href="prpf-151.html"><code>PRPF</code> (INTEGRATED PATIENT FUNDS)</a>, <a href="prcz-174.html"><code>PRCZ</code> (IFCAP ACCOUNTS RECEIVABLE)</a>, <a href="ect-189.html"><code>ECT</code> (INTERIM MANAGEMENT SUPPORT)</a>, <a href="ib-192.html"><code>IB</code> (INTEGRATED BILLING)</a>, <a href="zrs2-203.html"><code>ZRS2</code> (ZRS2)</a>, <a href="rmpr-249.html"><code>RMPR</code> (PROSTHETICS)</a>, <a href="rmps-259.html"><code>RMPS</code> (RMPS)</a>, <a href="prca-261.html"><code>PRCA</code> (ACCOUNTS RECEIVABLE)</a>, <a href="psd-276.html"><code>PSD</code> (CONTROLLED SUBSTANCES)</a>, <a href="prcp-326.html"><code>PRCP</code> (GENERIC INVENTORY PACKAGE)</a>, <a href="fb-344.html"><code>FB</code> (FEE BASIS)</a>, <a href="enxi-497.html"><code>ENXI</code> (ENXI)</a>, <a href="ec-499.html"><code>EC</code> (EVENT CAPTURE)</a>, <a href="prcn-508.html"><code>PRCN</code> (EQUIPMENT/TURN-IN REQUIEST)</a></p>
+  <p><strong>MUMPS Routines:</strong> 1247</p>
+</div>
+<h2>Owned FileMan Files (121)</h2>
+<table><thead><tr><th>File #</th><th>Name</th><th>Global Root</th><th>Fields</th></tr></thead><tbody><tr><td><code>401</code></td><td>PAID EXTRACT</td><td><code>^PRCM(401,</code></td><td>79</td></tr><tr><td><code>410</code></td><td>CONTROL POINT ACTIVITY</td><td><code>^PRCS(410,</code></td><td>120</td></tr><tr><td><code>410.1</code></td><td>TRANSACTION NUMBER</td><td><code>^PRCS(410.1,</code></td><td>4</td></tr><tr><td><code>410.2</code></td><td>CLASSIFICATION OF REQUEST</td><td><code>^PRCS(410.2,</code></td><td>2</td></tr><tr><td><code>410.3</code></td><td>REPETITIVE ITEM LIST</td><td><code>^PRCS(410.3,</code></td><td>9</td></tr><tr><td><code>410.4</code></td><td>SUB-CONTROL POINT</td><td><code>^PRCS(410.4,</code></td><td>3</td></tr><tr><td><code>410.5</code></td><td>CPA FORM TYPE</td><td><code>^PRCS(410.5,</code></td><td>2</td></tr><tr><td><code>410.6</code></td><td>DELIVERY SCHEDULE</td><td><code>^PRCS(410.6,</code></td><td>7</td></tr><tr><td><code>410.7</code></td><td>SORT GROUP</td><td><code>^PRCS(410.7,</code></td><td>2</td></tr><tr><td><code>410.8</code></td><td>DELIVERY POINT</td><td><code>^PRCS(410.8,</code></td><td>1</td></tr><tr><td><code>410.9</code></td><td>AUTHORITY OF REQUEST</td><td><code>^PRCS(410.9,</code></td><td>7</td></tr><tr><td><code>411</code></td><td>ADMIN. ACTIVITY SITE PARAMETER</td><td><code>^PRC(411,</code></td><td>53</td></tr><tr><td><code>411.2</code></td><td>FACILITY TYPE (TEMPORARY)</td><td><code>^PRC(411.2,</code></td><td>3</td></tr><tr><td><code>411.3</code></td><td>IFCAP CONVERSION DISCREPANCY</td><td><code>^PRC(411.3,</code></td><td>13</td></tr><tr><td><code>411.4</code></td><td>IFCAP CONVERSION ERROR</td><td><code>^PRC(411.4,</code></td><td>3</td></tr><tr><td><code>411.5</code></td><td>IFCAP PARAMETERS</td><td><code>^PRC(411.5,</code></td><td>3</td></tr><tr><td><code>414.02</code></td><td>DYNAMED IFCAP INTERFACE AUDIT</td><td><code>^PRCV(414.02,</code></td><td>14</td></tr><tr><td><code>414.03</code></td><td>COTS INVENTORY SUBSCRIPTION CONTROL</td><td><code>^PRCV(414.03,</code></td><td>7</td></tr><tr><td><code>414.04</code></td><td>RECORD CHECKSUM</td><td><code>^PRCV(414.04,</code></td><td>4</td></tr><tr><td><code>414.06</code></td><td>IFCAP/ECMS TRANSACTION</td><td><code>^PRCV(414.06,</code></td><td>5</td></tr><tr><td><code>414.07</code></td><td>IFCAP/ECMS EVENT TYPE</td><td><code>^PRCV(414.07,</code></td><td>3</td></tr><tr><td><code>417</code></td><td>FMS TRANSACTIONS</td><td><code>^PRCS(417,</code></td><td>24</td></tr><tr><td><code>417.1</code></td><td>FMS EXCEPTIONS</td><td><code>^PRCS(417.1,</code></td><td>23</td></tr><tr><td><code>420</code></td><td>FUND CONTROL POINT</td><td><code>^PRC(420,</code></td><td>13</td></tr><tr><td><code>420.1</code></td><td>COST CENTER</td><td><code>^PRCD(420.1,</code></td><td>6</td></tr><tr><td><code>420.13</code></td><td>PRCD SD PROGRAM</td><td><code>^PRCD(420.13,</code></td><td>4</td></tr><tr><td><code>420.131</code></td><td>PRCD SD FCP/PRJ</td><td><code>^PRCD(420.131,</code></td><td>4</td></tr><tr><td><code>420.132</code></td><td>PRCD SD OBJECT CLASS</td><td><code>^PRCD(420.132,</code></td><td>4</td></tr><tr><td><code>420.133</code></td><td>PRCD SD JOB</td><td><code>^PRCD(420.133,</code></td><td>4</td></tr><tr><td><code>420.134</code></td><td>PRCD SD REPORTING CATEGORY</td><td><code>^PRCD(420.134,</code></td><td>4</td></tr><tr><td><code>420.135</code></td><td>PRCD SD REVENUE SOURCE</td><td><code>^PRCD(420.135,</code></td><td>4</td></tr><tr><td><code>420.136</code></td><td>PRCD SD SUB-REV SOURCE</td><td><code>^PRCD(420.136,</code></td><td>4</td></tr><tr><td><code>420.137</code></td><td>PRCD SD SUB-OBJ</td><td><code>^PRCD(420.137,</code></td><td>4</td></tr><tr><td><code>420.138</code></td><td>PRCD SD FMS SECURITY</td><td><code>^PRCD(420.138,</code></td><td>4</td></tr><tr><td><code>420.14</code></td><td>PRCD FUND</td><td><code>^PRCD(420.14,</code></td><td>7</td></tr><tr><td><code>420.141</code></td><td>PRCD FMS SUB-ALLOWANCE ACCOUNT</td><td><code>^PRCD(420.141,</code></td><td>2</td></tr><tr><td><code>420.15</code></td><td>PRCD SD ADMINISTRATIVE OFFICE</td><td><code>^PRCD(420.15,</code></td><td>4</td></tr><tr><td><code>420.16</code></td><td>PRCD SD DOCUMENT TYPE</td><td><code>^PRCD(420.16,</code></td><td>4</td></tr><tr><td><code>420.17</code></td><td>PRCD SD DOCUMENT DATA ELEMENT</td><td><code>^PRCD(420.17,</code></td><td>4</td></tr><tr><td><code>420.18</code></td><td>PRCD REQUIRED FIELDS</td><td><code>^PRCD(420.18,</code></td><td>4</td></tr><tr><td><code>420.19</code></td><td>PRCD STANDARD DICTIONARY</td><td><code>^PRCD(420.19,</code></td><td>6</td></tr><tr><td><code>420.1999</code></td><td>PRCD SD STATUS</td><td><code>^PRCD(420.1999,</code></td><td>4</td></tr><tr><td><code>420.2</code></td><td>BUDGET OBJECT CODE</td><td><code>^PRCD(420.2,</code></td><td>5</td></tr><tr><td><code>420.3</code></td><td>PRCD FUND/APPROPRIATION CODE</td><td><code>^PRCD(420.3,</code></td><td>8</td></tr><tr><td><code>420.4</code></td><td>CALM/LOG TRANSACTIONS CODE LIST</td><td><code>^PRCD(420.4,</code></td><td>9</td></tr><tr><td><code>420.5</code></td><td>UNIT OF ISSUE</td><td><code>^PRCD(420.5,</code></td><td>3</td></tr><tr><td><code>420.51</code></td><td>REASON NOT COMPETED</td><td><code>^PRCD(420.51,</code></td><td>4</td></tr><tr><td><code>420.52</code></td><td>SOLICITATION PROCEDURE</td><td><code>^PRCD(420.52,</code></td><td>4</td></tr><tr><td><code>420.53</code></td><td>EXTENT COMPETED</td><td><code>^PRCD(420.53,</code></td><td>4</td></tr><tr><td><code>420.54</code></td><td>EVALUATED PREFERENCE</td><td><code>^PRCD(420.54,</code></td><td>4</td></tr><tr><td><code>420.55</code></td><td>EPA DESIGNATED PRODUCT</td><td><code>^PRCD(420.55,</code></td><td>4</td></tr><tr><td><code>420.6</code></td><td>CODE INDEX</td><td><code>^PRCD(420.6,</code></td><td>7</td></tr><tr><td><code>420.7</code></td><td>BUDGET DISTRIBUTION CODES</td><td><code>^PRCF(420.7,</code></td><td>4</td></tr><tr><td><code>420.8</code></td><td>SOURCE CODE</td><td><code>^PRCD(420.8,</code></td><td>5</td></tr><tr><td><code>420.9</code></td><td>INTERMEDIATE PRODUCT</td><td><code>^PRCD(420.9,</code></td><td>3</td></tr><tr><td><code>420.92</code></td><td>PRCU IFCAP/FMS CONVERSION</td><td><code>^PRCU(420.92,</code></td><td>9</td></tr><tr><td><code>420.96</code></td><td>IFCAP/FMS OBLIGATION RECONCILIATION REPORT</td><td><code>^PRCU(420.96,</code></td><td>8</td></tr><tr><td><code>420.97</code></td><td>IFCAP/FMS FCP RECONCILIATION MESSAGE</td><td><code>^PRCU(420.97,</code></td><td>5</td></tr><tr><td><code>420.98</code></td><td>IFCAP/FMS FCP RECONCILIATION REPORT</td><td><code>^PRCU(420.98,</code></td><td>4</td></tr><tr><td><code>420.99</code></td><td>IFCAP TEMP FCP SNAPSHOT</td><td><code>^PRCU(420.99,</code></td><td>11</td></tr><tr><td><code>420.9999</code></td><td>PRCD SD STANDARD FOR COPYING</td><td><code>^PRCD(420.9999,</code></td><td>6</td></tr><tr><td><code>421</code></td><td>FUND DISTRIBUTION</td><td><code>^PRCF(421,</code></td><td>67</td></tr><tr><td><code>421.1</code></td><td>MULTIPLE DISTRIBUTION</td><td><code>^PRCF(421.1,</code></td><td>5</td></tr><tr><td><code>421.2</code></td><td>CALM/LOG TRANSMISSION RECORD</td><td><code>^PRCF(421.2,</code></td><td>20</td></tr><tr><td><code>421.3</code></td><td>CALM ERROR MESSAGES</td><td><code>^PRCF(421.3,</code></td><td>3</td></tr><tr><td><code>421.4</code></td><td>FISCAL LOCK</td><td><code>^PRCF(421.4,</code></td><td>4</td></tr><tr><td><code>421.5</code></td><td>INVOICE TRACKING</td><td><code>^PRCF(421.5,</code></td><td>75</td></tr><tr><td><code>421.6</code></td><td>FUND DISTRIBUTION (TEMP TRANS)</td><td><code>^PRCF(421.6,</code></td><td>26</td></tr><tr><td><code>421.7</code></td><td>INVOICE DLN COUNTER</td><td><code>^PRCF(421.7,</code></td><td>3</td></tr><tr><td><code>421.8</code></td><td>FISCAL STACKED DOCUMENTS</td><td><code>^PRC(421.8,</code></td><td>9</td></tr><tr><td><code>421.9</code></td><td>INVOICE PARTIAL COUNTER</td><td><code>^PRCF(421.9,</code></td><td>2</td></tr><tr><td><code>422</code></td><td>CALM/LOG TEMPLATE MAPS</td><td><code>^PRCD(422,</code></td><td>3</td></tr><tr><td><code>422.2</code></td><td>COUNTER</td><td><code>^PRCF(422.2,</code></td><td>2</td></tr><tr><td><code>423</code></td><td>CALM/LOG CODE SHEET</td><td><code>^PRCF(423,</code></td><td>360</td></tr><tr><td><code>423.4</code></td><td>ISMS REASON CODES</td><td><code>^PRCF(423.4,</code></td><td>3</td></tr><tr><td><code>423.5</code></td><td>PRC IFCAP MESSAGE ROUTER</td><td><code>^PRCF(423.5,</code></td><td>4</td></tr><tr><td><code>423.6</code></td><td>ISMS/FMS TRANS</td><td><code>^PRCF(423.6,</code></td><td>5</td></tr><tr><td><code>423.9</code></td><td>CALM/LOG BATCH TYPE</td><td><code>^PRCF(423.9,</code></td><td>8</td></tr><tr><td><code>424</code></td><td>1358 DAILY RECORD</td><td><code>^PRC(424,</code></td><td>19</td></tr><tr><td><code>424.1</code></td><td>1358 AUTHORIZATION DETAIL</td><td><code>^PRC(424.1,</code></td><td>12</td></tr><tr><td><code>440</code></td><td>VENDOR</td><td><code>^PRC(440,</code></td><td>79</td></tr><tr><td><code>440.2</code></td><td>DIRECT DELIVERY PATIENTS</td><td><code>^PRC(440.2,</code></td><td>8</td></tr><tr><td><code>440.3</code></td><td>VENDOR EDIT</td><td><code>^PRC(440.3,</code></td><td>86</td></tr><tr><td><code>440.4</code></td><td>MANUFACTURER</td><td><code>^PRC(440.4,</code></td><td>4</td></tr><tr><td><code>440.45</code></td><td>SOURCE MFG/STOCK NUMBER</td><td><code>^PRC(440.45,</code></td><td>3</td></tr><tr><td><code>440.5</code></td><td>PURCHASE CARD INFORMATION</td><td><code>^PRC(440.5,</code></td><td>31</td></tr><tr><td><code>440.6</code></td><td>PURCHASE CARD ORDER RECONCILE</td><td><code>^PRCH(440.6,</code></td><td>41</td></tr><tr><td><code>440.7</code></td><td>MONTHLY ACCRUAL</td><td><code>^PRCH(440.7,</code></td><td>8</td></tr><tr><td><code>440.8</code></td><td>PRCH AFC CHARGE TRANSMISSION LOG</td><td><code>^PRCH(440.8,</code></td><td>7</td></tr><tr><td><code>441</code></td><td>ITEM MASTER</td><td><code>^PRC(441,</code></td><td>35</td></tr><tr><td><code>441.2</code></td><td>FEDERAL SUPPLY CLASSIFICATION</td><td><code>^PRC(441.2,</code></td><td>6</td></tr><tr><td><code>441.3</code></td><td>FSC GROUP TITLES</td><td><code>^PRC(441.3,</code></td><td>2</td></tr><tr><td><code>441.4</code></td><td>DLA/LOG CODES</td><td><code>^PRCD(441.4,</code></td><td>4</td></tr><tr><td><code>441.6</code></td><td>TYPE OF REQUISITION AMENDMENT</td><td><code>^PRCD(441.6,</code></td><td>5</td></tr><tr><td><code>441.7</code></td><td>AMENDMENTS TO DELIVERY SCHEDULES</td><td><code>^PRC(441.7,</code></td><td>7</td></tr><tr><td><code>442</code></td><td>PROCUREMENT &amp; ACCOUNTING TRANSACTIONS</td><td><code>^PRC(442,</code></td><td>168</td></tr><tr><td><code>442.2</code></td><td>TYPE OF AMENDMENT</td><td><code>^PRCD(442.2,</code></td><td>5</td></tr><tr><td><code>442.3</code></td><td>PURCHASE ORDER STATUS</td><td><code>^PRCD(442.3,</code></td><td>3</td></tr><tr><td><code>442.4</code></td><td>PURCHASE AUTHORITY</td><td><code>^PRC(442.4,</code></td><td>3</td></tr><tr><td><code>442.5</code></td><td>PAT TYPE</td><td><code>^PRCD(442.5,</code></td><td>7</td></tr><tr><td><code>442.6</code></td><td>PAT NUMBER</td><td><code>^PRC(442.6,</code></td><td>6</td></tr><tr><td><code>442.7</code></td><td>ADMINISTRATIVE CERTIFICATIONS</td><td><code>^PRC(442.7,</code></td><td>3</td></tr><tr><td><code>442.8</code></td><td>DELIVERY SCHEDULE (ORDER)</td><td><code>^PRC(442.8,</code></td><td>6</td></tr><tr><td><code>442.9</code></td><td>ELEC RECEIVING REPORT BATCH</td><td><code>^PRC(442.9,</code></td><td>9</td></tr><tr><td><code>443</code></td><td>REQUEST WORKSHEET</td><td><code>^PRC(443,</code></td><td>17</td></tr><tr><td><code>443.1</code></td><td>IFCAP PURGEMASTER WORKLIST</td><td><code>^PRC(443.1,</code></td><td>4</td></tr><tr><td><code>443.2</code></td><td>IFCAP PURGE PARAMETERS</td><td><code>^PRC(443.2,</code></td><td>6</td></tr><tr><td><code>443.3</code></td><td>IFCAP PURGE INPROCESS</td><td><code>^PRC(443.3,</code></td><td>5</td></tr><tr><td><code>443.4</code></td><td>TYPE OF SPECIAL HANDLING</td><td><code>^PRC(443.4,</code></td><td>3</td></tr><tr><td><code>443.5</code></td><td>P.O./REQUEST/R.R. PRINT LOG</td><td><code>^PRC(443.5,</code></td><td>5</td></tr><tr><td><code>443.6</code></td><td>AMENDMENTS</td><td><code>^PRC(443.6,</code></td><td>90</td></tr><tr><td><code>443.75</code></td><td>EDI SENDER</td><td><code>^PRC(443.75,</code></td><td>29</td></tr><tr><td><code>443.76</code></td><td>EDI ERROR CODES</td><td><code>^PRC(443.76,</code></td><td>4</td></tr><tr><td><code>443.8</code></td><td>LOCAL PROCUREMENT REASON CODES</td><td><code>^PRC(443.8,</code></td><td>3</td></tr><tr><td><code>443.9</code></td><td>IFCAP PENDING ARCHIVE</td><td><code>^PRC(443.9,</code></td><td>4</td></tr><tr><td><code>444</code></td><td>REQUEST FOR QUOTATION</td><td><code>^PRC(444,</code></td><td>40</td></tr><tr><td><code>444.1</code></td><td>RFQ VENDOR</td><td><code>^PRC(444.1,</code></td><td>26</td></tr><tr><td><code>444.2</code></td><td>SIC CODE</td><td><code>^PRC(444.2,</code></td><td>2</td></tr><tr><td><code>444.21</code></td><td>SIC CODE GROUPS</td><td><code>^PRC(444.21,</code></td><td>3</td></tr><tr><td><code>444.3</code></td><td>RFQ COUNTER</td><td><code>^PRC(444.3,</code></td><td>2</td></tr><tr><td><code>444.4</code></td><td>RFQ EDITING PREFERENCE</td><td><code>^PRC(444.4,</code></td><td>2</td></tr></tbody></table>
+<h2>Mapped RPC Broker Endpoints (3)</h2>
+<table><thead><tr><th>RPC Name</th><th>MUMPS Entry Point</th></tr></thead><tbody><tr><td><code>PRCHL LIST</code></td><td><code>EN^PRCHL4</code></td></tr><tr><td><code>PRCHL LIST X</code></td><td><code>EN^PRCHL5</code></td></tr><tr><td><code>PRCHL ITEM DET</code></td><td><code>EN^PRCHL6</code></td></tr></tbody></table>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="../changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

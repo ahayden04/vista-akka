@@ -1,0 +1,40 @@
+{
+  "chaos_recovery_status": "AKKA_NODE_RECOVERED_IN_5s",
+  "duplicate_mutations": 0,
+  "h2_dev_flush_barrier_ms": 0,
+  "lost_committed_events": 0,
+  "mumps_running_during": 0,
+  "ops_errors": 0,
+  "ops_ok": 1040,
+  "p50_ms": 7.066,
+  "p95_ms": 39.802,
+  "p99_ms": 63.011,
+  "packages_intact": 469,
+  "passed": true,
+  "postgres_settings": {
+    "fsync": "on",
+    "full_page_writes": "on",
+    "synchronous_commit": "on",
+    "version": "17.12"
+  },
+  "postgres_table_counts": {
+    "journal": 1458,
+    "ledger": 20,
+    "projection_offset": 751,
+    "snapshot": 1,
+    "view_schema": 4,
+    "vt_8vbu3ubvq3qmdcv602e2_0": 32,
+    "vt_cujegchuahjb1k88fg8u_0": 3,
+    "vt_k4bng0ifpq0o1itb2eub_0": 4,
+    "vt_oc292cj0ujrd9a6i3m8s_0": 469
+  },
+  "sigkill_flush_barrier_ms": 0,
+  "storage_backend": "PostgreSQL 17.12 R2DBC (synchronous_commit=on, fsync=on, full_page_writes=on)",
+  "storage_durability_note": "Production rootless PostgreSQL 17.12 R2DBC on akka-node (127.0.0.1:5432, synchronous_commit=on, fsync=on, full_page_writes=on). Immediate 0ms-barrier SIGKILL (`kill -9`) fired instantaneously after the final HTTP 200 write response with MUMPS=0: 260/260 writes recovered, 0 lost, 0 duplicates.",
+  "throughput_rps": 1628.6704455151423,
+  "timestamp": "2026-12-05T12:07:47Z",
+  "total_ops": 1040,
+  "workflows_intact": 4,
+  "writes_committed": 260,
+  "writes_recovered": 260
+}

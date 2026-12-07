@@ -1,0 +1,346 @@
+{
+  "after": {
+    "combined_0diff": 2361,
+    "combined_pct": 95.58704453441295,
+    "tier1_idiomatic_0diff": 1833,
+    "tier1_pct": 74.21052631578948,
+    "tier2_pct": 21.37651821862348,
+    "tier2_tail_shim_0diff": 528
+  },
+  "before": {
+    "combined_0diff": 2361,
+    "combined_pct": 95.58704453441295,
+    "tier1_idiomatic_0diff": 1817,
+    "tier1_pct": 73.56275303643724,
+    "tier2_pct": 22.024291497975707,
+    "tier2_tail_shim_0diff": 544
+  },
+  "candidate_rpcs_traced": 299,
+  "cumulative_graduated_rpcs": 169,
+  "cumulative_shards_graduated": 57,
+  "cumulative_tier1_before": 1664,
+  "generated_at": "2026-12-05T09:49:15Z",
+  "graduated_rpcs": [
+    {
+      "rpc_name": "ORB SORT METHOD",
+      "pkg_prefix": "OR",
+      "shard_class": "OR170S02RpcService",
+      "tag_routine": "SORT^ORQORB",
+      "globals_read": [
+        "^XTV"
+      ],
+      "routines_called": [
+        "ORQORB"
+      ],
+      "tail_steps_saved": 2
+    },
+    {
+      "rpc_name": "ORBCMA1 CHK94",
+      "pkg_prefix": "OR",
+      "shard_class": "OR170S02RpcService",
+      "tag_routine": "CHK94^ORBCMA1",
+      "globals_read": [
+        "^ORD"
+      ],
+      "routines_called": [
+        "ORBCMA1"
+      ],
+      "tail_steps_saved": 4
+    },
+    {
+      "rpc_name": "ORBCMA1 ODSLCT",
+      "pkg_prefix": "OR",
+      "shard_class": "OR170S02RpcService",
+      "tag_routine": "ODSLCT^ORBCMA1",
+      "globals_read": [
+        "^ORD",
+        "^XTV"
+      ],
+      "routines_called": [
+        "ORBCMA1"
+      ],
+      "tail_steps_saved": 14
+    },
+    {
+      "rpc_name": "ORDDPAPI ADMTIME",
+      "pkg_prefix": "OR",
+      "shard_class": "OR170S02RpcService",
+      "tag_routine": "ADMTIME^ORDDPAPI",
+      "globals_read": [
+        "^XTV"
+      ],
+      "routines_called": [
+        "ORDDPAPI"
+      ],
+      "tail_steps_saved": 16
+    },
+    {
+      "rpc_name": "ORDDPAPI RLSMSG",
+      "pkg_prefix": "OR",
+      "shard_class": "OR170S02RpcService",
+      "tag_routine": "RLSMSG^ORDDPAPI",
+      "globals_read": [
+        "^XTV"
+      ],
+      "routines_called": [
+        "ORDDPAPI"
+      ],
+      "tail_steps_saved": 16
+    },
+    {
+      "rpc_name": "ORDEA DEATEXT",
+      "pkg_prefix": "OR",
+      "shard_class": "OR170S02RpcService",
+      "tag_routine": "DEATEXT^ORDEA",
+      "globals_read": [
+        "^XTV"
+      ],
+      "routines_called": [
+        "ORDEA"
+      ],
+      "tail_steps_saved": 13
+    },
+    {
+      "rpc_name": "ORDEA LNKMSG",
+      "pkg_prefix": "OR",
+      "shard_class": "OR170S02RpcService",
+      "tag_routine": "LNKMSG^ORDEA",
+      "globals_read": [
+        "^XTV"
+      ],
+      "routines_called": [
+        "ORDEA"
+      ],
+      "tail_steps_saved": 13
+    },
+    {
+      "rpc_name": "ORWTPP GETOC",
+      "pkg_prefix": "OR",
+      "shard_class": "OR170S21RpcService",
+      "tag_routine": "GETOC^ORWTPP",
+      "globals_read": [
+        "^ORD",
+        "^XTV"
+      ],
+      "routines_called": [
+        "ORWTPP",
+        "ORWTPR"
+      ],
+      "tail_steps_saved": 403
+    },
+    {
+      "rpc_name": "ORWTPP GETREM",
+      "pkg_prefix": "OR",
+      "shard_class": "OR170S21RpcService",
+      "tag_routine": "GETREM^ORWTPP",
+      "globals_read": [
+        "^XTV",
+        "^PXD"
+      ],
+      "routines_called": [
+        "ORWTPP",
+        "ORWTPR"
+      ],
+      "tail_steps_saved": 3012
+    },
+    {
+      "rpc_name": "MAGGHSLIST",
+      "pkg_prefix": "MAG",
+      "shard_class": "MAG530S06RpcService",
+      "tag_routine": "HSLIST^MAGGTCPR",
+      "globals_read": [
+        "^TMP",
+        "^GMT"
+      ],
+      "routines_called": [
+        "MAGGTCPR"
+      ],
+      "tail_steps_saved": 1771
+    },
+    {
+      "rpc_name": "DVBA CAPRI GET GITHUB DATA",
+      "pkg_prefix": "DVBA",
+      "shard_class": "DVBA173S01RpcService",
+      "tag_routine": "GITTOK^DVBCTXML",
+      "globals_read": [
+        "^TMP",
+        "^XTV"
+      ],
+      "routines_called": [
+        "DVBCTXML"
+      ],
+      "tail_steps_saved": 259
+    },
+    {
+      "rpc_name": "DVBA CAPRI IEPD DATA",
+      "pkg_prefix": "DVBA",
+      "shard_class": "DVBA173S02RpcService",
+      "tag_routine": "SPIEPD^DVBCTXM2",
+      "globals_read": [
+        "^XTV"
+      ],
+      "routines_called": [
+        "DVBCTXM2"
+      ],
+      "tail_steps_saved": 18
+    },
+    {
+      "rpc_name": "DVBA CAPRI NF DATA",
+      "pkg_prefix": "DVBA",
+      "shard_class": "DVBA173S02RpcService",
+      "tag_routine": "NEWSFEED^DVBCTXM2",
+      "globals_read": [
+        "^XTV"
+      ],
+      "routines_called": [
+        "DVBCTXM2"
+      ],
+      "tail_steps_saved": 10
+    },
+    {
+      "rpc_name": "DVBAB VERSION",
+      "pkg_prefix": "DVBA",
+      "shard_class": "DVBA173S03RpcService",
+      "tag_routine": "VERSION^DVBAB1",
+      "globals_read": [
+        "^XTV",
+        "^VA"
+      ],
+      "routines_called": [
+        "DVBAB1"
+      ],
+      "tail_steps_saved": 13
+    },
+    {
+      "rpc_name": "TIU IS USER A USR PROVIDER",
+      "pkg_prefix": "TIU",
+      "shard_class": "TIU516S02RpcService",
+      "tag_routine": "USRPROV^TIUSRVP1",
+      "globals_read": [
+        "^USR"
+      ],
+      "routines_called": [
+        "TIUSRVP1",
+        "USRLM"
+      ],
+      "tail_steps_saved": 1511
+    },
+    {
+      "rpc_name": "TIU TEMPLATE ALL TITLES",
+      "pkg_prefix": "TIU",
+      "shard_class": "TIU516S02RpcService",
+      "tag_routine": "TITLELST^TIUSRVT1",
+      "globals_read": [
+        "^TIU"
+      ],
+      "routines_called": [
+        "TIUSRVT1"
+      ],
+      "tail_steps_saved": 1865
+    }
+  ],
+  "model": "deepseek-v4.1-flash",
+  "rpcs_graduated_tier2_to_1": 16,
+  "shard_graduations": [
+    {
+      "shard_class": "OR170S02RpcService",
+      "pkg_prefix": "OR",
+      "candidates": 12,
+      "graduated": 7,
+      "graduated_rpcs": [
+        "ORB SORT METHOD",
+        "ORBCMA1 CHK94",
+        "ORBCMA1 ODSLCT",
+        "ORDDPAPI ADMTIME",
+        "ORDDPAPI RLSMSG",
+        "ORDEA DEATEXT",
+        "ORDEA LNKMSG"
+      ]
+    },
+    {
+      "shard_class": "OR170S21RpcService",
+      "pkg_prefix": "OR",
+      "candidates": 10,
+      "graduated": 2,
+      "graduated_rpcs": [
+        "ORWTPP GETOC",
+        "ORWTPP GETREM"
+      ]
+    },
+    {
+      "shard_class": "TIU516S02RpcService",
+      "pkg_prefix": "TIU",
+      "candidates": 10,
+      "graduated": 2,
+      "graduated_rpcs": [
+        "TIU IS USER A USR PROVIDER",
+        "TIU TEMPLATE ALL TITLES"
+      ]
+    },
+    {
+      "shard_class": "DVBA173S02RpcService",
+      "pkg_prefix": "DVBA",
+      "candidates": 7,
+      "graduated": 2,
+      "graduated_rpcs": [
+        "DVBA CAPRI IEPD DATA",
+        "DVBA CAPRI NF DATA"
+      ]
+    },
+    {
+      "shard_class": "MAG530S06RpcService",
+      "pkg_prefix": "MAG",
+      "candidates": 10,
+      "graduated": 1,
+      "graduated_rpcs": [
+        "MAGGHSLIST"
+      ]
+    },
+    {
+      "shard_class": "DVBA173S03RpcService",
+      "pkg_prefix": "DVBA",
+      "candidates": 6,
+      "graduated": 1,
+      "graduated_rpcs": [
+        "DVBAB VERSION"
+      ]
+    }
+  ],
+  "shards_attempted": 30,
+  "shards_graduated": 6,
+  "total_live_callable": 2470,
+  "wall_seconds": 401.653516833,
+  "wave": 3,
+  "waves": [
+    {
+      "combined_after": 2231,
+      "generated_at": "2026-12-05T08:02:41Z",
+      "rpcs_graduated_tier2_to_1": 104,
+      "shards_attempted": 48,
+      "shards_graduated": 25,
+      "tier1_after": 1768,
+      "tier1_before": 1664,
+      "wave": 1
+    },
+    {
+      "combined_after": 2335,
+      "generated_at": "2026-12-05T09:20:26Z",
+      "rpcs_graduated_tier2_to_1": 49,
+      "shards_attempted": 102,
+      "shards_graduated": 26,
+      "tier1_after": 1817,
+      "tier1_before": 1768,
+      "wave": 2
+    },
+    {
+      "combined_after": 2361,
+      "generated_at": "2026-12-05T09:49:15Z",
+      "rpcs_graduated_tier2_to_1": 16,
+      "shards_attempted": 30,
+      "shards_graduated": 6,
+      "tier1_after": 1833,
+      "tier1_before": 1817,
+      "wave": 3
+    }
+  ]
+}

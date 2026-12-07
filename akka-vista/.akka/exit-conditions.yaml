@@ -1,0 +1,45 @@
+mode: a-la-carte
+ecs: honored
+generated:
+- id: VISTA-ORACLE-PARITY
+  tier: release
+  dod_type: ""
+  provenance: generated
+  invariant: ""
+  signal: ""
+  probe: ""
+  pass: ""
+  autonomy: ""
+  default_level: ""
+  auditor:
+    run:
+    - ../bin/parity-suite
+    - -proxy
+    - http://127.0.0.1:8095
+    - -akka
+    - http://127.0.0.1:9000
+    - -out
+    - ../docs/data/parity_suite_report.json
+- id: VISTA-PROBE-EXTENSION
+  tier: release
+  dod_type: ""
+  provenance: generated
+  invariant: ""
+  signal: ""
+  probe: ""
+  pass: ""
+  autonomy: ""
+  default_level: ""
+  auditor:
+    run:
+    - ../bin/akka-specify-vista-probe
+    - -proxy
+    - http://127.0.0.1:8095
+    - -akka
+    - http://127.0.0.1:9000
+approved_auditors:
+  VISTA-ORACLE-PARITY: 19d3d2b8f78643077b05a8d73f478d76ab6d92417dc06b0b30a24b3140adf627
+  VISTA-PROBE-EXTENSION: 19ceafe56b1e4253c166655dd59ea896264d024b5142e0949690100af08d426b
+generated_consent:
+  system: vista
+  at: "2026-12-05T06:07:18Z"

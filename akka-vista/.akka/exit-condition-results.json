@@ -1,0 +1,162 @@
+{
+  "AKKA-OBS-TRACES": {
+    "status": "GREEN",
+    "detail": "platform-guaranteed",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "AKKA-RES-RECOVERY": {
+    "status": "GREEN",
+    "detail": "platform-guaranteed",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "AKKA-SCALE-SHARDING": {
+    "status": "GREEN",
+    "detail": "platform-guaranteed",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "BUILD-WITHIN-BUDGET": {
+    "status": "OPEN",
+    "detail": "no auditor configured — record a sign-off or ask your policy owner to add a check",
+    "verified_at": "0001-01-01T00:00:00Z"
+  },
+  "DATA-ENTITY-INVARIANTS": {
+    "status": "GREEN",
+    "detail": "invariant tests passed: io/vistaakka/application/PatientChartEntityInvariantTest.java",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "ENV-DEPS-RESOLVE": {
+    "status": "GREEN",
+    "detail": "all dependencies resolved",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "ENV-SETUP-CURRENT": {
+    "status": "OPEN",
+    "detail": "no auditor configured — record a sign-off or ask your policy owner to add a check",
+    "verified_at": "0001-01-01T00:00:00Z"
+  },
+  "FUNC-TESTS-PASS": {
+    "status": "GREEN",
+    "detail": "mvn verify passed (unit and integration tests)",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "NEVER-COMMIT-BUILD-OUTPUT": {
+    "status": "OPEN",
+    "detail": "needs git — install it, or run this check where it is available",
+    "verified_at": "0001-01-01T00:00:00Z"
+  },
+  "NEVER-UNPINNED-DEP": {
+    "status": "GREEN",
+    "detail": "dependencies pinned",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "OPS-COMPILES": {
+    "status": "GREEN",
+    "detail": "mvn compile succeeded",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROC-ADEQUACY-REVIEWED": {
+    "status": "OPEN",
+    "detail": "adversarial review not recorded yet",
+    "verified_at": "0001-01-01T00:00:00Z"
+  },
+  "PROC-AUDITOR-COVERAGE": {
+    "status": "GREEN",
+    "detail": "all surfaces covered",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROC-BASELINE-RECORDED": {
+    "status": "GREEN",
+    "detail": "not applicable: no specification is marked as a modernization",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROC-FINDINGS-CONFIRMED": {
+    "status": "GREEN",
+    "detail": "not applicable: no discovery/ folder",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROC-FINDINGS-PROBE-RAN": {
+    "status": "GREEN",
+    "detail": "not applicable: no discovery/ folder",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROC-MOCKS-APPROVED": {
+    "status": "GREEN",
+    "detail": "not applicable: no specification is marked as having a user interface",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROC-MODEL-PLAN-PRESENT": {
+    "status": "GREEN",
+    "detail": "not applicable: no discovery/ folder",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROC-RULE-EVIDENCE": {
+    "status": "GREEN",
+    "detail": "12 requirement(s) account for their evidence",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROC-SOURCE-GROUNDING": {
+    "status": "OPEN",
+    "detail": "no auditor configured — record a sign-off or ask your policy owner to add a check",
+    "verified_at": "0001-01-01T00:00:00Z"
+  },
+  "PROC-SPEC-CITES-FINDINGS": {
+    "status": "GREEN",
+    "detail": "not applicable: no discovery/ folder",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROC-UNDERSTANDING-SETTLED": {
+    "status": "GREEN",
+    "detail": "not applicable: no understanding.md under discovery/",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROJ-ADR-RECORDED": {
+    "status": "GREEN",
+    "detail": "docs/adr holds 1 decision record(s)",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROJ-CI-GREEN": {
+    "status": "OPEN",
+    "detail": "needs github — install it, or run this check where it is available",
+    "verified_at": "0001-01-01T00:00:00Z"
+  },
+  "PROJ-REPO-NO-UNMERGED-DRIFT": {
+    "status": "OPEN",
+    "detail": "needs git — install it, or run this check where it is available",
+    "verified_at": "0001-01-01T00:00:00Z"
+  },
+  "PROJ-SCAN-SAST-CLEAN": {
+    "status": "OPEN",
+    "detail": "no auditor configured — record a sign-off or ask your policy owner to add a check",
+    "verified_at": "0001-01-01T00:00:00Z"
+  },
+  "PROJ-SPEC-SCHEMA": {
+    "status": "GREEN",
+    "detail": "1 specification(s) well-formed",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "PROJ-TEST-COVERAGE": {
+    "status": "OPEN",
+    "detail": "no auditor configured — record a sign-off or ask your policy owner to add a check",
+    "verified_at": "0001-01-01T00:00:00Z"
+  },
+  "SEC-AUTHZ-ENFORCED": {
+    "status": "OPEN",
+    "detail": "some endpoints were not checked: 0 called, 53 skipped as public (GET /api/audit/events, GET /api/auth/jwks, GET /api/dg/{site}/patients, GET /api/gmra/{site}/allergies, GET /api/gmrv/{site}/vitals, GET /api/health, GET /api/lr/{site}/labs, GET /api/mpi/chart/{canonicalId}, GET /api/mpi/patients, GET /api/mpi/workflows, GET /api/or/{site}/orders, GET /api/packages, GET /api/packages/{id}, GET /api/pso/{site}/medications, GET /api/rpc/catalog, GET /api/safety/alerts, GET /api/safety/audit/{canonicalId}, GET /api/tiu/{site}/notes, GET /api/wave2/catalog, GET /api/wave2/gmrc/consults/{id}, GET /api/wave2/px/encounters/{id}, GET /api/wave2/ra/exams/{id}, GET /api/wave2/sd/appointments/{id}, GET /fhir/r4/AllergyIntolerance, GET /fhir/r4/MedicationRequest, GET /fhir/r4/Observation, GET /fhir/r4/Patient/{id}, POST /api/agent/ask, POST /api/auth/token, POST /api/clinical/{canonicalId}/allergies, POST /api/clinical/{canonicalId}/labs, POST /api/clinical/{canonicalId}/medications, POST /api/clinical/{canonicalId}/notes, POST /api/clinical/{canonicalId}/orders, POST /api/clinical/{canonicalId}/vitals, POST /api/ingest/site, POST /api/mpi/scan-duplicates, POST /api/mpi/workflows/{workflowId}/approve, POST /api/mpi/workflows/{workflowId}/reject, POST /api/packages/parity-batch, POST /api/packages/register-batch, POST /api/rpc/shadow-exec, POST /api/safety/alerts/{alertId}/acknowledge, POST /api/safety/check-order, POST /api/timers/schedule-safety-sweep, POST /api/wave2/gmrc/consults, POST /api/wave2/ib/claims, POST /api/wave2/mag/studies, POST /api/wave2/px/encounters, POST /api/wave2/ra/exams, POST /api/wave2/rmpr/orders, POST /api/wave2/sd/appointments, POST /api/wave2/sro/cases), 1 not checked: POST /mcp (the project source could not be matched to the endpoint, so a call cannot be shown safe); gRPC endpoints are not listed",
+    "verified_at": "0001-01-01T00:00:00Z"
+  },
+  "SEC-SECRETS-NOT-COMMITTED": {
+    "status": "OPEN",
+    "detail": "needs git — install it, or run this check where it is available",
+    "verified_at": "0001-01-01T00:00:00Z"
+  },
+  "VISTA-ORACLE-PARITY": {
+    "status": "GREEN",
+    "detail": "check passed",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  },
+  "VISTA-PROBE-EXTENSION": {
+    "status": "GREEN",
+    "detail": "check passed",
+    "verified_at": "2026-12-05T07:16:16.808659-06:00"
+  }
+}

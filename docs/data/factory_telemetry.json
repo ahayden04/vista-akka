@@ -1,0 +1,52 @@
+{
+  "updated_at": "2026-12-04T20:15:34-06:00",
+  "model_endpoint": "http://127.0.0.1:30000/v1",
+  "model_name": "deepseek-v4.1-flash",
+  "concurrency": 16,
+  "total_packages": 469,
+  "clinical_spine": 11,
+  "factory_verified": 348,
+  "platform_replaced": 24,
+  "stubs_retired": 86,
+  "total_oracle_checks": 4305,
+  "total_oracle_passed": 4305,
+  "total_self_repairs": 0,
+  "wall_seconds": 95.572889416,
+  "runs": [
+    {
+      "wave": "Wave 1",
+      "packages": 128,
+      "passed": 128,
+      "repaired": 0,
+      "duration": "95.6s (parallel)"
+    },
+    {
+      "wave": "Wave 2",
+      "packages": 127,
+      "passed": 127,
+      "repaired": 0,
+      "duration": "95.6s (parallel)"
+    },
+    {
+      "wave": "Wave 3",
+      "packages": 90,
+      "passed": 90,
+      "repaired": 0,
+      "duration": "95.6s (parallel)"
+    },
+    {
+      "wave": "Wave 4",
+      "packages": 2,
+      "passed": 2,
+      "repaired": 0,
+      "duration": "95.6s (parallel)"
+    },
+    {
+      "wave": "Wave 5",
+      "packages": 1,
+      "passed": 1,
+      "repaired": 0,
+      "duration": "95.6s (parallel)"
+    }
+  ]
+}

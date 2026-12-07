@@ -1,0 +1,10 @@
+{
+  "entity_field_bindings": 95309,
+  "entity_file_bindings": 3432,
+  "packages_with_dd_schemas": 303,
+  "spine_dd_schemas_generated": 25,
+  "total_junit_tests": 1069,
+  "unique_dd_fields": 45741,
+  "unique_dd_files": 2858,
+  "wave_entities_generated": 348
+}

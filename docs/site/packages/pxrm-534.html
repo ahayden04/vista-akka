@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PXRM — CLINICAL REMINDERS — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="../index.html">Overview</a><a href="../pitch.html">Executive Brief</a><a href="../demo.html">Live Workbench</a><a href="../architecture.html">Architecture</a><a href="../oracle.html">VistA + RPMS Oracle</a><a class="active" href="../packages.html">Package Graph (469)</a><a href="../factory.html">Migration Factory</a><a href="../akka-specify.html">Akka Specify Report</a><a href="../rpms.html">IHS RPMS Federation</a><a href="../changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<p><a href="../packages.html">← Back to All 469 Packages</a></p>
+<h1><code>PXRM</code> — CLINICAL REMINDERS</h1>
+<p class="subtitle">^DIC(9.4) IEN <code>534</code> · Wave <code>2</code> · <span class="badge b-factory_wave">factory_wave</span> · <span class="badge b-verified">verified</span></p>
+<div class="card">
+  <p><strong>Legacy Description:</strong> Clinical Reminders</p>
+  <p><strong>Akka SDK 3.7.3 Modernization Spec:</strong> Models PXRM reminder definitions, dialogs, and finding parameters as event-sourced entities, with patient reminder evaluations persisted as events and projected into a queryable view. An HTTP endpoint exposes the 26 legacy RPC operations (dialog retrieval, category listing, education summaries, evaluation results) as REST/JSON equivalents.</p>
+  <p><strong>Akka Module:</strong> <code>pxrm-clinical-reminders</code> · <strong>Components:</strong> <code>EventSourcedEntity:ReminderDefinitionEntity</code> · <code>EventSourcedEntity:PatientReminderEvaluationEntity</code> · <code>View:ReminderEvaluationByPatientView</code> · <code>HttpEndpoint:ClinicalRemindersEndpoint</code></p>
+  <p><strong>Phase 2 Semantic Parity:</strong> <code>29</code> ^DD files / <code>301</code> typed fields · <code>24/26</code> RPCs translated &amp; compiled · <strong><code>11/19</code> (57.9%)</strong> live YottaDB differential SHADOW <code>0-diff</code> (2 write/kernel, 2 missing in VEHU)</p>
+  <p><strong>Oracle Parity Checks:</strong> <code>44/44</code> passed · <strong>Self-Repairs:</strong> <code>0</code> · <strong>Model:</strong> <code>local-llm/deepseek-v4.1-flash</code></p>
+  <p><strong>Depends On (38):</strong> <a href="yt-2.html"><code>YT</code> (PSYCHODIAGNOSTICS)</a>, <a href="sd-16.html"><code>SD</code> (SCHEDULING)</a>, <a href="z-17.html"><code>%Z</code> (UTILITIES)</a>, <a href="ps-18.html"><code>PS</code> (PHARMACY)</a>, <a href="lr-26.html"><code>LR</code> (LAB SERVICE)</a>, <a href="ra-31.html"><code>RA</code> (RADIOLOGY/NUCLEAR MEDICINE)</a>, <a href="va-44.html"><code>VA</code> (VETERANS ADMINISTRATION)</a>, <a href="xm-54.html"><code>XM</code> (MAILMAN)</a>, <a href="sow-73.html"><code>SOW</code> (SOCIAL WORK)</a>, <a href="xq-94.html"><code>XQ</code> (MENU DRIVER)</a>, <a href="dg-114.html"><code>DG</code> (REGISTRATION)</a>, <a href="psn-136.html"><code>PSN</code> (NATIONAL DRUG FILE)</a>, <a href="pso-141.html"><code>PSO</code> (OUTPATIENT PHARMACY)</a>, <a href="icd-152.html"><code>ICD</code> (DRG GROUPER)</a>, <a href="gmts-160.html"><code>GMTS</code> (HEALTH SUMMARY)</a>, <a href="xu-163.html"><code>XU</code> (KERNEL)</a>, <a href="ys-166.html"><code>YS</code> (MENTAL HEALTH)</a>, <a href="or-170.html"><code>OR</code> (ORDER ENTRY/RESULTS REPORTING)</a>, <a href="psod-188.html"><code>PSOD</code> (DUE ENHANCEMENT PATCH)</a>, <a href="psj-197.html"><code>PSJ</code> (INPATIENT MEDICATIONS)</a>, <a href="zzrv-199.html"><code>ZZRV</code> (ZZVITALS)</a>, <a href="hl-304.html"><code>HL</code> (HEALTH LEVEL SEVEN)</a>, <a href="di-309.html"><code>DI</code> (VA FILEMAN)</a>, <a href="valm-313.html"><code>VALM</code> (LIST MANAGER)</a>, <a href="fb-344.html"><code>FB</code> (FEE BASIS)</a>, <a href="xt-349.html"><code>XT</code> (TOOLKIT)</a>, <a href="xqor-399.html"><code>XQOR</code> (UNWINDER)</a>, <a href="gmpl-402.html"><code>GMPL</code> (PROBLEM LIST)</a>, <a href="sdyp-424.html"><code>SDYP</code> (SDYP PRIMARY CARE FIELDS)</a>, <a href="px-507.html"><code>PX</code> (PCE PATIENT CARE ENCOUNTER)</a>, <a href="lex-512.html"><code>LEX</code> (LEXICON UTILITY)</a>, <a href="icpt-514.html"><code>ICPT</code> (CPT/HCPCS CODES)</a>, <a href="usr-515.html"><code>USR</code> (AUTHORIZATION/SUBSCRIPTION)</a>, <a href="tiu-516.html"><code>TIU</code> (TEXT INTEGRATION UTILITIES)</a>, <a href="pss-517.html"><code>PSS</code> (PHARMACY DATA MANAGEMENT)</a>, <a href="wv-522.html"><code>WV</code> (WOMEN&#39;S HEALTH)</a>, <a href="eas-538.html"><code>EAS</code> (ENROLLMENT APPLICATION SYSTEM)</a>, <a href="hdi-559.html"><code>HDI</code> (HEALTH DATA &amp; INFORMATICS)</a></p>
+  <p><strong>Depended On By (22):</strong> <a href="yt-2.html"><code>YT</code> (PSYCHODIAGNOSTICS)</a>, <a href="sd-16.html"><code>SD</code> (SCHEDULING)</a>, <a href="lr-26.html"><code>LR</code> (LAB SERVICE)</a>, <a href="ra-31.html"><code>RA</code> (RADIOLOGY/NUCLEAR MEDICINE)</a>, <a href="dg-114.html"><code>DG</code> (REGISTRATION)</a>, <a href="pso-141.html"><code>PSO</code> (OUTPATIENT PHARMACY)</a>, <a href="psoc-157.html"><code>PSOC</code> (OP PHARMACY WITH VA CLASS)</a>, <a href="gmts-160.html"><code>GMTS</code> (HEALTH SUMMARY)</a>, <a href="ys-166.html"><code>YS</code> (MENTAL HEALTH)</a>, <a href="or-170.html"><code>OR</code> (ORDER ENTRY/RESULTS REPORTING)</a>, <a href="psj-197.html"><code>PSJ</code> (INPATIENT MEDICATIONS)</a>, <a href="gmpl-402.html"><code>GMPL</code> (PROBLEM LIST)</a>, <a href="ibd-485.html"><code>IBD</code> (AUTOMATED INFO COLLECTION SYS)</a>, <a href="px-507.html"><code>PX</code> (PCE PATIENT CARE ENCOUNTER)</a>, <a href="lex-512.html"><code>LEX</code> (LEXICON UTILITY)</a>, <a href="tiu-516.html"><code>TIU</code> (TEXT INTEGRATION UTILITIES)</a>, <a href="pss-517.html"><code>PSS</code> (PHARMACY DATA MANAGEMENT)</a>, <a href="wv-522.html"><code>WV</code> (WOMEN&#39;S HEALTH)</a>, <a href="vejd-555.html"><code>VEJD</code> (VENDOR - DOCUMENT STORAGE SYS)</a>, <a href="vpr-572.html"><code>VPR</code> (VIRTUAL PATIENT RECORD)</a>, <a href="vps-574.html"><code>VPS</code> (VPS KIOSK)</a>, <a href="hmp-578.html"><code>HMP</code> (HEALTH MANAGEMENT PLATFORM)</a></p>
+  <p><strong>MUMPS Routines:</strong> 523</p>
+</div>
+<h2>Owned FileMan Files (29)</h2>
+<table><thead><tr><th>File #</th><th>Name</th><th>Global Root</th><th>Fields</th></tr></thead><tbody><tr><td><code>800</code></td><td>CLINICAL REMINDER PARAMETERS</td><td><code>^PXRM(800,</code></td><td>18</td></tr><tr><td><code>801.41</code></td><td>REMINDER DIALOG</td><td><code>^PXRMD(801.41,</code></td><td>48</td></tr><tr><td><code>801.42</code></td><td>REMINDER GUI PROCESS</td><td><code>^PXRMD(801.42,</code></td><td>5</td></tr><tr><td><code>801.43</code></td><td>REMINDER FINDING ITEM PARAMETER</td><td><code>^PXRMD(801.43,</code></td><td>4</td></tr><tr><td><code>801.45</code></td><td>REMINDER FINDING TYPE PARAMETER</td><td><code>^PXRMD(801.45,</code></td><td>3</td></tr><tr><td><code>801.46</code></td><td>REMINDER GENERAL FINDINGS</td><td><code>^PXRMD(801.46,</code></td><td>11</td></tr><tr><td><code>801.47</code></td><td>REMINDER DIALOG FUNCTION FILE</td><td><code>^PXRMD(801.47,</code></td><td>5</td></tr><tr><td><code>801.48</code></td><td>REMINDER DIALOG LINK TYPE</td><td><code>^PXRMD(801.48,</code></td><td>8</td></tr><tr><td><code>801.5</code></td><td>REMINDER DIALOG PATIENT ASSOCIATION</td><td><code>^PXRMD(801.5,</code></td><td>6</td></tr><tr><td><code>801.55</code></td><td>REMINDER GEC DIALOG ASSOCIATION HISTORY</td><td><code>^PXRMD(801.55,</code></td><td>6</td></tr><tr><td><code>801.9</code></td><td>REMINDER RESOLUTION STATUS</td><td><code>^PXRMD(801.9,</code></td><td>8</td></tr><tr><td><code>801.95</code></td><td>HEALTH FACTOR RESOLUTION</td><td><code>^PXRMD(801.95,</code></td><td>2</td></tr><tr><td><code>802.1</code></td><td>NLM VALUE SET CODING SYSTEMS</td><td><code>^PXRM(802.1,</code></td><td>4</td></tr><tr><td><code>802.2</code></td><td>NLM VALUE SETS</td><td><code>^PXRM(802.2,</code></td><td>6</td></tr><tr><td><code>802.3</code></td><td>NLM QUALITY MEASURE GROUPS</td><td><code>^PXRM(802.3,</code></td><td>16</td></tr><tr><td><code>802.4</code></td><td>REMINDER FUNCTION FINDING FUNCTIONS</td><td><code>^PXRMD(802.4,</code></td><td>11</td></tr><tr><td><code>809</code></td><td>REMINDERS EPISODE OF CARE</td><td><code>^PXRM(809,</code></td><td>5</td></tr><tr><td><code>810.1</code></td><td>REMINDER REPORT TEMPLATE</td><td><code>^PXRMPT(810.1,</code></td><td>24</td></tr><tr><td><code>810.2</code></td><td>REMINDER EXTRACT DEFINITION</td><td><code>^PXRM(810.2,</code></td><td>11</td></tr><tr><td><code>810.3</code></td><td>REMINDER EXTRACT SUMMARY</td><td><code>^PXRMXT(810.3,</code></td><td>21</td></tr><tr><td><code>810.4</code></td><td>REMINDER LIST RULE</td><td><code>^PXRM(810.4,</code></td><td>12</td></tr><tr><td><code>810.5</code></td><td>REMINDER PATIENT LIST</td><td><code>^PXRMXP(810.5,</code></td><td>19</td></tr><tr><td><code>810.7</code></td><td>REMINDER EXTRACT COUNTING RULE</td><td><code>^PXRM(810.7,</code></td><td>5</td></tr><tr><td><code>810.8</code></td><td>REMINDER COUNTING GROUP</td><td><code>^PXRM(810.8,</code></td><td>5</td></tr><tr><td><code>810.9</code></td><td>REMINDER LOCATION LIST</td><td><code>^PXRMD(810.9,</code></td><td>8</td></tr><tr><td><code>811.4</code></td><td>REMINDER COMPUTED FINDINGS</td><td><code>^PXRMD(811.4,</code></td><td>11</td></tr><tr><td><code>811.5</code></td><td>REMINDER TERM</td><td><code>^PXRMD(811.5,</code></td><td>9</td></tr><tr><td><code>811.6</code></td><td>REMINDER SPONSOR</td><td><code>^PXRMD(811.6,</code></td><td>6</td></tr><tr><td><code>811.7</code></td><td>REMINDER CATEGORY</td><td><code>^PXRMD(811.7,</code></td><td>4</td></tr></tbody></table>
+<h2>Mapped RPC Broker Endpoints (26)</h2>
+<table><thead><tr><th>RPC Name</th><th>MUMPS Entry Point</th></tr></thead><tbody><tr><td><code>PXRM REMINDER DIALOG (TIU)</code></td><td><code>TDIALOG^ORQQPXRM</code></td></tr><tr><td><code>PXRM REMINDER CATEGORY</code></td><td><code>CATEGORY^PXRMRPCD</code></td></tr><tr><td><code>PXRM REMINDERS AND CATEGORIES</code></td><td><code>SEL^PXRMRPCD</code></td></tr><tr><td><code>ORQQPX GET NOT PURPOSE</code></td><td><code>PURP^PXRMWHN</code></td></tr><tr><td><code>ORQQPXRM GET WH PROC RESULT</code></td><td><code>DX^PXRMWOBJ</code></td></tr><tr><td><code>PXRM EDUCATION SUBTOPICS</code></td><td><code>EDS^PXRMRPCB</code></td></tr><tr><td><code>PXRM EDUCATION SUMMARY</code></td><td><code>EDL^PXRMRPCB</code></td></tr><tr><td><code>PXRM EDUCATION TOPIC</code></td><td><code>EDU^PXRMRPCB</code></td></tr><tr><td><code>PXRM REMINDER CATEGORIES</code></td><td><code>CATEGORY^PXRMRPCA</code></td></tr><tr><td><code>PXRM REMINDER DIALOG</code></td><td><code>DIALOG^PXRMRPCC</code></td></tr><tr><td><code>PXRM REMINDER DIALOG PROMPTS</code></td><td><code>PROMPT^PXRMRPCC</code></td></tr><tr><td><code>PXRM REMINDER EVALUATION</code></td><td><code>ALIST^PXRMRPCA</code></td></tr><tr><td><code>PXRM REMINDER INQUIRY</code></td><td><code>RES^PXRMRPCC</code></td></tr><tr><td><code>PXRM REMINDER WEB</code></td><td><code>WEB^PXRMRPCA</code></td></tr><tr><td><code>PXRM REMINDERS (UNEVALUATED)</code></td><td><code>LIST^PXRMRPCA</code></td></tr><tr><td><code>PXRM REMINDER DETAIL</code></td><td><code>REMDET^PXRMRPCA</code></td></tr><tr><td><code>PXRM MENTAL HEALTH</code></td><td><code>MH^PXRMRPCC</code></td></tr><tr><td><code>PXRM PROGRESS NOTE HEADER</code></td><td><code>HDR^PXRMRPCC</code></td></tr><tr><td><code>PXRM MENTAL HEALTH RESULTS</code></td><td><code>MHR^PXRMRPCC</code></td></tr><tr><td><code>PXRM MENTAL HEALTH SAVE</code></td><td><code>MHS^PXRMRPCC</code></td></tr><tr><td><code>PXRM REMINDER RPC</code></td><td><code>TAG^PXRMRPC</code></td></tr><tr><td><code>PXRMRPCG GENFUPD</code></td><td><code>GENFUPD^PXRMRPCG</code></td></tr><tr><td><code>PXRMRPCC PROMPTVL</code></td><td><code>PROMPTVL^PXRMRPCC</code></td></tr><tr><td><code>PXRMRPCG CANCEL</code></td><td><code>CANCEL^PXRMRPCG</code></td></tr><tr><td><code>PXRMRPCG VIEW</code></td><td><code>VIEW^PXRMRPCG</code></td></tr><tr><td><code>PXRMRPCG GENFVALD</code></td><td><code>GENFVALD^PXRMRPCG</code></td></tr></tbody></table>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="../changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

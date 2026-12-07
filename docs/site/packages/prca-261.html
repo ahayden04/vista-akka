@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PRCA — ACCOUNTS RECEIVABLE — VistA to Akka Modernization</title>
+  <style>
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --ok-ink: #065f46;
+  --ok-bg: #ecfdf5;
+  --ok-bd: #a7f3d0;
+  --warn-ink: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fde68a;
+  --err-ink: #991b1b;
+  --err-bg: #fef2f2;
+  --err-bd: #fecaca;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 52px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+  color: var(--ink); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 1px;
+}
+nav.mainnav { display: flex; gap: 2px; overflow-x: auto; height: 100%; align-items: center; }
+nav.mainnav a {
+  padding: 5px 7px; border-radius: 4px; font-size: 12.5px; color: var(--muted);
+  white-space: nowrap; font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--ink); background: var(--surface-subtle); text-decoration: none; }
+nav.mainnav a.active { color: var(--ink); background: var(--surface-subtle); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 72px; }
+h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; line-height: 1.25; }
+h2 {
+  font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.subtitle { color: var(--muted); margin: 0 0 24px; font-size: 14px; max-width: 820px; }
+.meta { font-size: 12.5px; color: var(--muted); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+  overflow: hidden; margin: 18px 0 24px;
+}
+.metric {
+  padding: 16px 20px; border-right: 1px solid var(--border);
+}
+.metric:last-child { border-right: none; }
+.metric-val {
+  font-size: 26px; font-weight: 650; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink);
+}
+.metric-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+table {
+  width: 100%; border-collapse: collapse; margin: 0 0 20px;
+  font-size: 13.5px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  background: var(--surface-subtle); color: var(--muted); font-weight: 600;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafafa; }
+code, pre { font-family: var(--mono); }
+code {
+  background: var(--surface-subtle); padding: 1px 5px; border-radius: 3px;
+  font-size: 12.5px; color: var(--ink-secondary);
+}
+pre {
+  background: #18181b; color: #f4f4f5; border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5;
+  margin: 10px 0 18px; white-space: pre-wrap; word-break: break-word;
+}
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 3px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.b-done, .b-ready, .b-running, .b-verified, .b-cutover, .b-merged {
+  background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd);
+}
+.b-in_progress, .b-warn, .b-shadow, .b-pending_review, .b-tier1_clinical_spine {
+  background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-bd);
+}
+.b-retire, .b-platform_replaced {
+  background: var(--accent-bg); color: var(--accent); border-color: #bfdbfe;
+}
+.b-fail {
+  background: var(--err-bg); color: var(--err-ink); border-color: var(--err-bd);
+}
+.b-pending, .b-legacy, .b-factory_wave, .b-stub_retired {
+  background: var(--surface-subtle); color: var(--muted); border-color: var(--border);
+}
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  padding: 13px 16px; border-radius: 4px; margin: 16px 0; color: var(--ink-secondary);
+}
+.searchbox {
+  width: 100%; max-width: 440px; padding: 7px 11px; border-radius: 4px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 13.5px; margin-bottom: 12px;
+}
+.searchbox:focus { outline: none; border-color: var(--accent); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 4px; overflow: hidden; }
+.seg-btn {
+  background: var(--surface); color: var(--ink-secondary); border: 1px solid var(--border-strong);
+  padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: var(--mono); border-radius: 4px;
+}
+.seg-group .seg-btn { border: none; border-right: 1px solid var(--border); border-radius: 0; }
+.seg-group .seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+.seg-btn.active-mode { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 18px;
+}
+.toolbar input {
+  padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; background: var(--bg); color: var(--ink);
+}
+footer {
+  margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark"></span>VistA / RPMS → Akka</a>
+    <nav class="mainnav"><a href="../index.html">Overview</a><a href="../pitch.html">Executive Brief</a><a href="../demo.html">Live Workbench</a><a href="../architecture.html">Architecture</a><a href="../oracle.html">VistA + RPMS Oracle</a><a class="active" href="../packages.html">Package Graph (469)</a><a href="../factory.html">Migration Factory</a><a href="../akka-specify.html">Akka Specify Report</a><a href="../rpms.html">IHS RPMS Federation</a><a href="../changelog.html">Log</a></nav>
+  </header>
+  <main>
+    
+<p><a href="../packages.html">← Back to All 469 Packages</a></p>
+<h1><code>PRCA</code> — ACCOUNTS RECEIVABLE</h1>
+<p class="subtitle">^DIC(9.4) IEN <code>261</code> · Wave <code>2</code> · <span class="badge b-factory_wave">factory_wave</span> · <span class="badge b-verified">verified</span></p>
+<div class="card">
+  <p><strong>Legacy Description:</strong> FMS</p>
+  <p><strong>Akka SDK 3.7.3 Modernization Spec:</strong> Models AR debtor balances and repayment plans as event-sourced entities with a read-side view keyed by patient, exposing the RCTAS 835EFT posting RPC as an HTTP endpoint. FileMan files #340, #340.5, #341, and #342 map to entity state, events, and site/group configuration.</p>
+  <p><strong>Akka Module:</strong> <code>prca-accounts-receivable</code> · <strong>Components:</strong> <code>EventSourcedEntity:ArDebtorEntity</code> · <code>EventSourcedEntity:ArRepaymentPlanEntity</code> · <code>View:ArDebtorByPatientView</code> · <code>HttpEndpoint:ArAccountsReceivableEndpoint</code></p>
+  <p><strong>Phase 2 Semantic Parity:</strong> <code>61</code> ^DD files / <code>1049</code> typed fields · <code>1/1</code> RPCs translated &amp; compiled · <strong><code>1/1</code> (100.0%)</strong> live YottaDB differential SHADOW <code>0-diff</code> (0 write/kernel, 0 missing in VEHU)</p>
+  <p><strong>Oracle Parity Checks:</strong> <code>62/62</code> passed · <strong>Self-Repairs:</strong> <code>0</code> · <strong>Model:</strong> <code>local-llm/deepseek-v4.1-flash</code></p>
+  <p><strong>Depends On (27):</strong> <a href="z-17.html"><code>%Z</code> (UTILITIES)</a>, <a href="ps-18.html"><code>PS</code> (PHARMACY)</a>, <a href="va-44.html"><code>VA</code> (VETERANS ADMINISTRATION)</a>, <a href="xm-54.html"><code>XM</code> (MAILMAN)</a>, <a href="sow-73.html"><code>SOW</code> (SOCIAL WORK)</a>, <a href="xq-94.html"><code>XQ</code> (MENU DRIVER)</a>, <a href="dpt-105.html"><code>DPT</code> (PATIENT FILE)</a>, <a href="dg-114.html"><code>DG</code> (REGISTRATION)</a>, <a href="prc-121.html"><code>PRC</code> (IFCAP)</a>, <a href="psn-136.html"><code>PSN</code> (NATIONAL DRUG FILE)</a>, <a href="pso-141.html"><code>PSO</code> (OUTPATIENT PHARMACY)</a>, <a href="icd-152.html"><code>ICD</code> (DRG GROUPER)</a>, <a href="gec-154.html"><code>GEC</code> (GENERIC CODE SHEET)</a>, <a href="psoc-157.html"><code>PSOC</code> (OP PHARMACY WITH VA CLASS)</a>, <a href="xu-163.html"><code>XU</code> (KERNEL)</a>, <a href="dgcr-165.html"><code>DGCR</code> (UB-82 BILLING)</a>, <a href="prcz-174.html"><code>PRCZ</code> (IFCAP ACCOUNTS RECEIVABLE)</a>, <a href="psod-188.html"><code>PSOD</code> (DUE ENHANCEMENT PATCH)</a>, <a href="ib-192.html"><code>IB</code> (INTEGRATED BILLING)</a>, <a href="hl-304.html"><code>HL</code> (HEALTH LEVEL SEVEN)</a>, <a href="di-309.html"><code>DI</code> (VA FILEMAN)</a>, <a href="valm-313.html"><code>VALM</code> (LIST MANAGER)</a>, <a href="xt-349.html"><code>XT</code> (TOOLKIT)</a>, <a href="xqor-399.html"><code>XQOR</code> (UNWINDER)</a>, <a href="psob-418.html"><code>PSOB</code> (OUTPATIENT PATCH (PSO*6*136))</a>, <a href="ibj-496.html"><code>IBJ</code> (IB JOINT INQUIRY)</a>, <a href="bps-553.html"><code>BPS</code> (E CLAIMS MGMT ENGINE)</a></p>
+  <p><strong>Depended On By (12):</strong> <a href="z-12.html"><code>Z</code> (TEMPORARY)</a>, <a href="sd-16.html"><code>SD</code> (SCHEDULING)</a>, <a href="fi-95.html"><code>FI</code> (FUND CONTROL POINT)</a>, <a href="dvb-135.html"><code>DVB</code> (HINQ)</a>, <a href="dgcr-165.html"><code>DGCR</code> (UB-82 BILLING)</a>, <a href="prcz-174.html"><code>PRCZ</code> (IFCAP ACCOUNTS RECEIVABLE)</a>, <a href="ib-192.html"><code>IB</code> (INTEGRATED BILLING)</a>, <a href="rcnr-361.html"><code>RCNR</code> (AR NATIONAL DATABASE)</a>, <a href="ibd-485.html"><code>IBD</code> (AUTOMATED INFO COLLECTION SYS)</a>, <a href="ibj-496.html"><code>IBJ</code> (IB JOINT INQUIRY)</a>, <a href="evet-551.html"><code>EVET</code> (HEALTH EVET)</a>, <a href="vps-574.html"><code>VPS</code> (VPS KIOSK)</a></p>
+  <p><strong>MUMPS Routines:</strong> 781</p>
+</div>
+<h2>Owned FileMan Files (61)</h2>
+<table><thead><tr><th>File #</th><th>Name</th><th>Global Root</th><th>Fields</th></tr></thead><tbody><tr><td><code>340</code></td><td>AR DEBTOR</td><td><code>^RCD(340,</code></td><td>57</td></tr><tr><td><code>340.5</code></td><td>AR REPAYMENT PLAN</td><td><code>^RCRP(340.5,</code></td><td>24</td></tr><tr><td><code>340.501</code></td><td>AR RPP AUDIT LOG COMMENT</td><td><code>^RCRP(340.501,</code></td><td>3</td></tr><tr><td><code>340.7</code></td><td>AR METRICS</td><td><code>^RCSTAT(340.7,</code></td><td>36</td></tr><tr><td><code>341</code></td><td>AR EVENT</td><td><code>^RC(341,</code></td><td>19</td></tr><tr><td><code>341.1</code></td><td>AR EVENT TYPE</td><td><code>^RC(341.1,</code></td><td>5</td></tr><tr><td><code>342</code></td><td>AR SITE PARAMETER</td><td><code>^RC(342,</code></td><td>54</td></tr><tr><td><code>342.1</code></td><td>AR GROUP</td><td><code>^RC(342.1,</code></td><td>12</td></tr><tr><td><code>342.2</code></td><td>AR GROUP TYPE</td><td><code>^RC(342.2,</code></td><td>3</td></tr><tr><td><code>342.3</code></td><td>AR USER CUSTOMIZE</td><td><code>^RC(342.3,</code></td><td>2</td></tr><tr><td><code>343</code></td><td>AR FORM LETTER</td><td><code>^RC(343,</code></td><td>3</td></tr><tr><td><code>344</code></td><td>AR BATCH PAYMENT</td><td><code>^RCY(344,</code></td><td>27</td></tr><tr><td><code>344.1</code></td><td>AR DEPOSIT</td><td><code>^RCY(344.1,</code></td><td>21</td></tr><tr><td><code>344.2</code></td><td>AR PAYMENT TRANSACTIONS</td><td><code>^RCY(344.2,</code></td><td>8</td></tr><tr><td><code>344.3</code></td><td>EDI LOCKBOX DEPOSIT</td><td><code>^RCY(344.3,</code></td><td>16</td></tr><tr><td><code>344.31</code></td><td>EDI THIRD PARTY EFT DETAIL</td><td><code>^RCY(344.31,</code></td><td>24</td></tr><tr><td><code>344.4</code></td><td>ELECTRONIC REMITTANCE ADVICE</td><td><code>^RCY(344.4,</code></td><td>43</td></tr><tr><td><code>344.49</code></td><td>EDI LOCKBOX EOB WORKLIST</td><td><code>^RCY(344.49,</code></td><td>10</td></tr><tr><td><code>344.5</code></td><td>AR EDI LOCKBOX MESSAGES</td><td><code>^RCY(344.5,</code></td><td>21</td></tr><tr><td><code>344.6</code></td><td>RCDPE AUTO-PAY EXCLUSION</td><td><code>^RCY(344.6,</code></td><td>21</td></tr><tr><td><code>344.61</code></td><td>RCDPE PARAMETER</td><td><code>^RCY(344.61,</code></td><td>35</td></tr><tr><td><code>344.62</code></td><td>RCDPE CARC-RARC AUTO DEC</td><td><code>^RCY(344.62,</code></td><td>31</td></tr><tr><td><code>344.7</code></td><td>RCDPE PARAMETER AUDIT</td><td><code>^RCY(344.7,</code></td><td>8</td></tr><tr><td><code>344.71</code></td><td>RCDPE SUSPENSE AUDIT</td><td><code>^RCY(344.71,</code></td><td>9</td></tr><tr><td><code>344.72</code></td><td>RCDPE AUTO-POST AUDIT</td><td><code>^RCY(344.72,</code></td><td>6</td></tr><tr><td><code>344.73</code></td><td>RCDPE COMMENT HISTORY</td><td><code>^RCY(344.73,</code></td><td>5</td></tr><tr><td><code>344.74</code></td><td>RCDPE FIRST PARTY CHARGE QUEUE</td><td><code>^RCY(344.74,</code></td><td>5</td></tr><tr><td><code>344.9</code></td><td>RCDPE DM REPORT PARAMETERS</td><td><code>^RCDM(344.9,</code></td><td>3</td></tr><tr><td><code>344.91</code></td><td>RCDPE DM REPORT ARCHIVE</td><td><code>^RCDM(344.91,</code></td><td>8</td></tr><tr><td><code>345</code></td><td>AR EDI CARC DATA</td><td><code>^RC(345,</code></td><td>7</td></tr><tr><td><code>345.1</code></td><td>AR PLB ADJUST CODE</td><td><code>^RC(345.1,</code></td><td>5</td></tr><tr><td><code>346</code></td><td>AR EDI RARC DATA</td><td><code>^RC(346,</code></td><td>7</td></tr><tr><td><code>347</code></td><td>AR FMS DOCUMENT</td><td><code>^RC(347,</code></td><td>13</td></tr><tr><td><code>347.1</code></td><td>AR FMS DOCUMENT TYPE</td><td><code>^RC(347.1,</code></td><td>2</td></tr><tr><td><code>347.3</code></td><td>REVENUE SOURCE CODE</td><td><code>^RC(347.3,</code></td><td>3</td></tr><tr><td><code>347.4</code></td><td>AR/FMS DOCUMENTS</td><td><code>^PRCA(347.4,</code></td><td>8</td></tr><tr><td><code>348</code></td><td>AR NATIONAL DATA BASE CRITERIA</td><td><code>^RC(348,</code></td><td>2</td></tr><tr><td><code>348.1</code></td><td>BAD DEBT ALLOWANCE</td><td><code>^RC(348.1,</code></td><td>14</td></tr><tr><td><code>348.2</code></td><td>TOP REFUND/REVERSAL CODES</td><td><code>^RC(348.2,</code></td><td>3</td></tr><tr><td><code>348.4</code></td><td>AR DATA QUEUE</td><td><code>^RCXV(</code></td><td>15</td></tr><tr><td><code>348.5</code></td><td>TCS IAI ERROR CODES</td><td><code>^RC(348.5,</code></td><td>4</td></tr><tr><td><code>348.6</code></td><td>TCS IAI ACTION CODES</td><td><code>^RC(348.6,</code></td><td>3</td></tr><tr><td><code>348.7</code></td><td>TCS IAI RECORD TYPES</td><td><code>^RC(348.7,</code></td><td>3</td></tr><tr><td><code>349</code></td><td>AR TRANSMISSION RECORDS</td><td><code>^RCT(349,</code></td><td>20</td></tr><tr><td><code>349.1</code></td><td>AR TRANSMISSION TYPE</td><td><code>^RCT(349.1,</code></td><td>16</td></tr><tr><td><code>349.2</code></td><td>AR CCPC STATEMENTS</td><td><code>^RCPS(349.2,</code></td><td>31</td></tr><tr><td><code>349.3</code></td><td>AR RC TRANSMISSIONS</td><td><code>^RCT(349.3,</code></td><td>9</td></tr><tr><td><code>349.4</code></td><td>AR RC TRANSACTION CODES</td><td><code>^RCT(349.4,</code></td><td>4</td></tr><tr><td><code>349.7</code></td><td>CCPC STATEMENT ERRORS</td><td><code>^RCPSE(349.7,</code></td><td>5</td></tr><tr><td><code>349.8</code></td><td>CCPC ERROR TYPE</td><td><code>^RCPSS(349.8,</code></td><td>1</td></tr><tr><td><code>349.9</code></td><td>AR TRANSMISSION SEGMENTS</td><td><code>^RCT(349.9,</code></td><td>7</td></tr><tr><td><code>430</code></td><td>ACCOUNTS RECEIVABLE</td><td><code>^PRCA(430,</code></td><td>228</td></tr><tr><td><code>430.2</code></td><td>ACCOUNTS RECEIVABLE CATEGORY</td><td><code>^PRCA(430.2,</code></td><td>22</td></tr><tr><td><code>430.3</code></td><td>ACCOUNTS RECEIVABLE TRANS.TYPE</td><td><code>^PRCA(430.3,</code></td><td>8</td></tr><tr><td><code>430.5</code></td><td>AR RETURN REASON CODE</td><td><code>^PRCA(430.5,</code></td><td>3</td></tr><tr><td><code>430.6</code></td><td>AR DEBT LIST</td><td><code>^PRCA(430.6,</code></td><td>4</td></tr><tr><td><code>430.7</code></td><td>AR DEBT COLLECTOR DATA</td><td><code>^PRCA(430.7,</code></td><td>5</td></tr><tr><td><code>430.8</code></td><td>AR ARCHIVE</td><td><code>^PRCAK(430.8,</code></td><td>5</td></tr><tr><td><code>433</code></td><td>AR TRANSACTION</td><td><code>^PRCA(433,</code></td><td>56</td></tr><tr><td><code>433.001</code></td><td>AR SUSPENSION TYPES</td><td><code>^PRCA(433.001,</code></td><td>3</td></tr><tr><td><code>436.1</code></td><td>AR MEDICARE DEDUCTIBLE ALERTS PART A</td><td><code>^PRCA(436.1,</code></td><td>14</td></tr></tbody></table>
+<h2>Mapped RPC Broker Endpoints (1)</h2>
+<table><thead><tr><th>RPC Name</th><th>MUMPS Entry Point</th></tr></thead><tbody><tr><td><code>RCTAS 835EFT</code></td><td><code>POST^RCTASFH</code></td></tr></tbody></table>
+    <footer>
+      <span>VistA &amp; IHS RPMS → Akka SDK 3.7.3 Modernization Dossier · Go + TypeScript + Java 21</span>
+      <span>Updated 2026-12-05T05:06:00-06:00 · <a href="../changelog.html">Engineering Log</a></span>
+    </footer>
+  </main>
+</body>
+</html>

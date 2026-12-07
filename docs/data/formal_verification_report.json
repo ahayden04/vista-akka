@@ -1,0 +1,66 @@
+{
+  "verified_at": "2026-12-05T11:41:00Z",
+  "scope": "Self-contained formal verification of vista-akka strangler cutover, emergency rollback, cross-agency clinical safety, fail-closed PHI guardrail, and self-shrinking 2-tier graduation",
+  "tla_plus": {
+    "tool": "TLC2 Version 2.19",
+    "spec_file": "formal/StranglerCutover.tla",
+    "production_config": {
+      "config_file": "formal/StranglerCutover.cfg",
+      "constants": {
+        "Writes": "{w1, w2, w3}",
+        "UseRollbackFence": true
+      },
+      "invariants": [
+        "TypeOK",
+        "NoLostCommittedWrite",
+        "NoSplitBrainPrimary",
+        "RollbackRestoresZeroDiff"
+      ],
+      "states_generated": 293,
+      "distinct_states": 132,
+      "search_depth": 9,
+      "errors": 0,
+      "status": "PASS"
+    },
+    "negative_control_unfenced": {
+      "config_file": "formal/StranglerCutover_UnfencedBug.cfg",
+      "constants": {
+        "Writes": "{w1, w2}",
+        "UseRollbackFence": false
+      },
+      "violated_invariant": "NoLostCommittedWrite",
+      "counterexample_states": 5,
+      "counterexample_summary": "LEGACY -> SHADOW -> CUTOVER -> CutoverWrite(w1) -> UnfencedRollbackBug(LEGACY) leaves committed={w1} missing from active vistaStore={}",
+      "exit_code": 12,
+      "status": "BUG_CAUGHT_AS_EXPECTED"
+    }
+  },
+  "lean4": {
+    "tool": "Lean 4.36.0 / Lake 5.0.0",
+    "project_dir": "formal/",
+    "source_file": "formal/VistaAkkaSafety.lean",
+    "sorry_count": 0,
+    "axiom_count": 0,
+    "false_stub_count": 0,
+    "build_status": "PASS",
+    "theorems_proved": [
+      {
+        "name": "fenced_cutover_and_rollback_preserves_writes",
+        "guarantee": "Every committed clinician write across LEGACY, SHADOW, CUTOVER, and fenced ROLLBACK_FENCE drain is preserved in the active authoritative store with zero data loss."
+      },
+      {
+        "name": "cross_agency_allergy_safety_monotonic",
+        "guarantee": "Once a severe drug-class allergy is recorded at any federated agency (va-east, va-west, va-south, ihs-navajo) and linked via MPI reconciliation, no subsequent chart growth can ever allow a contraindicated order (plus corollary cross_agency_warfarin_nsaid_monotonic)."
+      },
+      {
+        "name": "phi_guardrail_blocks_raw_ssn",
+        "guarantee": "Any prompt containing an unmasked 9-digit SSN (dashed DDD-DD-DDDD or bare DDDDDDDDD) anywhere in the input is deterministically rejected fail-closed before model invocation."
+      },
+      {
+        "name": "self_shrinking_graduation_sound",
+        "guarantee": "Graduating a 0-diff-certified RPC from Tier 2 (AkkaMumpsTailRuntime) to Tier 1 (IdiomaticAkka) preserves exact input-output equivalence while strictly decreasing Tier-2 shim surface area."
+      }
+    ]
+  },
+  "all_verified": true
+}
